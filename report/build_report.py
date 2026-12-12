@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import os
 import sys
 import time
@@ -227,13 +228,25 @@ def call_solar(key, system, user, retries=4):
     sys.exit(f"Solar 호출 실패: {last}")
 
 
+# 문단 첫머리의 '무엇을 쓰겠다' 예고 문장. 프롬프트로 여러 번 막아도 모델이 되살리므로
+# 생성 뒤에 규칙으로 지운다. 내용이 아니라 군더더기라서 지워도 사실이 사라지지 않는다.
+ANNOUNCE = re.compile(
+    r"^[^.!?\n]{0,45}?(?:함께 )?"
+    r"(?:적는다|정리한다|살펴본다|제시한다|나열한다|비교한다|확인한다|다룬다)\.\s*")
+
+
 def clean(text):
-    """모델이 붙인 제목 줄과 앞뒤 공백을 떼어낸다."""
+    """모델이 붙인 제목 줄, 예고 문장, 앞뒤 공백을 떼어낸다."""
     text = text.strip()
     if text.startswith("#"):
         text = "\n".join(l for l in text.splitlines()
                          if not l.strip().startswith("#")).strip()
-    return text
+    paras = []
+    for para in text.split("\n"):
+        stripped = ANNOUNCE.sub("", para.lstrip())
+        # 문단이 통째로 예고 문장이었다면 지우지 않는다 (내용이 사라진다).
+        paras.append(stripped if stripped.strip() else para)
+    return "\n".join(paras).strip()
 
 
 def generate():

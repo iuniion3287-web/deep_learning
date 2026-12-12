@@ -150,13 +150,27 @@ def finish(g, cand, out, by_src, n_pass, ok, fail, n_prior, n_focus, dock):
     if len(done) >= ok:
         print(f"     기존 도킹 결과 재사용: {len(done)}개")
     elif done:
-        print(f"     도킹 {len(done)} / {ok}개까지 끝나 있다 — 끝난 만큼만 쓴다 "
-              f"(계산자원 제약으로 중단)")
+        # 끝난 것은 두고 남은 것만 돌린다. 도킹은 가장 비싼 계산이라 다시 하지 않는다.
+        rest = [m for m in Chem.SDMolSupplier(str(DOCK / "ligands_gen.sdf"), removeHs=False)
+                if m is not None and m.GetProp("_Name") not in done]
+        print(f"     도킹 {len(done)} / {ok}개 완료 — 남은 {len(rest)}개만 이어서 돌린다")
+        if rest:
+            rest_in = DOCK / "ligands_gen_rest.sdf"
+            w = Chem.SDWriter(str(rest_in))
+            for m in rest:
+                w.write(m)
+            w.close()
+            dock.run_gnina(dock.common_args() +
+                           ["-l", rest_in.name, "-o", "docked_gen_rest.sdf",
+                            "--num_modes", str(dock.NUM_MODES)], "dock_gen_rest")
     else:
         print(f"     GNINA 도킹 {ok}개 (13단계와 같은 설정)")
         dock.run_gnina(dock.common_args() + ["-l", "ligands_gen.sdf", "-o", "docked_gen.sdf",
                                              "--num_modes", str(dock.NUM_MODES)], "dock_gen")
     scores = dock.read_scores(DOCK / "docked_gen.sdf")
+    rest_out = DOCK / "docked_gen_rest.sdf"
+    if rest_out.exists():
+        scores.update(dock.read_scores(rest_out))
     rows = [{"id": k, **v} for k, v in scores.items()]
     dg = pd.DataFrame(rows).rename(columns={"minimizedAffinity": "affinity_kcal_per_mol"})
     dg = dg.sort_values("affinity_kcal_per_mol")
