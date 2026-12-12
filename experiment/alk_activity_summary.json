@@ -1,0 +1,26 @@
+{
+  "타겟": "CHEMBL4247",
+  "타겟_이름": "ALK tyrosine kinase receptor (Homo sapiens)",
+  "출처": "https://www.ebi.ac.uk/chembl/api/data/activity?target_chembl_id=CHEMBL4247&standard_type=IC50",
+  "수집일_UTC": "2026-12-11T02:34:59Z",
+  "정제_단계별_개수": {
+    "원본_IC50_행": 4409,
+    "단위_nM": 4305,
+    "관계_등호": 3803,
+    "assay_type_B": 3795,
+    "pchembl_있음": 3781,
+    "구조_파싱_실패": 0,
+    "고유_분자": 2172,
+    "값_퍼짐_1log_이상": 215
+  },
+  "pIC50_통계": {
+    "n": 2172,
+    "min": 3.66,
+    "median": 7.47,
+    "max": 10.0,
+    "mean": 7.265,
+    "stdev": 1.212
+  },
+  "단위_설명": "pIC50 = -log10(IC50[M]). 값이 클수록 낮은 농도에서 50% 억제 → 활성이 높은 방향.",
+  "한계": "IC50은 측정 조건(ATP 농도·효소 구성체)에 따라 달라진다. 서로 다른 논문의 값을 중앙값으로 합친 것이므로 절대값보다 순위 해석이 안전하다."
+}

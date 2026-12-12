@@ -1,0 +1,101 @@
+# 자료 지도 — 어떤 파일에 무슨 수가 들어 있나
+
+SKILL.md 가 보고서를 쓸 때 참조하는 파일 목록이다. **여기 없는 값은 보고서에 쓰지 않는다.**
+모든 경로는 저장소 루트 기준이다.
+
+---
+
+## 1. 계산 코드 (`code/`)
+
+| 파일 | 하는 일 | 주요 산출물 |
+|---|---|---|
+| `00_target_evidence.py` | Open Targets·UniProt·RCSB PDB·ChEMBL 에서 근거 수집 | `experiment/target_evidence.json` |
+| `01_fetch_alk_activity.py` | ChEMBL ALK(CHEMBL4247) IC50 수집·정제 | `experiment/alk_activity_dataset.csv`, `alk_activity_summary.json` |
+| `02_screen_chembl.py` | ChEMBL 37 전체 → 해시 표본 → Ro5 → 골격별 대표 | `experiment/audit.csv`, `counts.csv`, `screen_meta.json` |
+| `03_alk_gnn_train.py` | D-MPNN 앙상블 학습, 골격/무작위 분할 비교 | `experiment/alk_gnn_metrics.json`, `models/*.ckpt` |
+| `04_solubility_mlp.py` | ESOL 로 MLP 학습 → 후보 logS 예측 | `experiment/solubility.csv`, `solubility_metrics.json` |
+| `05_predict_candidates.py` | 용해도 통과 후보에 활성 앙상블 적용 | `experiment/alk_pred_candidates.csv`, `alk_pred_meta.json` |
+| `06_admet.py` | ADMET-AI 로 안전 관문 통과 판정 | `experiment/admet_gate.csv`, `admet_meta.json` |
+| `07_reinvent_expand.py` | REINVENT4 사전학습 샘플링 + ALK 전이학습 | `experiment/reinvent/*_novel.csv`, `reinvent_generation_meta.json` |
+| `08_generated_screen.py` | 생성 분자에 동일 관문 적용 | `experiment/generated_screen.csv`, `generated_screen_meta.json` |
+| `09_shape_similarity.py` | crizotinib 과 3D 중첩 (도킹 대체) | `experiment/shape_similarity.csv`, `shape_meta.json` |
+| `10_final_selection.py` | 최종 후보 선정 + 검산표 | `experiment/final_candidates.csv`, `key_numbers.json` |
+| `11_figures.py` | 그림 생성 | `experiment/figures/*.png`, `figure_index.json` |
+
+전 과정 재실행: `python run_all.py`
+
+---
+
+## 2. 계산 증거 (`experiment/`)
+
+### 검산용 — 보고서를 쓰기 전에 먼저 읽는다
+- **`key_numbers.json`** — 단계별 후보 수, 최종 후보 ID, 강의 배포본 재현 검산 결과, 모델 성능 요약.
+  `최종_선정_규칙` 에 최종 후보를 고른 규칙이 적혀 있다.
+
+### 표 원자료 (CSV)
+| 파일 | 행의 뜻 | 주요 열 |
+|---|---|---|
+| `audit.csv` | ChEMBL 표본 후보 1개 | `id, smiles, MW, cLogP, HBD, HBA, violations, scaffold, scaffold_rank, status` |
+| `counts.csv` | 단계 1개 | `stage, n` |
+| `alk_activity_dataset.csv` | 학습용 ALK 분자 1개 | `chembl_id, smiles, pIC50, n_measurements, spread_log` |
+| `alk_gnn_test_predictions.csv` | 테스트셋 분자 1개 | `chembl_id, smiles, pIC50_true, pIC50_pred_ensemble` |
+| `solubility_test_predictions.csv` | ESOL 평가셋 분자 1개 | `compound_id, logS_true, logS_pred` |
+| `solubility.csv` | 골격별 대표 후보 1개 | `id, smiles, pred_logS, keep_logS_ge_neg4` |
+| `alk_pred_candidates.csv` | 용해도 통과 후보 1개 | `id, smiles, pred_logS, pIC50_pred, pIC50_sd, keep_pIC50_ge_7` |
+| `admet_predictions.csv` | ADMET 대상 후보 1개 | ADMET-AI 41개 엔드포인트 전체 |
+| `admet_gate.csv` | ADMET 대상 후보 1개 | 관문 항목 + `pass_*`, `admet_pass_count`, `admet_all_pass` |
+| `shape_similarity.csv` | 3D 계산 성공 후보 1개 | `O3A_score, shape_tanimoto_3d, morgan_tanimoto_2d` |
+| `generated_screen.csv` | 생성 분자 1개 | `source(prior/focused), pass_ro5, pass_logS, pIC50_pred, pass_pIC50` |
+| `final_candidates.csv` | 최종 후보 1개 | `rank, id, smiles, pIC50_pred, pred_logS, scaffold, admet_all_pass` |
+| `final_candidates_generated.csv` | 생성 분자 최종 후보 1개 | `rank, source, smiles, pIC50_pred, pred_logS` |
+
+### 설정·성능 (JSON) — 모델 이름, 버전, 임계값, 한계 문장이 들어 있다
+`target_evidence.json` · `screen_meta.json` · `alk_activity_summary.json` ·
+`alk_gnn_metrics.json` · `solubility_metrics.json` · `alk_pred_meta.json` ·
+`admet_meta.json` · `shape_meta.json` · `reinvent_generation_meta.json` ·
+`generated_screen_meta.json`
+
+각 JSON 에는 `한계` 항목이 있다. 보고서 7절은 이 문장들을 근거로 쓴다.
+
+### 그림 (`experiment/figures/`)
+`figure_index.json` 에 그림별 `파일 / 제목 / 설명 / 원자료` 가 들어 있다.
+보고서는 이 목록에 있는 그림만 쓴다.
+
+---
+
+## 3. 값을 읽는 법 (헷갈리기 쉬운 것)
+
+- **pIC50** = −log₁₀(IC50[M]). **클수록** 낮은 농도에서 억제 → 활성이 높은 방향.
+  7.0 = IC50 100 nM, 8.0 = 10 nM.
+- **logS** = log₁₀(mol/L). **클수록** 잘 녹는다. −4 보다 작으면 거의 녹지 않는다고 본다.
+- **ADMET 엔드포인트의 '양성'은 항목마다 뜻이 다르다.**
+  - 해로움(값↑ = 나쁨): `hERG`, `DILI`, `AMES`, `ClinTox`, `Carcinogens_Lagunin`
+  - 이로움(값↑ = 좋음): `HIA_Hou`, `Bioavailability_Ma`
+  - 경보(1 = 문제 구조 있음): `PAINS_alert`, `BRENK_alert`
+  - 참고값: `QED` (0~1, 약물유사성, 클수록 유리)
+- **`pIC50_sd`** 는 앙상블 seed 3개의 표준편차다. 크면 모델이 확신하지 못한다는 뜻이다.
+- **`admet_all_pass = 0`** 인 최종 후보는 관문을 전부 통과하지 못했지만 수를 채우려고
+  보충된 후보다. `key_numbers.json > 최종_선정_규칙` 을 함께 읽는다.
+
+## 4. 쓰면 안 되는 표현
+
+- "결합한다 / 효과가 있다 / 안전하다" → 전부 예측값이다. "예측 pIC50이 높다",
+  "이 모델들이 위험 신호를 내지 않았다" 로 쓴다.
+- 실험으로 검증했다는 뜻의 문장. 이 저장소에는 실험 데이터가 없다.
+- 돌리지 않은 모델 이름(GNINA, AutoDock 등). 도킹은 수행하지 않았고 그 이유는
+  `shape_meta.json > 도킹을_쓰지_않은_이유` 에 있다.
+
+## 뒤늦게 추가된 파일 (반드시 읽을 것)
+
+| 파일 | 무엇이 들어 있나 |
+|---|---|
+| `experiment/alk_gnn_ranking_metrics.json` | 활성 모델의 **순위 성능** — Spearman, ROC-AUC, 농축도. `농축도_최대_가능값`이 있다: 테스트 세트에 활성이 많으면 농축도에 천장이 생기므로, 이 값과 비교해야 한다. 1.46 배가 최대일 때 1.46 배는 완벽한 값이지 낮은 값이 아니다. 같은 파일의 `활성예측과_도킹의_일치도`는 활성 모델과 도킹이 같은 방향을 가리키는지를 담는다. |
+| `experiment/docking_meta.json` | GNINA 도킹 설정과 **재도킹 검증 결과**. `재도킹_검증.최저_RMSD_A` 가 2.0 이하여야 도킹 점수를 해석할 수 있다. `crizotinib_affinity` 는 후보 점수를 비교할 기준선이다. |
+| `experiment/generated_admet_dock_meta.json` | 생성 분자에 ChEMBL 후보와 **같은 관문**(ADMET 9개 + 도킹)을 적용한 결과. `도킹.일부만_도킹한_이유` 가 비어 있지 않으면 일부만 계산했다는 뜻이므로 그 사실을 적어야 한다. |
+| `experiment/docking/docking_results_generated.csv` | 생성 분자 도킹 점수. ChEMBL 경로의 `docking_results.csv` 와 같은 수용체·상자·설정으로 계산했다. |
+
+### 도킹 점수 읽는 법
+- `affinity_kcal_per_mol` : **낮을수록** 결합이 강하다. 음수다.
+- `CNNscore` : 0~1. 자세가 그럴듯한지에 대한 신경망 점수. **높을수록** 선호.
+- `CNNaffinity` : 신경망이 예측한 결합 세기. **높을수록** 선호.
+- affinity 와 CNN 점수는 **척도가 다르다. 더하거나 평균 내지 말 것.**

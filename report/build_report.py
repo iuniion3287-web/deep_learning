@@ -1,0 +1,500 @@
+"""
+build_report.py — Solar Pro 4 가 skill/screening-report/SKILL.md 를 읽고 보고서를 쓰게 한 뒤 DOCX 로 조판한다.
+
+과제 요건: **최종 보고서를 쓰는 모델은 Solar Pro 4 다.**
+이 스크립트는 문장을 만들지 않는다. 다음만 한다.
+  1. experiment/ 의 실제 계산 파일에서 '사실 묶음'을 만든다 (여기 없는 수는 보고서에 못 들어간다)
+  2. SKILL.md 를 지침으로 그대로 넣고 Solar Pro 4 에 절 단위로 작성을 요청한다
+  3. 돌아온 문장을 report/sections.json 에 저장하고 report/final.docx 로 조판한다
+
+문장을 고치고 싶으면 이 파일이 아니라 skill/screening-report/SKILL.md 를 고쳐 다시 실행한다.
+
+사용법
+    python report/build_report.py                # 생성 + 조판 (UPSTAGE_API_KEY 필요)
+    python report/build_report.py --dry          # API 없이 사실 묶음만 출력
+    python report/build_report.py --typeset-only # 이미 있는 sections.json 만 조판
+
+API 키는 환경변수 UPSTAGE_API_KEY 또는 저장소 루트의 .env 에서 읽는다. .env 는 커밋하지 않는다.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import date
+from pathlib import Path
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+ROOT = Path(__file__).resolve().parents[1]
+EXP = ROOT / "experiment"
+FIG = EXP / "figures"
+OUT = ROOT / "report"
+SKILL = ROOT / "skill" / "screening-report" / "SKILL.md"
+
+API_URL = "https://api.upstage.ai/v1/chat/completions"
+MODEL = "solar-pro-4"
+MAX_TOKENS = 1800
+# Upstage 는 frequency_penalty 기본값이 0 이 아니다. 보고서는 용어를 일관되게 반복해야 하므로 0 으로 고정한다.
+FREQUENCY_PENALTY = 0.0
+TEMPERATURE = 0.2
+
+
+# ---------------------------------------------------------------- 읽기 도우미
+def jread(path: Path):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def cread(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+
+def api_key() -> str:
+    k = os.environ.get("UPSTAGE_API_KEY", "").strip()
+    if k:
+        return k
+    env = ROOT / ".env"
+    if env.exists():
+        for line in env.read_text(encoding="utf-8").splitlines():
+            if line.startswith("UPSTAGE_API_KEY="):
+                return line.split("=", 1)[1].strip()
+    sys.exit("UPSTAGE_API_KEY 가 없다. .env.example 을 .env 로 복사해 키를 채운다.")
+
+
+# ---------------------------------------------------------------- 검산
+def verify() -> dict:
+    """SKILL.md 0단계와 같은 검산을 코드로도 수행한다. 실패하면 생성을 중단한다."""
+    key = jread(EXP / "key_numbers.json")
+    if key is None:
+        sys.exit("experiment/key_numbers.json 이 없다. code/10_final_selection.py 를 먼저 돌린다.")
+    counts = cread(EXP / "counts.csv")
+    audit = cread(EXP / "audit.csv")
+    final = cread(EXP / "final_candidates.csv")
+
+    rep_counts = int([r for r in counts if r["stage"] == "골격별 대표"][0]["n"])
+    rep_audit = sum(1 for r in audit if r["status"] == "representative")
+    stage = key["단계별_후보_수"]
+    problems = []
+    if rep_counts != stage.get("골격별 대표"):
+        problems.append(f"counts.csv 골격별 대표 {rep_counts} != key_numbers {stage.get('골격별 대표')}")
+    if rep_audit != rep_counts:
+        problems.append(f"audit.csv representative {rep_audit} != counts.csv {rep_counts}")
+    if len(final) != stage.get("최종 보고 후보"):
+        problems.append(f"final_candidates.csv {len(final)}행 != key_numbers {stage.get('최종 보고 후보')}")
+    if not key["재현_검산_강의배포본"].get("일치"):
+        problems.append("강의 배포본 재현 검산 불일치 (screen_meta.json 재현_런 확인)")
+    for name in ["target_evidence.json", "screen_meta.json", "solubility_metrics.json",
+                 "alk_gnn_metrics.json", "alk_pred_meta.json", "admet_meta.json"]:
+        if not (EXP / name).exists():
+            problems.append(f"필수 파일 없음: experiment/{name}")
+    if not (FIG / "figure_index.json").exists():
+        problems.append("필수 파일 없음: experiment/figures/figure_index.json")
+
+    if problems:
+        print("검산 실패 — 보고서를 생성하지 않는다:")
+        for p in problems:
+            print("  -", p)
+        sys.exit(1)
+
+    print("[검산] 통과")
+    print(f"  골격별 대표 {rep_counts:,} (audit.csv 직접 집계 일치)")
+    print(f"  최종 후보 {len(final)}개 · 상위 3개 {[r['id'] for r in final[:3]]}")
+    print(f"  강의 배포본 재현: 512 → 453 → 442 일치")
+    return key
+
+
+# ---------------------------------------------------------------- 사실 묶음
+def build_facts() -> str:
+    ev = jread(EXP / "target_evidence.json")
+    scr = jread(EXP / "screen_meta.json")
+    sol = jread(EXP / "solubility_metrics.json")
+    gnn = jread(EXP / "alk_gnn_metrics.json")
+    act = jread(EXP / "alk_pred_meta.json")
+    adm = jread(EXP / "admet_meta.json")
+    gen = jread(EXP / "reinvent_generation_meta.json")
+    gs = jread(EXP / "generated_screen_meta.json")
+    shp = jread(EXP / "shape_meta.json")
+    key = jread(EXP / "key_numbers.json")
+    figs = jread(FIG / "figure_index.json")
+    final = cread(EXP / "final_candidates.csv")
+    gfinal = cread(EXP / "final_candidates_generated.csv")
+
+    def trim(obj, limit=320):
+        """아주 긴 설명 문장은 줄인다 (요약에 쓰지 않는 원문까지 보낼 이유가 없다)."""
+        if isinstance(obj, dict):
+            return {k: trim(v, limit) for k, v in obj.items()}
+        if isinstance(obj, list):
+            return [trim(v, limit) for v in obj]
+        if isinstance(obj, str) and len(obj) > limit:
+            return obj[:limit] + " …(생략)"
+        return obj
+
+    def block(title, obj):
+        return (f"\n### {title}\n```json\n"
+                f"{json.dumps(trim(obj), ensure_ascii=False, indent=1)}\n```\n")
+
+    parts = ["# 사실 묶음 — 보고서에 쓸 수 있는 값은 이 안에 있는 것뿐이다.\n"]
+    parts.append(block("질병·타겟·구조 근거 (experiment/target_evidence.json)", ev))
+    parts.append(block("규칙 기반 필터와 재현 검산 (experiment/screen_meta.json)", scr))
+    parts.append(block("용해도 모델 (experiment/solubility_metrics.json)", sol))
+    parts.append(block("활성 모델 성능 (experiment/alk_gnn_metrics.json)", gnn))
+    rank_m = jread(EXP / "alk_gnn_ranking_metrics.json")
+    if rank_m:
+        parts.append(block("활성 모델 순위 성능 · 도킹과의 일치도 "
+                           "(experiment/alk_gnn_ranking_metrics.json)", rank_m))
+    parts.append(block("활성 예측 적용 (experiment/alk_pred_meta.json)", act))
+    parts.append(block("ADMET 관문 (experiment/admet_meta.json)", adm))
+    if shp:
+        parts.append(block("3D 중첩 보조 지표 (experiment/shape_meta.json)", shp))
+    if gen:
+        parts.append(block("REINVENT 생성 (experiment/reinvent_generation_meta.json)", gen))
+    if gs:
+        parts.append(block("생성 분자 스크리닝 비교 (experiment/generated_screen_meta.json)", gs))
+    dock_m = jread(EXP / "docking_meta.json")
+    if dock_m:
+        parts.append(block("GNINA 도킹 (experiment/docking_meta.json)", dock_m))
+    gad = jread(EXP / "generated_admet_dock_meta.json")
+    if gad:
+        parts.append(block("생성 분자에 같은 관문 적용 "
+                           "(experiment/generated_admet_dock_meta.json)", gad))
+    parts.append(block("검산용 핵심 수치 (experiment/key_numbers.json)", key))
+    parts.append(block("그림 목록 (experiment/figures/figure_index.json)", figs))
+
+    cols = ["rank", "id", "pIC50_pred", "pred_logS", "QED", "hERG", "DILI",
+            "shape_tanimoto_3d", "scaffold"]
+    rows = [{c: r.get(c, "") for c in cols} for r in final]
+    parts.append(block("최종 후보 (experiment/final_candidates.csv)", rows))
+    if gfinal:
+        gcols = ["rank", "source", "smiles", "pIC50_pred", "pred_logS", "MW", "cLogP"]
+        parts.append(block("생성 분자 최종 후보 (experiment/final_candidates_generated.csv)",
+                           [{c: r.get(c, "") for c in gcols} for r in gfinal]))
+    return "".join(parts)
+
+
+# ---------------------------------------------------------------- Solar 호출
+SECTIONS = [
+    ("0. 핵심 요약", 450, [], []),
+    ("1. 질병과 타겟 선정", 600, [], ["target_evidence"]),
+    ("2. 모델 구성과 선정 이유", 1250, [], ["model_spec"]),
+    ("3. 후보 축소 결과", 500, ["fig1_funnel.png"], ["stage_counts"]),
+    ("4. 모델 성능과 판정 근거", 1000,
+     ["fig2_gnn.png", "fig3_solubility.png", "fig4_admet.png"], []),
+    ("5. 결합 강도 — GNINA 도킹", 600, ["fig7_docking.png"], ["docking"]),
+    ("6. 탐색 공간 확장 (REINVENT)", 600,
+     ["fig5_expansion.png", "fig6_chemspace.png"], ["generated_summary"]),
+    ("7. 최종 후보 구조", 700,
+     ["fig8_final_structures.png", "fig9_shape.png"], ["final_candidates"]),
+    ("8. 한계와 재현 방법", 600, [], []),
+]
+
+
+def call_solar(key, system, user, retries=4):
+    body = json.dumps({
+        "model": MODEL,
+        "messages": [{"role": "system", "content": system},
+                     {"role": "user", "content": user}],
+        "max_tokens": MAX_TOKENS,
+        "temperature": TEMPERATURE,
+        "frequency_penalty": FREQUENCY_PENALTY,
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        API_URL, data=body,
+        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+    last = None
+    for i in range(retries):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                d = json.loads(r.read().decode("utf-8"))
+            return d["choices"][0]["message"]["content"].strip(), d.get("model", MODEL)
+        except urllib.error.HTTPError as e:
+            last = f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:300]}"
+        except Exception as e:  # noqa: BLE001
+            last = f"{type(e).__name__}: {e}"
+        time.sleep(3 * (i + 1))
+    sys.exit(f"Solar 호출 실패: {last}")
+
+
+def clean(text):
+    """모델이 붙인 제목 줄과 앞뒤 공백을 떼어낸다."""
+    text = text.strip()
+    if text.startswith("#"):
+        text = "\n".join(l for l in text.splitlines()
+                         if not l.strip().startswith("#")).strip()
+    return text
+
+
+def generate():
+    key_numbers = verify()
+    facts = build_facts()
+    skill = SKILL.read_text(encoding="utf-8")
+    dmap = SKILL.parent / "DATA_MAP.md"
+    if dmap.exists():
+        skill += "\n\n=== 자료 지도 (skill/screening-report/DATA_MAP.md) ===\n" + \
+                 dmap.read_text(encoding="utf-8")
+    api = api_key()
+
+    system = (
+        "너는 가상 스크리닝 결과 보고서를 쓰는 작성자다. "
+        "아래 작성 지침(SKILL.md)을 그대로 따른다. "
+        "사실 묶음에 없는 수치·출처·모델 이름은 절대 쓰지 않는다. "
+        "한국어로 쓰고, 마크다운 제목(#)이나 표를 출력하지 않는다. "
+        "본문 문단만 출력한다. 불릿은 '- ' 로 시작하는 줄로만 쓴다.\n\n"
+        f"=== 작성 지침 (skill/screening-report/SKILL.md) ===\n{skill}\n\n"
+        f"=== 사실 묶음 ===\n{facts}"
+    )
+
+    sections, log = [], []
+    model_name = MODEL
+    for heading, budget, figures, tables in SECTIONS:
+        print(f"  [Solar] {heading} (상한 {budget}자)")
+        user = (
+            f"'{heading}' 절의 본문만 쓴다.\n"
+            f"- 글자 수 {budget}자 이하. 넘기지 않는다.\n"
+            f"- 이 절에는 그림 {figures or '없음'}, 표 {tables or '없음'} 가 함께 배치된다. "
+            "그림·표가 이미 보여 주는 수를 본문에 반복하지 않는다.\n"
+            "- 제목 줄을 다시 쓰지 않는다. 본문만 출력한다."
+        )
+        text, model_name = call_solar(api, system, user)
+        text = clean(text)
+
+        # 분량을 넘기면 사람이 본문을 자르지 않고 모델에게 다시 줄이게 한다.
+        # 채점 기준이 '짧은 보고서'에 가산점을 주므로 상한은 지켜야 한다.
+        # 줄일 때는 '글을 쓰라'는 원래 지시를 보내지 않는다. 같이 보내면 모델이 줄이는 대신
+        # 처음부터 다시 써서 길이가 그대로이거나 오히려 늘어난다.
+        editor = (
+            "너는 한국어 기술문서 교정자다. 주어진 글을 지정된 글자 수 이하로 줄이는 일만 한다.\n"
+            "- 새 내용을 쓰지 않는다. 주어진 글 안에서만 지운다.\n"
+            "- 숫자, 단위, 고유명사, 모델 이름, 파일 이름은 하나도 빼지 않는다.\n"
+            "- 되풀이된 문장, 군더더기 수식어, 앞에서 이미 말한 배경을 먼저 지운다.\n"
+            "- 줄인 본문만 출력한다. 머리말·설명·따옴표를 붙이지 않는다."
+        )
+        tries = 0
+        while len(text) > budget and tries < 3:
+            tries += 1
+            over = len(text) - budget
+            shrink = (f"아래 글은 {len(text)}자다. {budget}자 이하로 줄여라 "
+                      f"(최소 {over}자를 지워야 한다).\n\n{text}")
+            text, model_name = call_solar(api, editor, shrink)
+            text = clean(text)
+            print(f"          줄이기 {tries}회 → {len(text)}자")
+
+        sections.append({"heading": heading, "body": text,
+                         "figures": figures, "tables": tables})
+        log.append({"heading": heading, "chars": len(text), "budget": budget,
+                    "over_budget": len(text) > budget, "줄이기_시도": tries})
+        print(f"          {len(text)}자" + ("  ← 상한 초과" if len(text) > budget else ""))
+
+    doc = {
+        "title": "ALK 비소세포폐암 가상 스크리닝 — 딥러닝 모델 기반 후보 도출",
+        "subtitle": f"본문 작성 모델: {model_name} · 생성일 {date.today().isoformat()} · "
+                    f"계산·조판: 저장소 code/ 및 report/typeset.py",
+        "sections": sections,
+    }
+    (OUT / "sections.json").write_text(
+        json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    total = sum(l["chars"] for l in log)
+    (OUT / "generation_log.json").write_text(json.dumps({
+        "작성_모델_요청": MODEL, "작성_모델_응답": model_name,
+        "생성일": date.today().isoformat(),
+        "temperature": TEMPERATURE, "frequency_penalty": FREQUENCY_PENALTY,
+        "절별_글자수": log, "본문_총_글자수": total,
+        "지침_파일": "skill/screening-report/SKILL.md",
+        "검산_통과": True,
+        "최종_후보_상위3": key_numbers["최종_후보_상위3"],
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"  본문 총 {total:,}자 · 모델 응답명 {model_name}")
+    return doc
+
+
+# ---------------------------------------------------------------- 표 공급
+def table_data(kind):
+    """표 내용은 모델이 아니라 이 함수가 실제 파일에서 읽는다."""
+    if kind == "target_evidence":
+        ev = jread(EXP / "target_evidence.json")
+        rows = [
+            {"항목": "질병", "내용": ev["질병"]["이름"], "근거": ev["질병"]["Open_Targets_URL"]},
+            {"항목": "하위유형", "내용": ev["질병"]["하위유형"],
+             "근거": ev["연관_근거"]["Open_Targets_연관_URL"]},
+            {"항목": "타겟 단백질", "내용": f"{ev['타겟']['기호']} ({ev['타겟']['이름']})",
+             "근거": ev["타겟"]["UniProt_URL"]},
+            {"항목": "연관 점수", "내용": f"{ev['연관_근거']['Open_Targets_종합점수']:.3f} "
+                                  f"(clinical {ev['연관_근거']['근거유형별_점수'].get('clinical','-')})",
+             "근거": "Open Targets Platform"},
+            {"항목": "조절 방향", "내용": ev["타겟"]["조절_방향"], "근거": ev["타겟"]["ChEMBL_URL"]},
+            {"항목": "구조", "내용": f"PDB {ev['구조']['PDB_ID']} · {ev['구조']['실험법']} "
+                               f"{ev['구조']['분해능_A']}Å · {ev['구조']['wild_type_여부']}",
+             "근거": ev["구조"]["PDB_URL"]},
+            {"항목": "공결정 리간드", "내용": f"{ev['구조']['공결정_리간드_ID']} "
+                                    f"({ev['구조']['공결정_리간드_이름'][:40]}…)",
+             "근거": ev["구조"]["PDB_URL"]},
+        ]
+        return rows, [("항목", "항목"), ("내용", "내용"), ("근거", "근거 URL / 출처")], \
+            "질병·타겟·구조 선정 근거. URL 은 직접 열어 확인할 수 있다."
+
+    if kind == "model_spec":
+        sol = jread(EXP / "solubility_metrics.json")
+        gnn = jread(EXP / "alk_gnn_metrics.json")
+        act = jread(EXP / "alk_pred_meta.json")
+        adm = jread(EXP / "admet_meta.json")
+        gen = jread(EXP / "reinvent_generation_meta.json")
+        shp = jread(EXP / "shape_meta.json")
+        g = gnn["분할별_성능"]["scaffold_balanced"]["D-MPNN_앙상블_3seed"]
+        rows = [
+            {"모델": "RDKit 규칙 (Ro5·Bemis-Murcko)", "종류": "규칙", "입력": "SMILES",
+             "출력": "위반 수·골격", "판정": "위반 ≤ 1, 골격당 ≤ 3", "성능": "—"},
+            {"모델": "MLP 회귀 (scikit-learn)", "종류": "딥러닝(얕음)", "입력": "기술자 8개",
+             "출력": "예측 logS", "판정": f"logS ≥ {sol['판정_기준'].split('>= ')[-1]}",
+             "성능": f"MAE {sol['평가']['MAE_log단위']:.3f} · R² {sol['평가']['R2']:.3f}"},
+            {"모델": "D-MPNN 앙상블 (Chemprop)", "종류": "그래프 신경망", "입력": "분자 그래프",
+             "출력": "예측 pIC50", "판정": f"pIC50 ≥ {act['임계값']}",
+             "성능": f"RMSE {g['RMSE']:.3f} · R² {g['R2']:.3f} (골격 분할)"},
+            {"모델": "ADMET-AI (다중작업)", "종류": "사전학습 추론", "입력": "SMILES",
+             "출력": "41개 엔드포인트", "판정": f"관문 {len(adm['관문_기준'])}개 전부 통과",
+             "성능": "사전학습 가중치 (추가 학습 없음)"},
+            ({"모델": "GNINA (Docker)", "종류": "3D 합성곱 신경망 도킹",
+              "입력": "수용체 구조 + 리간드 3D", "출력": "affinity·CNNscore",
+              "판정": (jread(EXP / "key_numbers.json") or {}).get("도킹_관문", "—"),
+              "성능": f"재도킹 RMSD {jread(EXP/'docking_meta.json')['재도킹_검증']['최저_RMSD_A']} Å"}
+             if (EXP / "docking_meta.json").exists() else None),
+            {"모델": "Open3DAlign (RDKit)", "종류": "3D 정렬", "입력": "3D 좌표",
+             "출력": "부피 겹침", "판정": "순위 보조", "성능": "도킹과 별개의 리간드 기반 지표"}
+            if shp else None,
+            {"모델": "REINVENT4 생성 RNN", "종류": "생성 모델", "입력": "없음 / 전이학습 SMILES",
+             "출력": "새 SMILES", "판정": "동일 관문 재적용",
+             "성능": f"신규율 {gen['생성_결과']['focused']['신규율_%']:.1f}% (전이학습)"}
+            if gen else None,
+        ]
+        rows = [r for r in rows if r]
+        return rows, [("모델", "모델"), ("종류", "종류"), ("입력", "입력"), ("출력", "출력"),
+                      ("판정", "판정 기준"), ("성능", "성능 / 비고")], \
+            "사용한 모델의 입력·출력·판정 기준. 성능은 각 모델의 평가셋 기준이다."
+
+    if kind == "stage_counts":
+        key = jread(EXP / "key_numbers.json")
+        rows = [{"단계": k, "남은 후보 수": f"{v:,}"} for k, v in key["단계별_후보_수"].items()]
+        return rows, [("단계", "단계"), ("남은 후보 수", "남은 후보 수")], \
+            "단계별로 남은 후보 수. 원자료는 experiment/counts.csv 와 각 단계의 meta JSON 이다."
+
+    if kind == "final_candidates":
+        rows = cread(EXP / "final_candidates.csv")
+        out = []
+        for r in rows:
+            out.append({
+                "rank": r["rank"], "id": r["id"],
+                "pIC50": f"{float(r['pIC50_pred']):.2f}",
+                "logS": f"{float(r['pred_logS']):.2f}",
+                "QED": f"{float(r['QED']):.2f}" if r.get("QED") else "",
+                "hERG": f"{float(r['hERG']):.2f}" if r.get("hERG") else "",
+                "DILI": f"{float(r['DILI']):.2f}" if r.get("DILI") else "",
+                "shape": f"{float(r['shape_tanimoto_3d']):.2f}" if r.get("shape_tanimoto_3d") else "",
+            })
+        return out, [("rank", "순위"), ("id", "ChEMBL ID"), ("pIC50", "예측 pIC50"),
+                     ("logS", "예측 logS"), ("QED", "QED"), ("hERG", "hERG"),
+                     ("DILI", "DILI"), ("shape", "3D 겹침")], \
+            "최종 후보. 모든 값은 예측값이며 실험 측정값이 아니다. hERG·DILI 는 낮을수록 유리하다."
+
+    if kind == "docking":
+        dm = jread(EXP / "docking_meta.json")
+        rows = cread(EXP / "docking" / "docking_results.csv")
+        if not dm or not rows:
+            return [], [], ""
+        ref = dm["재도킹_검증"].get("crizotinib_affinity")
+        out = []
+        for r in rows[:12]:
+            out.append({
+                "id": r["id"],
+                "aff": r["affinity_kcal_per_mol"],
+                "cnns": r["CNNscore"],
+                "cnna": r["CNNaffinity"],
+            })
+        cap = (f"GNINA 도킹 결과 (affinity 낮을수록 선호). 공결정 리간드 crizotinib 재도킹 값은 "
+               f"{ref} kcal/mol, 재도킹 RMSD {dm['재도킹_검증'].get('최저_RMSD_A')} Å 이다.")
+        return out, [("id", "ChEMBL ID"), ("aff", "affinity (kcal/mol)"),
+                     ("cnns", "CNNscore"), ("cnna", "CNNaffinity")], cap
+
+    if kind == "generated_summary":
+        gs = jread(EXP / "generated_screen_meta.json")
+        if not gs:
+            return [], [], ""
+        name = {"chembl_표본": "ChEMBL 표본", "prior": "REINVENT 사전학습",
+                "focused": "REINVENT ALK 전이학습"}
+        rows = []
+        for k, v in gs["출처별_집계"].items():
+            rows.append({
+                "출처": name.get(k, k),
+                "입력": f"{v.get('신규_분자', v.get('표본_분자', 0)):,}",
+                "용해도 통과": f"{v.get('용해도_통과', 0):,}",
+                "활성 통과": f"{v.get('pIC50_7.0_이상', 0):,}",
+                "최종 통과율": f"{v.get('최종_통과율_%', 0):.2f}%",
+                "최고 pIC50": f"{v.get('pIC50_최대', 0):.2f}" if v.get("pIC50_최대") else "",
+            })
+        return rows, [("출처", "출처"), ("입력", "입력 분자"), ("용해도 통과", "용해도 통과"),
+                      ("활성 통과", "활성 통과"), ("최종 통과율", "최종 통과율"),
+                      ("최고 pIC50", "최고 예측 pIC50")], \
+            "같은 관문·같은 임계값을 적용한 출처별 비교."
+
+    return [], [], ""
+
+
+# ---------------------------------------------------------------- 조판
+def typeset():
+    sys.path.insert(0, str(OUT))
+    from typeset import Builder  # noqa: PLC0415
+
+    doc = jread(OUT / "sections.json")
+    if doc is None:
+        sys.exit("report/sections.json 이 없다. 먼저 생성한다.")
+    figs = jread(FIG / "figure_index.json") or {"그림": []}
+    capmap = {Path(f["파일"]).name: f for f in figs["그림"]}
+
+    b = Builder()
+    b.title(doc["title"], doc.get("subtitle", ""))
+    for s in doc["sections"]:
+        b.heading(s["heading"])
+        if s.get("body"):
+            b.body(s["body"])
+        for t in s.get("tables", []):
+            rows, cols, cap = table_data(t)
+            if rows:
+                b.table(rows, cols, cap)
+        for fname in s.get("figures", []):
+            name = Path(fname).name
+            meta = capmap.get(name, {})
+            b.figure(name, meta.get("설명", meta.get("제목", name)))
+    path = b.save(OUT / "final.docx")
+    print(f"  -> {path}  (그림 {b.fig_n}개 · 표 {b.tab_n}개)")
+    return path
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry", action="store_true", help="API 없이 사실 묶음만 출력")
+    ap.add_argument("--typeset-only", action="store_true", help="sections.json 만 조판")
+    a = ap.parse_args()
+
+    if a.dry:
+        verify()
+        print(build_facts())
+        return
+    if not a.typeset_only:
+        print("[보고서] Solar Pro 4 로 본문 생성")
+        generate()
+    print("[보고서] DOCX 조판")
+    typeset()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

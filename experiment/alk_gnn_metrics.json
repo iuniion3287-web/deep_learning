@@ -1,0 +1,118 @@
+{
+  "모델": "Chemprop 2.3.1 D-MPNN (Directed Message Passing Neural Network)",
+  "역할": "후보 분자의 ALK 억제 활성 pIC50 예측 (회귀)",
+  "입력": "분자 그래프 (원자=노드, 결합=엣지). Chemprop 기본 featurizer.",
+  "출력": "pIC50 = -log10(IC50[M]). 클수록 활성이 높은 방향.",
+  "학습_데이터": {
+    "출처": "ChEMBL 37 / target CHEMBL4247 (사람 ALK), IC50, assay_type=B, pchembl 보유",
+    "분자_수": 2172,
+    "pIC50_범위": [
+      3.66,
+      10.0
+    ],
+    "pIC50_중앙값": 7.47
+  },
+  "앙상블": {
+    "seed": [
+      13,
+      29,
+      47
+    ],
+    "결합방식": "예측값 산술평균"
+  },
+  "하이퍼파라미터": {
+    "message_passing": "BondMessagePassing(depth=3, d_h=300)",
+    "aggregation": "mean",
+    "ffn": "2 layer, hidden 300",
+    "batch_size": 64,
+    "max_epochs": 60,
+    "early_stopping": "val_loss patience 15",
+    "분할_seed": 13,
+    "분할_비율": [
+      0.8,
+      0.1,
+      0.1
+    ],
+    "장치": "CPU"
+  },
+  "분할별_성능": {
+    "scaffold_balanced": {
+      "학습": 1738,
+      "검증": 217,
+      "테스트": 217,
+      "D-MPNN_단일_seed별": [
+        {
+          "RMSE": 0.7845,
+          "MAE": 0.6047,
+          "R2": 0.2491
+        },
+        {
+          "RMSE": 0.8323,
+          "MAE": 0.6458,
+          "R2": 0.1548
+        },
+        {
+          "RMSE": 0.8107,
+          "MAE": 0.648,
+          "R2": 0.1983
+        }
+      ],
+      "D-MPNN_앙상블_3seed": {
+        "RMSE": 0.7766,
+        "MAE": 0.6067,
+        "R2": 0.2642
+      },
+      "대조군_RandomForest_기술자6": {
+        "RMSE": 0.7964,
+        "MAE": 0.6269,
+        "R2": 0.2262
+      },
+      "파라미터_수": 409201,
+      "체크포인트": [
+        "alk_dmpnn_scaffold_balanced_seed13.ckpt",
+        "alk_dmpnn_scaffold_balanced_seed29.ckpt",
+        "alk_dmpnn_scaffold_balanced_seed47.ckpt"
+      ]
+    },
+    "random": {
+      "학습": 1737,
+      "검증": 217,
+      "테스트": 218,
+      "D-MPNN_단일_seed별": [
+        {
+          "RMSE": 0.896,
+          "MAE": 0.7423,
+          "R2": 0.4282
+        },
+        {
+          "RMSE": 1.155,
+          "MAE": 0.9778,
+          "R2": 0.0497
+        },
+        {
+          "RMSE": 0.656,
+          "MAE": 0.5148,
+          "R2": 0.6935
+        }
+      ],
+      "D-MPNN_앙상블_3seed": {
+        "RMSE": 0.8005,
+        "MAE": 0.6654,
+        "R2": 0.5435
+      },
+      "대조군_RandomForest_기술자6": {
+        "RMSE": 0.8511,
+        "MAE": 0.6599,
+        "R2": 0.484
+      },
+      "파라미터_수": 409201,
+      "체크포인트": [
+        "alk_dmpnn_random_seed13.ckpt",
+        "alk_dmpnn_random_seed29.ckpt",
+        "alk_dmpnn_random_seed47.ckpt"
+      ]
+    }
+  },
+  "선택": "후보 선별에는 scaffold_balanced 앙상블을 쓴다 (보수적).",
+  "한계": "scaffold 분할 성능이 random 분할보다 낮은 것은 정상이며, 처음 보는 계열에 대한 예측 오차가 이 값이라는 뜻이다. 예측 pIC50은 실험 측정값이 아니고 결합을 증명하지 않는다. ChEMBL 무작위 표본은 학습 데이터와 화학적으로 멀어 실제 오차는 이 값보다 클 수 있다."
+}

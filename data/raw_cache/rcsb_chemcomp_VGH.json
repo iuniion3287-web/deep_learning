@@ -1,0 +1,814 @@
+{
+ "chem_comp": {
+  "formula": "C21 H22 Cl2 F N5 O",
+  "formula_weight": 450.337,
+  "id": "VGH",
+  "name": "3-[(1R)-1-(2,6-dichloro-3-fluorophenyl)ethoxy]-5-(1-piperidin-4-yl-1H-pyrazol-4-yl)pyridin-2-amine",
+  "pdbx_ambiguous_flag": "N",
+  "pdbx_formal_charge": 0,
+  "pdbx_initial_date": "2009-04-20T00:00:00.000+00:00",
+  "pdbx_modified_date": "2020-06-17T00:00:00.000+00:00",
+  "pdbx_processing_site": "EBI",
+  "pdbx_release_status": "REL",
+  "three_letter_code": "VGH",
+  "type": "non-polymer"
+ },
+ "chem_comp_bond": [
+  {
+   "atom_id_1": "CL",
+   "atom_id_2": "C13",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C13",
+   "atom_id_2": "C3",
+   "pdbx_aromatic_flag": "Y",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C13",
+   "atom_id_2": "C17",
+   "pdbx_aromatic_flag": "Y",
+   "pdbx_stereo_config": "N",
+   "value_order": "doub"
+  },
+  {
+   "atom_id_1": "C3",
+   "atom_id_2": "C2",
+   "pdbx_aromatic_flag": "Y",
+   "pdbx_stereo_config": "N",
+   "value_order": "doub"
+  },
+  {
+   "atom_id_1": "C2",
+   "atom_id_2": "C12",
+   "pdbx_aromatic_flag": "Y",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C12",
+   "atom_id_2": "F",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C12",
+   "atom_id_2": "C18",
+   "pdbx_aromatic_flag": "Y",
+   "pdbx_stereo_config": "N",
+   "value_order": "doub"
+  },
+  {
+   "atom_id_1": "C17",
+   "atom_id_2": "C18",
+   "pdbx_aromatic_flag": "Y",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C17",
+   "atom_id_2": "C21",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C18",
+   "atom_id_2": "CL2",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C21",
+   "atom_id_2": "C1",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C21",
+   "atom_id_2": "O27",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "O27",
+   "atom_id_2": "C15",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C15",
+   "atom_id_2": "C4",
+   "pdbx_aromatic_flag": "Y",
+   "pdbx_stereo_config": "N",
+   "value_order": "doub"
+  },
+  {
+   "atom_id_1": "C15",
+   "atom_id_2": "C19",
+   "pdbx_aromatic_flag": "Y",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C4",
+   "atom_id_2": "C14",
+   "pdbx_aromatic_flag": "Y",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C19",
+   "atom_id_2": "N22",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C19",
+   "atom_id_2": "N23",
+   "pdbx_aromatic_flag": "Y",
+   "pdbx_stereo_config": "N",
+   "value_order": "doub"
+  },
+  {
+   "atom_id_1": "N23",
+   "atom_id_2": "C5",
+   "pdbx_aromatic_flag": "Y",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C5",
+   "atom_id_2": "C14",
+   "pdbx_aromatic_flag": "Y",
+   "pdbx_stereo_config": "N",
+   "value_order": "doub"
+  },
+  {
+   "atom_id_1": "C14",
+   "atom_id_2": "C16",
+   "pdbx_aromatic_flag": "Y",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C16",
+   "atom_id_2": "C6",
+   "pdbx_aromatic_flag": "Y",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C16",
+   "atom_id_2": "C7",
+   "pdbx_aromatic_flag": "Y",
+   "pdbx_stereo_config": "N",
+   "value_order": "doub"
+  },
+  {
+   "atom_id_1": "C6",
+   "atom_id_2": "N24",
+   "pdbx_aromatic_flag": "Y",
+   "pdbx_stereo_config": "N",
+   "value_order": "doub"
+  },
+  {
+   "atom_id_1": "C7",
+   "atom_id_2": "N26",
+   "pdbx_aromatic_flag": "Y",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "N26",
+   "atom_id_2": "N24",
+   "pdbx_aromatic_flag": "Y",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "N26",
+   "atom_id_2": "C20",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C20",
+   "atom_id_2": "C8",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C20",
+   "atom_id_2": "C9",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C8",
+   "atom_id_2": "C10",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C10",
+   "atom_id_2": "N25",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "N25",
+   "atom_id_2": "C11",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C11",
+   "atom_id_2": "C9",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C3",
+   "atom_id_2": "H3",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C2",
+   "atom_id_2": "H2",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C21",
+   "atom_id_2": "H21",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C1",
+   "atom_id_2": "H11C",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C1",
+   "atom_id_2": "H12C",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C1",
+   "atom_id_2": "H13C",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C4",
+   "atom_id_2": "H4",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "N22",
+   "atom_id_2": "H221",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "N22",
+   "atom_id_2": "H222",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C5",
+   "atom_id_2": "H5",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C6",
+   "atom_id_2": "H6",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C7",
+   "atom_id_2": "H7",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C20",
+   "atom_id_2": "H20",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C8",
+   "atom_id_2": "H81C",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C8",
+   "atom_id_2": "H82C",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C9",
+   "atom_id_2": "H91C",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C9",
+   "atom_id_2": "H92C",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C10",
+   "atom_id_2": "H101",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C10",
+   "atom_id_2": "H102",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "N25",
+   "atom_id_2": "H25",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C11",
+   "atom_id_2": "H111",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  },
+  {
+   "atom_id_1": "C11",
+   "atom_id_2": "H112",
+   "pdbx_aromatic_flag": "N",
+   "pdbx_stereo_config": "N",
+   "value_order": "sing"
+  }
+ ],
+ "pdbx_chem_comp_audit": [
+  {
+   "action_type": "Create component",
+   "comp_id": "VGH",
+   "date": "2009-04-20T00:00:00.000+00:00",
+   "ordinal": 1
+  },
+  {
+   "action_type": "Modify aromatic_flag",
+   "comp_id": "VGH",
+   "date": "2011-06-04T00:00:00.000+00:00",
+   "ordinal": 2
+  },
+  {
+   "action_type": "Modify descriptor",
+   "comp_id": "VGH",
+   "date": "2011-06-04T00:00:00.000+00:00",
+   "ordinal": 3
+  },
+  {
+   "action_type": "Modify synonyms",
+   "comp_id": "VGH",
+   "date": "2020-06-05T00:00:00.000+00:00",
+   "ordinal": 4
+  }
+ ],
+ "pdbx_chem_comp_descriptor": [
+  {
+   "comp_id": "VGH",
+   "descriptor": "Clc1ccc(F)c(Cl)c1C(Oc2cc(cnc2N)c3cnn(c3)C4CCNCC4)C",
+   "program": "ACDLabs",
+   "program_version": "10.04",
+   "type": "SMILES"
+  },
+  {
+   "comp_id": "VGH",
+   "descriptor": "C[C@@H](Oc1cc(cnc1N)c2cnn(c2)C3CCNCC3)c4c(Cl)ccc(F)c4Cl",
+   "program": "CACTVS",
+   "program_version": "3.352",
+   "type": "SMILES_CANONICAL"
+  },
+  {
+   "comp_id": "VGH",
+   "descriptor": "C[CH](Oc1cc(cnc1N)c2cnn(c2)C3CCNCC3)c4c(Cl)ccc(F)c4Cl",
+   "program": "CACTVS",
+   "program_version": "3.352",
+   "type": "SMILES"
+  },
+  {
+   "comp_id": "VGH",
+   "descriptor": "C[C@H](c1c(ccc(c1Cl)F)Cl)Oc2cc(cnc2N)c3cnn(c3)C4CCNCC4",
+   "program": "OpenEye OEToolkits",
+   "program_version": "1.6.1",
+   "type": "SMILES_CANONICAL"
+  },
+  {
+   "comp_id": "VGH",
+   "descriptor": "CC(c1c(ccc(c1Cl)F)Cl)Oc2cc(cnc2N)c3cnn(c3)C4CCNCC4",
+   "program": "OpenEye OEToolkits",
+   "program_version": "1.6.1",
+   "type": "SMILES"
+  },
+  {
+   "comp_id": "VGH",
+   "descriptor": "InChI=1S/C21H22Cl2FN5O/c1-12(19-16(22)2-3-17(24)20(19)23)30-18-8-13(9-27-21(18)25)14-10-28-29(11-14)15-4-6-26-7-5-15/h2-3,8-12,15,26H,4-7H2,1H3,(H2,25,27)/t12-/m1/s1",
+   "program": "InChI",
+   "program_version": "1.03",
+   "type": "InChI"
+  },
+  {
+   "comp_id": "VGH",
+   "descriptor": "KTEIFNKAUNYNJU-GFCCVEGCSA-N",
+   "program": "InChI",
+   "program_version": "1.03",
+   "type": "InChIKey"
+  }
+ ],
+ "pdbx_chem_comp_identifier": [
+  {
+   "comp_id": "VGH",
+   "identifier": "3-[(1R)-1-(2,6-dichloro-3-fluorophenyl)ethoxy]-5-(1-piperidin-4-yl-1H-pyrazol-4-yl)pyridin-2-amine",
+   "program": "ACDLabs",
+   "program_version": "10.04",
+   "type": "SYSTEMATIC NAME"
+  },
+  {
+   "comp_id": "VGH",
+   "identifier": "3-[(1R)-1-(2,6-dichloro-3-fluoro-phenyl)ethoxy]-5-(1-piperidin-4-ylpyrazol-4-yl)pyridin-2-amine",
+   "program": "OpenEye OEToolkits",
+   "program_version": "1.6.1",
+   "type": "SYSTEMATIC NAME"
+  }
+ ],
+ "rcsb_chem_comp_annotation": [
+  {
+   "annotation_id": "L01ED01",
+   "assignment_version": "5.1",
+   "description": "ATC matching InChIKey in DrugBank",
+   "name": "crizotinib",
+   "provenance_source": "DrugBank",
+   "type": "ATC",
+   "annotation_lineage": [
+    {
+     "id": "L",
+     "name": "ANTINEOPLASTIC AND IMMUNOMODULATING AGENTS"
+    },
+    {
+     "depth": 1,
+     "id": "L01",
+     "name": "ANTINEOPLASTIC AGENTS"
+    },
+    {
+     "depth": 2,
+     "id": "L01E",
+     "name": "PROTEIN KINASE INHIBITORS, ANTINEOPLASTIC AND IMMUNOMODULATING AGENTS"
+    },
+    {
+     "depth": 3,
+     "id": "L01ED",
+     "name": "Anaplastic lymphoma kinase (ALK) inhibitors"
+    },
+    {
+     "depth": 4,
+     "id": "L01ED01",
+     "name": "crizotinib"
+    }
+   ]
+  }
+ ],
+ "rcsb_chem_comp_container_identifiers": {
+  "atc_codes": [
+   "L01ED01"
+  ],
+  "comp_id": "VGH",
+  "drugbank_id": "DB08865",
+  "rcsb_id": "VGH"
+ },
+ "rcsb_chem_comp_descriptor": {
+  "InChI": "InChI=1S/C21H22Cl2FN5O/c1-12(19-16(22)2-3-17(24)20(19)23)30-18-8-13(9-27-21(18)25)14-10-28-29(11-14)15-4-6-26-7-5-15/h2-3,8-12,15,26H,4-7H2,1H3,(H2,25,27)/t12-/m1/s1",
+  "InChIKey": "KTEIFNKAUNYNJU-GFCCVEGCSA-N",
+  "SMILES": "CC(c1c(ccc(c1Cl)F)Cl)Oc2cc(cnc2N)c3cnn(c3)C4CCNCC4",
+  "SMILES_stereo": "C[C@H](c1c(ccc(c1Cl)F)Cl)Oc2cc(cnc2N)c3cnn(c3)C4CCNCC4",
+  "comp_id": "VGH"
+ },
+ "rcsb_chem_comp_info": {
+  "atom_count": 52,
+  "atom_count_chiral": 1,
+  "atom_count_heavy": 30,
+  "bond_count": 55,
+  "bond_count_aromatic": 18,
+  "comp_id": "VGH",
+  "initial_deposition_date": "2009-04-20T00:00:00.000+00:00",
+  "initial_release_date": "2009-06-02T00:00:00.000+00:00",
+  "release_status": "REL",
+  "revision_date": "2020-06-05T00:00:00.000+00:00"
+ },
+ "rcsb_chem_comp_related": [
+  {
+   "comp_id": "VGH",
+   "ordinal": 1,
+   "related_mapping_method": "matching InChIKey in DrugBank",
+   "resource_accession_code": "DB08865",
+   "resource_name": "DrugBank"
+  },
+  {
+   "comp_id": "VGH",
+   "ordinal": 2,
+   "related_mapping_method": "assigned by PDB",
+   "resource_accession_code": "JURZOO",
+   "resource_name": "CCDC/CSD"
+  },
+  {
+   "comp_id": "VGH",
+   "ordinal": 3,
+   "related_mapping_method": "assigned by PDB",
+   "resource_accession_code": "JURZOO01",
+   "resource_name": "CCDC/CSD"
+  },
+  {
+   "comp_id": "VGH",
+   "ordinal": 4,
+   "related_mapping_method": "assigned by PDB",
+   "resource_accession_code": "7126899",
+   "resource_name": "COD"
+  },
+  {
+   "comp_id": "VGH",
+   "ordinal": 5,
+   "related_mapping_method": "matching InChIKey in PubChem",
+   "resource_accession_code": "11626560",
+   "resource_name": "PubChem"
+  },
+  {
+   "comp_id": "VGH",
+   "ordinal": 6,
+   "related_mapping_method": "assigned by PubChem resource",
+   "resource_accession_code": "877399-52-5",
+   "resource_name": "CAS"
+  },
+  {
+   "comp_id": "VGH",
+   "ordinal": 7,
+   "related_mapping_method": "assigned by PubChem resource",
+   "resource_accession_code": "CHEBI:64310",
+   "resource_name": "ChEBI"
+  },
+  {
+   "comp_id": "VGH",
+   "ordinal": 8,
+   "related_mapping_method": "assigned by PubChem resource",
+   "resource_accession_code": "CHEMBL601719",
+   "resource_name": "ChEMBL"
+  },
+  {
+   "comp_id": "VGH",
+   "ordinal": 9,
+   "related_mapping_method": "matching ChEMBL ID in Pharos",
+   "resource_accession_code": "CHEMBL601719",
+   "resource_name": "Pharos"
+  }
+ ],
+ "rcsb_chem_comp_synonyms": [
+  {
+   "comp_id": "VGH",
+   "name": "3-[(1R)-1-(2,6-dichloro-3-fluorophenyl)ethoxy]-5-(1-piperidin-4-yl-1H-pyrazol-4-yl)pyridin-2-amine",
+   "ordinal": 1,
+   "provenance_source": "PDB Reference Data",
+   "type": "Preferred Name"
+  },
+  {
+   "comp_id": "VGH",
+   "name": "CRIZOTINIB",
+   "ordinal": 2,
+   "provenance_source": "PDB Reference Data",
+   "type": "Synonym"
+  },
+  {
+   "comp_id": "VGH",
+   "name": "3-[(1R)-1-(2,6-dichloro-3-fluorophenyl)ethoxy]-5-(1-piperidin-4-yl-1H-pyrazol-4-yl)pyridin-2-amine",
+   "ordinal": 3,
+   "provenance_source": "ACDLabs",
+   "type": "Systematic Name"
+  },
+  {
+   "comp_id": "VGH",
+   "name": "3-[(1R)-1-(2,6-dichloro-3-fluoro-phenyl)ethoxy]-5-(1-piperidin-4-ylpyrazol-4-yl)pyridin-2-amine",
+   "ordinal": 4,
+   "provenance_source": "OpenEye OEToolkits",
+   "type": "Systematic Name"
+  },
+  {
+   "comp_id": "VGH",
+   "name": "Crizotinibum",
+   "ordinal": 5,
+   "provenance_source": "DrugBank",
+   "type": "Synonym"
+  },
+  {
+   "comp_id": "VGH",
+   "name": "Crizotinib",
+   "ordinal": 6,
+   "provenance_source": "DrugBank",
+   "type": "Synonym"
+  },
+  {
+   "comp_id": "VGH",
+   "name": "(R)-crizotinib",
+   "ordinal": 7,
+   "provenance_source": "DrugBank",
+   "type": "Synonym"
+  }
+ ],
+ "rcsb_chem_comp_target": [
+  {
+   "comp_id": "VGH",
+   "interaction_type": "target",
+   "name": "ALK tyrosine kinase receptor",
+   "ordinal": 1,
+   "provenance_source": "DrugBank",
+   "reference_database_accession_code": "Q9UM73",
+   "reference_database_name": "UniProt",
+   "target_actions": [
+    "inhibitor"
+   ]
+  },
+  {
+   "comp_id": "VGH",
+   "interaction_type": "target",
+   "name": "Hepatocyte growth factor receptor",
+   "ordinal": 2,
+   "provenance_source": "DrugBank",
+   "reference_database_accession_code": "P08581",
+   "reference_database_name": "UniProt",
+   "target_actions": [
+    "inhibitor"
+   ]
+  },
+  {
+   "comp_id": "VGH",
+   "interaction_type": "target",
+   "name": "Proto-oncogene tyrosine-protein kinase ROS",
+   "ordinal": 3,
+   "provenance_source": "DrugBank",
+   "reference_database_accession_code": "P08922",
+   "reference_database_name": "UniProt",
+   "target_actions": [
+    "inhibitor"
+   ]
+  },
+  {
+   "comp_id": "VGH",
+   "interaction_type": "target",
+   "name": "Macrophage-stimulating protein receptor",
+   "ordinal": 4,
+   "provenance_source": "DrugBank",
+   "reference_database_accession_code": "Q04912",
+   "reference_database_name": "UniProt",
+   "target_actions": [
+    "inhibitor"
+   ]
+  },
+  {
+   "comp_id": "VGH",
+   "interaction_type": "enzyme",
+   "name": "Cytochrome P450 3A4",
+   "ordinal": 5,
+   "provenance_source": "DrugBank",
+   "reference_database_accession_code": "P08684",
+   "reference_database_name": "UniProt",
+   "target_actions": [
+    "substrate",
+    "inhibitor"
+   ]
+  },
+  {
+   "comp_id": "VGH",
+   "interaction_type": "enzyme",
+   "name": "Cytochrome P450 3A5",
+   "ordinal": 6,
+   "provenance_source": "DrugBank",
+   "reference_database_accession_code": "P20815",
+   "reference_database_name": "UniProt",
+   "target_actions": [
+    "substrate",
+    "inhibitor"
+   ]
+  },
+  {
+   "comp_id": "VGH",
+   "interaction_type": "enzyme",
+   "name": "Cytochrome P450 2B6",
+   "ordinal": 7,
+   "provenance_source": "DrugBank",
+   "reference_database_accession_code": "P20813",
+   "reference_database_name": "UniProt",
+   "target_actions": [
+    "inhibitor"
+   ]
+  },
+  {
+   "comp_id": "VGH",
+   "interaction_type": "enzyme",
+   "name": "Cytochrome P450 3A Subfamily",
+   "ordinal": 8,
+   "provenance_source": "DrugBank",
+   "reference_database_accession_code": "P08684",
+   "reference_database_name": "UniProt",
+   "target_actions": [
+    "substrate",
+    "inhibitor"
+   ]
+  },
+  {
+   "comp_id": "VGH",
+   "interaction_type": "carrier",
+   "name": "Albumin",
+   "ordinal": 9,
+   "provenance_source": "DrugBank",
+   "reference_database_accession_code": "P02768",
+   "reference_database_name": "UniProt",
+   "target_actions": [
+    "binder"
+   ]
+  },
+  {
+   "comp_id": "VGH",
+   "interaction_type": "carrier",
+   "name": "alpha1-acid glycoprotein",
+   "ordinal": 10,
+   "provenance_source": "DrugBank",
+   "reference_database_accession_code": "P02763",
+   "reference_database_name": "UniProt",
+   "target_actions": [
+    "binder"
+   ]
+  },
+  {
+   "comp_id": "VGH",
+   "interaction_type": "transporter",
+   "name": "ATP-dependent translocase ABCB1",
+   "ordinal": 11,
+   "provenance_source": "DrugBank",
+   "reference_database_accession_code": "P08183",
+   "reference_database_name": "UniProt",
+   "target_actions": [
+    "substrate",
+    "inhibitor"
+   ]
+  }
+ ],
+ "rcsb_id": "VGH"
+}

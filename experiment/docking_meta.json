@@ -1,0 +1,40 @@
+{
+  "모델": "GNINA (Docker 이미지 gnina/gnina) — Vina 계열 점수 + 3D 합성곱 신경망 재채점",
+  "참고문헌": "McNutt et al., GNINA 1.0, J Cheminform 13:43 (2021)",
+  "수용체": "PDB 2XP2 사슬 A, 물·공결정 리간드 제거 (experiment/docking/prepare_meta.json)",
+  "탐색_상자": "--autobox_ligand crystal_ligand.sdf --autobox_add 4",
+  "설정": {
+    "exhaustiveness": 8,
+    "num_modes": 5,
+    "seed": 13,
+    "장치": "CPU",
+    "CNN_모델": "crossdock_default2018",
+    "CNN_모델_선택_이유": "GPU 가 없는 환경이다. GNINA 기본값은 CNN 모델 5개 앙상블이라 리간드당 약 9분이 걸려 30개를 돌리면 4시간이 넘는다. GNINA 가 로그에서 직접 권고하는 단일 모델로 바꿔 약 5배 줄였다."
+  },
+  "점수_읽는_법": {
+    "affinity_kcal_per_mol": "낮을수록 선호 (Vina 계열 점수)",
+    "CNNscore": "0~1, 자세가 맞을 확률. 높을수록 선호",
+    "CNNaffinity": "신경망이 예측한 결합 세기(pK 유사 단위). 높을수록 선호",
+    "주의": "세 값은 서로 다른 척도다. 더하거나 평균 내지 않는다."
+  },
+  "재도킹_검증": {
+    "대상": "공결정 리간드 crizotinib (VGH)",
+    "최저_RMSD_A": 0.463,
+    "기준_A": 2.0,
+    "통과": true,
+    "crizotinib_affinity": -9.124,
+    "해석": "결정 구조의 자세를 다시 찾아내는지 본 것이다. 통과해야 후보 점수를 해석할 수 있다."
+  },
+  "결과": {
+    "입력_리간드": 61,
+    "점수_획득": 61,
+    "실패_ID": [],
+    "최저_affinity": {
+      "id": "CHEMBL4998304",
+      "affinity_kcal_per_mol": -8.283,
+      "CNNscore": 0.8329,
+      "CNNaffinity": 6.066
+    }
+  },
+  "한계": "도킹 점수는 실험 결합력이 아니다. 단일 수용체 구조 하나를 굳은 상태로 쓰므로 단백질이 움직여 생기는 결합은 놓친다. 2XP2 는 wild type 이라 L1196M 같은 내성 변이에서의 결합은 이 결과로 말할 수 없다. 물을 모두 제거했으므로 물이 매개하는 수소결합도 반영되지 않는다."
+}

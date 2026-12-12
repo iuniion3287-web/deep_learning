@@ -1,0 +1,52 @@
+{
+  "질문": "어떤 질병의 어떤 단백질을 대상으로 하는가?",
+  "질병": {
+    "이름": "비소세포폐암 (non-small cell lung carcinoma)",
+    "하위유형": "ALK 유전자 재배열(ALK-rearranged) 비소세포폐암",
+    "EFO_ID": "MONDO_0005233",
+    "Open_Targets_URL": "https://platform.opentargets.org/disease/MONDO_0005233",
+    "설명": "A group of at least three distinct histological types of lung cancer, including non-small cell squamous cell carcinoma, adenocarcinoma, and large cell carcinoma. Non-small cell lung carcinomas have a poor response to conventional chemotherapy."
+  },
+  "타겟": {
+    "기호": "ALK",
+    "이름": "ALK receptor tyrosine kinase",
+    "Ensembl": "ENSG00000171094",
+    "UniProt": "Q9UM73",
+    "UniProt_URL": "https://www.uniprot.org/uniprotkb/Q9UM73",
+    "아미노산_길이": 1620,
+    "UniProt_기능": "Neuronal receptor tyrosine kinase that is essentially and transiently expressed in specific regions of the central and peripheral nervous systems and plays an important role in the genesis and differentiation of the nervous system (PubMed:11121404, PubMed:11387242, PubMed:16317043, PubMed:17274988, PubMed:30061385, PubMed:34646012, PubMed:34819673). Also acts as a key thinness protein involved in the resistance to weight gain: in hypothalamic neurons, controls energy expenditure acting as a negative regulator of white adipose tissue lipolysis and sympathetic tone to fine-tune energy homeostasis (By similarity). Following activation by ALKAL2 ligand at the cell surface, transduces an extracellular signal into an intracellular response (PubMed:30061385, PubMed:33411331, PubMed:34646012, PubMed:34819673). In contrast, ALKAL1 is not a potent physiological ligand for ALK (PubMed:34646012). Ligand-binding to the extracellular domain induces tyrosine kinase activation, leading to activation of the mitogen-activated protein kinase (MAPK) pathway (PubMed:34819673). Phosphorylates almost exclusively at the first tyrosine of the Y-x-x-x-Y-Y motif (PubMed:15226403, PubMed:16878150). Induces tyrosine phosphorylation of CBL, FRS2, IRS1 and SHC1, as well as of the MAP kinases MAPK1/ERK2 and MAPK3/ERK1 (PubMed:15226403, PubMed:16878150). ALK activation may also be regulated by pleiotrophin (PTN) and midkine (MDK) (PubMed:11278720, PubMed:11809760, PubMed:12107166, PubMed:12122009). PTN-binding induces MAPK pathway activation, which is important for the anti-apoptotic signaling of PTN and regulation of cell proliferation (PubMed:11278720, PubMed:11809760, PubMed:12107166). MDK-binding induces phosphorylation of the ALK target insulin receptor substrate (IRS1), activates mitogen-activated protein kinases (MAPKs) and PI3-kinase, resulting also in cell proliferation induction (PubMed:12122009). Drives NF-kappa-B activation, probably through IRS1 and the activation of the AKT serine/threonine kinase (PubMed:15226403, PubMed:16878150). Recruitment of IRS1 to activated ALK and the activation of NF-kappa-B are essential for the autocrine growth and survival signaling of MDK (PubMed:15226403, PubMed:16878150). May function as regulator of gastric epithelial differentiation (By similarity)",
+    "UniProt_질환_주석": [
+      "Neuroblastoma 3"
+    ],
+    "ChEMBL_ID": "CHEMBL4247",
+    "ChEMBL_URL": "https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL4247/",
+    "ChEMBL_단백질_종류": "SINGLE PROTEIN",
+    "조절_방향": "억제 (ALK 융합 단백질의 구성적 키나아제 활성을 낮춘다)"
+  },
+  "연관_근거": {
+    "Open_Targets_종합점수": 0.812639901007996,
+    "근거유형별_점수": {
+      "literature": 0.9987,
+      "affected_pathway": 0.9794,
+      "somatic_mutation": 0.8216,
+      "clinical": 0.989
+    },
+    "Open_Targets_연관_URL": "https://platform.opentargets.org/evidence/ENSG00000171094/MONDO_0005233"
+  },
+  "구조": {
+    "PDB_ID": "2XP2",
+    "PDB_URL": "https://www.rcsb.org/structure/2XP2",
+    "제목": "Structure of the Human Anaplastic Lymphoma Kinase in Complex with Crizotinib (PF-02341066)",
+    "실험법": "X-RAY DIFFRACTION",
+    "분해능_A": 1.9,
+    "유래_생물종": "HOMO SAPIENS",
+    "변이_개수": 0,
+    "wild_type_여부": "변이 0개 → wild type 키나아제 도메인",
+    "공결정_리간드_ID": "VGH",
+    "공결정_리간드_이름": "3-[(1R)-1-(2,6-dichloro-3-fluorophenyl)ethoxy]-5-(1-piperidin-4-yl-1H-pyrazol-4-yl)pyridin-2-amine",
+    "공결정_리간드_SMILES": "C[C@H](c1c(ccc(c1Cl)F)Cl)Oc2cc(cnc2N)c3cnn(c3)C4CCNCC4",
+    "공결정_리간드_InChIKey": "KTEIFNKAUNYNJU-GFCCVEGCSA-N"
+  },
+  "한_줄_요약": "비소세포폐암 (non-small cell lung carcinoma) › ALK 수용체 티로신 키나아제(ALK 재배열로 구성적 활성화) › 억제 › https://platform.opentargets.org/evidence/ENSG00000171094/MONDO_0005233 › PDB 2XP2",
+  "한계": "Open Targets 점수는 문헌·유전체 근거의 집계이지 약효의 보증이 아니다. PDB 2XP2는 wild type 키나아제 도메인이므로 L1196M 등 내성 변이 특이적 결합은 이 구조만으로 판단할 수 없다."
+}

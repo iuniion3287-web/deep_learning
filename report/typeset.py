@@ -1,0 +1,190 @@
+"""
+typeset.py — Solar Pro 4 가 쓴 문장과 그림·표를 DOCX 한 편으로 조판한다.
+
+이 파일은 **문장을 만들지 않는다.** 배치만 한다.
+문장을 고치려면 skill/screening-report/SKILL.md 를 고쳐 다시 생성한다.
+
+규칙
+  - 본문 글자 크기 11pt 고정 (과제 요건). 그림·표 캡션과 각주는 보조 텍스트로 9.5pt.
+  - 한글 글꼴은 맑은 고딕, 숫자·영문은 같은 글꼴로 맞춘다.
+  - 그림은 figure_index.json 의 파일 경로를 그대로 쓴다. 없으면 빈 자리를 표시해 알린다.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+
+from docx import Document
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Inches, Pt, RGBColor
+
+ROOT = Path(__file__).resolve().parents[1]
+EXP = ROOT / "experiment"
+FIG = EXP / "figures"
+
+BODY_PT = 11.0          # 과제 요건: 본문 11pt 고정
+CAPTION_PT = 9.5
+HANGUL = "맑은 고딕"
+INK = RGBColor(0x11, 0x11, 0x11)
+INK2 = RGBColor(0x55, 0x55, 0x55)
+ACCENT = RGBColor(0x1F, 0x3B, 0x4D)
+
+
+def read_csv(p: Path) -> list[dict]:
+    if not p.exists():
+        return []
+    with p.open(encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+
+def set_font(run, size=BODY_PT, bold=False, italic=False, color=INK, name=HANGUL):
+    run.font.name = name
+    run.font.size = Pt(size)
+    run.bold = bold
+    run.italic = italic
+    run.font.color.rgb = color
+    rpr = run._element.get_or_add_rPr()
+    rf = rpr.find(qn("w:rFonts"))
+    if rf is None:
+        rf = OxmlElement("w:rFonts")
+        rpr.append(rf)
+    for attr in ("w:ascii", "w:hAnsi", "w:eastAsia", "w:cs"):
+        rf.set(qn(attr), name)
+
+
+class Builder:
+    def __init__(self):
+        self.doc = Document()
+        st = self.doc.styles["Normal"]
+        st.font.name = HANGUL
+        st.font.size = Pt(BODY_PT)
+        st.paragraph_format.space_after = Pt(4)
+        st.paragraph_format.line_spacing = 1.12
+        rpr = st.element.get_or_add_rPr()
+        rf = OxmlElement("w:rFonts")
+        for attr in ("w:ascii", "w:hAnsi", "w:eastAsia", "w:cs"):
+            rf.set(qn(attr), HANGUL)
+        rpr.append(rf)
+        for s in self.doc.sections:
+            s.left_margin = s.right_margin = Inches(0.8)
+            s.top_margin = Inches(0.7)
+            s.bottom_margin = Inches(0.7)
+        self.fig_n = 0
+        self.tab_n = 0
+        self._add_page_number()
+
+    # ---------- 쪽 번호 ----------
+    def _add_page_number(self):
+        footer = self.doc.sections[0].footer
+        p = footer.paragraphs[0]
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        for instr in ["PAGE", None, "NUMPAGES"]:
+            if instr is None:
+                r = p.add_run(" / ")
+                set_font(r, CAPTION_PT, color=INK2)
+                continue
+            r = p.add_run()
+            set_font(r, CAPTION_PT, color=INK2)
+            f1 = OxmlElement("w:fldChar"); f1.set(qn("w:fldCharType"), "begin")
+            it = OxmlElement("w:instrText"); it.set(qn("xml:space"), "preserve")
+            it.text = f" {instr} "
+            f2 = OxmlElement("w:fldChar"); f2.set(qn("w:fldCharType"), "end")
+            r._r.append(f1); r._r.append(it); r._r.append(f2)
+
+    # ---------- 글 ----------
+    def title(self, text, sub=""):
+        p = self.doc.add_paragraph()
+        set_font(p.add_run(text), 16, bold=True, color=ACCENT)
+        p.paragraph_format.space_after = Pt(2)
+        if sub:
+            p2 = self.doc.add_paragraph()
+            set_font(p2.add_run(sub), CAPTION_PT, color=INK2)
+            p2.paragraph_format.space_after = Pt(8)
+
+    def heading(self, text, level=1):
+        p = self.doc.add_paragraph()
+        set_font(p.add_run(text), 12.5 if level == 1 else 11.5, bold=True, color=ACCENT)
+        p.paragraph_format.space_before = Pt(10 if level == 1 else 7)
+        p.paragraph_format.space_after = Pt(3)
+        p.paragraph_format.keep_with_next = True
+
+    def body(self, text):
+        for block in [b.strip() for b in str(text).split("\n") if b.strip()]:
+            if block.startswith(("- ", "• ")):
+                p = self.doc.add_paragraph(style="List Bullet")
+                set_font(p.add_run(block[2:].strip()), BODY_PT)
+                p.paragraph_format.space_after = Pt(2)
+            else:
+                p = self.doc.add_paragraph()
+                set_font(p.add_run(block), BODY_PT)
+                p.paragraph_format.space_after = Pt(4)
+
+    def note(self, text):
+        p = self.doc.add_paragraph()
+        set_font(p.add_run(text), CAPTION_PT, italic=True, color=INK2)
+        p.paragraph_format.space_after = Pt(6)
+
+    # ---------- 그림 ----------
+    def figure(self, filename, caption, width=6.3):
+        path = ROOT / filename if (ROOT / filename).exists() else FIG / filename
+        self.fig_n += 1
+        if not path.exists():
+            self.note(f"[그림 없음: {filename}]")
+            return
+        self.doc.add_picture(str(path), width=Inches(width))
+        self.doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        self.doc.paragraphs[-1].paragraph_format.space_after = Pt(2)
+        p = self.doc.add_paragraph()
+        set_font(p.add_run(f"그림 {self.fig_n}. {caption}"), CAPTION_PT, color=INK2)
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.space_after = Pt(8)
+
+    # ---------- 표 ----------
+    def table(self, rows, cols, caption, limit=14, note=None):
+        """rows: list[dict], cols: list[(key, 표시이름)]"""
+        if not rows:
+            self.note(f"[표 자료 없음: {caption}]")
+            return
+        self.tab_n += 1
+        p = self.doc.add_paragraph()
+        set_font(p.add_run(f"표 {self.tab_n}. {caption}"), CAPTION_PT, color=INK2)
+        p.paragraph_format.space_after = Pt(2)
+        p.paragraph_format.keep_with_next = True
+
+        keys = [k for k, _ in cols if k in rows[0]]
+        heads = [h for k, h in cols if k in rows[0]]
+        t = self.doc.add_table(rows=1, cols=len(keys))
+        t.style = "Table Grid"
+        t.alignment = WD_TABLE_ALIGNMENT.CENTER
+        for c, h in zip(t.rows[0].cells, heads):
+            c.text = ""
+            set_font(c.paragraphs[0].add_run(h), 9.5, bold=True)
+            c.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+            shd = OxmlElement("w:shd")
+            shd.set(qn("w:fill"), "EDF1F4")
+            c._tc.get_or_add_tcPr().append(shd)
+        for r in rows[:limit]:
+            cells = t.add_row().cells
+            for c, k in zip(cells, keys):
+                c.text = ""
+                set_font(c.paragraphs[0].add_run(str(r.get(k, ""))), 9.5)
+                c.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        for row in t.rows:
+            for c in row.cells:
+                c.paragraphs[0].paragraph_format.space_after = Pt(1)
+                c.paragraphs[0].paragraph_format.space_before = Pt(1)
+        if len(rows) > limit:
+            self.note(f"({len(rows) - limit}행 더 있음 — 원자료 CSV 참조)")
+        if note:
+            self.note(note)
+        else:
+            self.doc.add_paragraph().paragraph_format.space_after = Pt(2)
+
+    def save(self, path):
+        self.doc.save(str(path))
+        return path

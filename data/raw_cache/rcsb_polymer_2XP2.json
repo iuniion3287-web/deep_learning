@@ -1,0 +1,4250 @@
+{
+ "entity_poly": {
+  "nstd_linkage": "no",
+  "nstd_monomer": "no",
+  "pdbx_seq_one_letter_code": "MAHHHHHHNPNYCFAGKTSSISDLKEVPRKNITLIRGLGHGAFGEVYEGQVSGMPNDPSPLQVAVKTLPEVCSEQDELDFLMEALIISKFNHQNIVRCIGVSLQSLPRFILLELMAGGDLKSFLRETRPRPSQPSSLAMLDLLHVARDIACGCQYLEENHFIHRDIAARNCLLTCPGPGRVAKIGDFGMARDIYRASYYRKGGCAMLPVKWMPPEAFMEGIFTSKTDTWSFGVLLWEIFSLGYMPYPSKSNQEVLEFVTSGGRMDPPKNCPGPVYRIMTQCWQHQPEDRPNFAIILERIEYCTQDPDVINTALPIEYGPLVEEEEKV",
+  "pdbx_seq_one_letter_code_can": "MAHHHHHHNPNYCFAGKTSSISDLKEVPRKNITLIRGLGHGAFGEVYEGQVSGMPNDPSPLQVAVKTLPEVCSEQDELDFLMEALIISKFNHQNIVRCIGVSLQSLPRFILLELMAGGDLKSFLRETRPRPSQPSSLAMLDLLHVARDIACGCQYLEENHFIHRDIAARNCLLTCPGPGRVAKIGDFGMARDIYRASYYRKGGCAMLPVKWMPPEAFMEGIFTSKTDTWSFGVLLWEIFSLGYMPYPSKSNQEVLEFVTSGGRMDPPKNCPGPVYRIMTQCWQHQPEDRPNFAIILERIEYCTQDPDVINTALPIEYGPLVEEEEKV",
+  "pdbx_strand_id": "A",
+  "rcsb_artifact_monomer_count": 1,
+  "rcsb_conflict_count": 0,
+  "rcsb_deletion_count": 0,
+  "rcsb_entity_polymer_type": "Protein",
+  "rcsb_insertion_count": 0,
+  "rcsb_mutation_count": 0,
+  "rcsb_non_std_monomer_count": 0,
+  "rcsb_sample_sequence_length": 327,
+  "type": "polypeptide(L)"
+ },
+ "entity_src_gen": [
+  {
+   "gene_src_common_name": "HUMAN",
+   "host_org_common_name": "FALL ARMYWORM",
+   "pdbx_alt_source_flag": "sample",
+   "pdbx_gene_src_ncbi_taxonomy_id": "9606",
+   "pdbx_gene_src_scientific_name": "HOMO SAPIENS",
+   "pdbx_host_org_cell_line": "SF9",
+   "pdbx_host_org_ncbi_taxonomy_id": "7108",
+   "pdbx_host_org_scientific_name": "SPODOPTERA FRUGIPERDA",
+   "pdbx_host_org_vector_type": "BACULOVIRUS",
+   "pdbx_src_id": 1,
+   "plasmid_name": "PFASTBAC"
+  }
+ ],
+ "rcsb_entity_host_organism": [
+  {
+   "ncbi_common_names": [
+    "fall armyworm"
+   ],
+   "ncbi_parent_scientific_name": "Eukaryota",
+   "ncbi_scientific_name": "Spodoptera frugiperda",
+   "ncbi_taxonomy_id": 7108,
+   "pdbx_src_id": 1,
+   "provenance_source": "Primary Data",
+   "scientific_name": "SPODOPTERA FRUGIPERDA",
+   "taxonomy_lineage": [
+    {
+     "depth": 1,
+     "id": "131567",
+     "name": "cellular organisms"
+    },
+    {
+     "depth": 1,
+     "id": "131567",
+     "name": "biota"
+    },
+    {
+     "depth": 2,
+     "id": "2759",
+     "name": "Eukaryota"
+    },
+    {
+     "depth": 2,
+     "id": "2759",
+     "name": "Eucarya"
+    },
+    {
+     "depth": 2,
+     "id": "2759",
+     "name": "Eucaryotae"
+    },
+    {
+     "depth": 2,
+     "id": "2759",
+     "name": "Eukarya"
+    },
+    {
+     "depth": 2,
+     "id": "2759",
+     "name": "Eukaryotae"
+    },
+    {
+     "depth": 2,
+     "id": "2759",
+     "name": "eukaryotes"
+    },
+    {
+     "depth": 3,
+     "id": "33154",
+     "name": "Opisthokonta"
+    },
+    {
+     "depth": 3,
+     "id": "33154",
+     "name": "Fungi/Metazoa group"
+    },
+    {
+     "depth": 3,
+     "id": "33154",
+     "name": "opisthokonts"
+    },
+    {
+     "depth": 4,
+     "id": "33208",
+     "name": "Metazoa"
+    },
+    {
+     "depth": 4,
+     "id": "33208",
+     "name": "Animalia"
+    },
+    {
+     "depth": 4,
+     "id": "33208",
+     "name": "animals"
+    },
+    {
+     "depth": 4,
+     "id": "33208",
+     "name": "metazoans"
+    },
+    {
+     "depth": 4,
+     "id": "33208",
+     "name": "multicellular animals"
+    },
+    {
+     "depth": 5,
+     "id": "6072",
+     "name": "Eumetazoa"
+    },
+    {
+     "depth": 6,
+     "id": "33213",
+     "name": "Bilateria"
+    },
+    {
+     "depth": 7,
+     "id": "33317",
+     "name": "Protostomia"
+    },
+    {
+     "depth": 8,
+     "id": "1206794",
+     "name": "Ecdysozoa"
+    },
+    {
+     "depth": 9,
+     "id": "88770",
+     "name": "Panarthropoda"
+    },
+    {
+     "depth": 10,
+     "id": "6656",
+     "name": "Arthropoda"
+    },
+    {
+     "depth": 10,
+     "id": "6656",
+     "name": "arthropods"
+    },
+    {
+     "depth": 11,
+     "id": "197563",
+     "name": "Mandibulata"
+    },
+    {
+     "depth": 11,
+     "id": "197563",
+     "name": "mandibulates"
+    },
+    {
+     "depth": 12,
+     "id": "197562",
+     "name": "Pancrustacea"
+    },
+    {
+     "depth": 12,
+     "id": "197562",
+     "name": "crustaceans and hexapods"
+    },
+    {
+     "depth": 13,
+     "id": "3701028",
+     "name": "Altocrustacea"
+    },
+    {
+     "depth": 14,
+     "id": "3701030",
+     "name": "Allotriocarida"
+    },
+    {
+     "depth": 15,
+     "id": "6960",
+     "name": "Hexapoda"
+    },
+    {
+     "depth": 15,
+     "id": "6960",
+     "name": "hexapods"
+    },
+    {
+     "depth": 16,
+     "id": "50557",
+     "name": "Insecta"
+    },
+    {
+     "depth": 16,
+     "id": "50557",
+     "name": "insects"
+    },
+    {
+     "depth": 16,
+     "id": "50557",
+     "name": "true insects"
+    },
+    {
+     "depth": 17,
+     "id": "85512",
+     "name": "Dicondylia"
+    },
+    {
+     "depth": 18,
+     "id": "7496",
+     "name": "Pterygota"
+    },
+    {
+     "depth": 18,
+     "id": "7496",
+     "name": "winged insects"
+    },
+    {
+     "depth": 19,
+     "id": "33340",
+     "name": "Neoptera"
+    },
+    {
+     "depth": 20,
+     "id": "3701061",
+     "name": "Eumetabola"
+    },
+    {
+     "depth": 21,
+     "id": "33392",
+     "name": "Endopterygota"
+    },
+    {
+     "depth": 21,
+     "id": "33392",
+     "name": "Holometabola"
+    },
+    {
+     "depth": 22,
+     "id": "3701062",
+     "name": "Aparaglossata"
+    },
+    {
+     "depth": 23,
+     "id": "3701063",
+     "name": "Panorpida"
+    },
+    {
+     "depth": 24,
+     "id": "85604",
+     "name": "Amphiesmenoptera"
+    },
+    {
+     "depth": 25,
+     "id": "7088",
+     "name": "Lepidoptera"
+    },
+    {
+     "depth": 25,
+     "id": "7088",
+     "name": "moths & butterflies"
+    },
+    {
+     "depth": 26,
+     "id": "41191",
+     "name": "Glossata"
+    },
+    {
+     "depth": 27,
+     "id": "41196",
+     "name": "Neolepidoptera"
+    },
+    {
+     "depth": 28,
+     "id": "41197",
+     "name": "Heteroneura"
+    },
+    {
+     "depth": 29,
+     "id": "37567",
+     "name": "Ditrysia"
+    },
+    {
+     "depth": 30,
+     "id": "104431",
+     "name": "Obtectomera"
+    },
+    {
+     "depth": 31,
+     "id": "37570",
+     "name": "Noctuoidea"
+    },
+    {
+     "depth": 32,
+     "id": "7100",
+     "name": "Noctuidae"
+    },
+    {
+     "depth": 32,
+     "id": "7100",
+     "name": "noctuid moths"
+    },
+    {
+     "depth": 32,
+     "id": "7100",
+     "name": "owlet moths"
+    },
+    {
+     "depth": 33,
+     "id": "95182",
+     "name": "Amphipyrinae"
+    },
+    {
+     "depth": 34,
+     "id": "7106",
+     "name": "Spodoptera"
+    },
+    {
+     "depth": 35,
+     "id": "7108",
+     "name": "Spodoptera frugiperda"
+    },
+    {
+     "depth": 35,
+     "id": "7108",
+     "name": "fall armyworm"
+    }
+   ]
+  }
+ ],
+ "rcsb_entity_source_organism": [
+  {
+   "common_name": "HUMAN",
+   "ncbi_common_names": [
+    "human"
+   ],
+   "ncbi_parent_scientific_name": "Eukaryota",
+   "ncbi_scientific_name": "Homo sapiens",
+   "ncbi_taxonomy_id": 9606,
+   "pdbx_src_id": 1,
+   "provenance_source": "Primary Data",
+   "scientific_name": "HOMO SAPIENS",
+   "source_type": "genetically engineered",
+   "taxonomy_lineage": [
+    {
+     "depth": 1,
+     "id": "131567",
+     "name": "cellular organisms"
+    },
+    {
+     "depth": 1,
+     "id": "131567",
+     "name": "biota"
+    },
+    {
+     "depth": 2,
+     "id": "2759",
+     "name": "Eukaryota"
+    },
+    {
+     "depth": 2,
+     "id": "2759",
+     "name": "Eucarya"
+    },
+    {
+     "depth": 2,
+     "id": "2759",
+     "name": "Eucaryotae"
+    },
+    {
+     "depth": 2,
+     "id": "2759",
+     "name": "Eukarya"
+    },
+    {
+     "depth": 2,
+     "id": "2759",
+     "name": "Eukaryotae"
+    },
+    {
+     "depth": 2,
+     "id": "2759",
+     "name": "eukaryotes"
+    },
+    {
+     "depth": 3,
+     "id": "33154",
+     "name": "Opisthokonta"
+    },
+    {
+     "depth": 3,
+     "id": "33154",
+     "name": "Fungi/Metazoa group"
+    },
+    {
+     "depth": 3,
+     "id": "33154",
+     "name": "opisthokonts"
+    },
+    {
+     "depth": 4,
+     "id": "33208",
+     "name": "Metazoa"
+    },
+    {
+     "depth": 4,
+     "id": "33208",
+     "name": "Animalia"
+    },
+    {
+     "depth": 4,
+     "id": "33208",
+     "name": "animals"
+    },
+    {
+     "depth": 4,
+     "id": "33208",
+     "name": "metazoans"
+    },
+    {
+     "depth": 4,
+     "id": "33208",
+     "name": "multicellular animals"
+    },
+    {
+     "depth": 5,
+     "id": "6072",
+     "name": "Eumetazoa"
+    },
+    {
+     "depth": 6,
+     "id": "33213",
+     "name": "Bilateria"
+    },
+    {
+     "depth": 7,
+     "id": "33511",
+     "name": "Deuterostomia"
+    },
+    {
+     "depth": 7,
+     "id": "33511",
+     "name": "deuterostomes"
+    },
+    {
+     "depth": 8,
+     "id": "7711",
+     "name": "Chordata"
+    },
+    {
+     "depth": 8,
+     "id": "7711",
+     "name": "chordates"
+    },
+    {
+     "depth": 9,
+     "id": "89593",
+     "name": "Craniata"
+    },
+    {
+     "depth": 10,
+     "id": "7742",
+     "name": "Vertebrata"
+    },
+    {
+     "depth": 10,
+     "id": "7742",
+     "name": "vertebrates"
+    },
+    {
+     "depth": 11,
+     "id": "7776",
+     "name": "Gnathostomata"
+    },
+    {
+     "depth": 11,
+     "id": "7776",
+     "name": "jawed vertebrates"
+    },
+    {
+     "depth": 12,
+     "id": "117570",
+     "name": "Teleostomi"
+    },
+    {
+     "depth": 13,
+     "id": "117571",
+     "name": "Euteleostomi"
+    },
+    {
+     "depth": 13,
+     "id": "117571",
+     "name": "bony vertebrates"
+    },
+    {
+     "depth": 14,
+     "id": "8287",
+     "name": "Sarcopterygii"
+    },
+    {
+     "depth": 15,
+     "id": "1338369",
+     "name": "Dipnotetrapodomorpha"
+    },
+    {
+     "depth": 16,
+     "id": "32523",
+     "name": "Tetrapoda"
+    },
+    {
+     "depth": 16,
+     "id": "32523",
+     "name": "tetrapods"
+    },
+    {
+     "depth": 17,
+     "id": "32524",
+     "name": "Amniota"
+    },
+    {
+     "depth": 17,
+     "id": "32524",
+     "name": "amniotes"
+    },
+    {
+     "depth": 18,
+     "id": "40674",
+     "name": "Mammalia"
+    },
+    {
+     "depth": 18,
+     "id": "40674",
+     "name": "mammals"
+    },
+    {
+     "depth": 19,
+     "id": "32525",
+     "name": "Theria"
+    },
+    {
+     "depth": 20,
+     "id": "9347",
+     "name": "Eutheria"
+    },
+    {
+     "depth": 20,
+     "id": "9347",
+     "name": "Placentalia"
+    },
+    {
+     "depth": 20,
+     "id": "9347",
+     "name": "eutherian mammals"
+    },
+    {
+     "depth": 20,
+     "id": "9347",
+     "name": "placental mammals"
+    },
+    {
+     "depth": 20,
+     "id": "9347",
+     "name": "placentals"
+    },
+    {
+     "depth": 21,
+     "id": "1437010",
+     "name": "Boreoeutheria"
+    },
+    {
+     "depth": 21,
+     "id": "1437010",
+     "name": "Boreotheria"
+    },
+    {
+     "depth": 22,
+     "id": "314146",
+     "name": "Euarchontoglires"
+    },
+    {
+     "depth": 23,
+     "id": "9443",
+     "name": "Primates"
+    },
+    {
+     "depth": 23,
+     "id": "9443",
+     "name": "Primata"
+    },
+    {
+     "depth": 23,
+     "id": "9443",
+     "name": "primate"
+    },
+    {
+     "depth": 23,
+     "id": "9443",
+     "name": "primates"
+    },
+    {
+     "depth": 24,
+     "id": "376913",
+     "name": "Haplorrhini"
+    },
+    {
+     "depth": 25,
+     "id": "314293",
+     "name": "Simiiformes"
+    },
+    {
+     "depth": 25,
+     "id": "314293",
+     "name": "Anthropoidea"
+    },
+    {
+     "depth": 26,
+     "id": "9526",
+     "name": "Catarrhini"
+    },
+    {
+     "depth": 27,
+     "id": "314295",
+     "name": "Hominoidea"
+    },
+    {
+     "depth": 27,
+     "id": "314295",
+     "name": "ape"
+    },
+    {
+     "depth": 27,
+     "id": "314295",
+     "name": "apes"
+    },
+    {
+     "depth": 28,
+     "id": "9604",
+     "name": "Hominidae"
+    },
+    {
+     "depth": 28,
+     "id": "9604",
+     "name": "Pongidae"
+    },
+    {
+     "depth": 28,
+     "id": "9604",
+     "name": "great apes"
+    },
+    {
+     "depth": 29,
+     "id": "207598",
+     "name": "Homininae"
+    },
+    {
+     "depth": 29,
+     "id": "207598",
+     "name": "Homo/Pan/Gorilla group"
+    },
+    {
+     "depth": 30,
+     "id": "9605",
+     "name": "Homo"
+    },
+    {
+     "depth": 30,
+     "id": "9605",
+     "name": "humans"
+    },
+    {
+     "depth": 31,
+     "id": "9606",
+     "name": "Homo sapiens"
+    },
+    {
+     "depth": 31,
+     "id": "9606",
+     "name": "human"
+    }
+   ]
+  }
+ ],
+ "rcsb_polymer_entity": {
+  "details": "NONPHOSPHORYLATED",
+  "formula_weight": 36.909,
+  "pdbx_description": "TYROSINE-PROTEIN KINASE RECEPTOR",
+  "pdbx_ec": "2.7.10.1",
+  "pdbx_fragment": "TYROSINE KINASE DOMAIN, RESIDUES 105-423",
+  "pdbx_number_of_molecules": 1,
+  "rcsb_multiple_source_flag": "N",
+  "rcsb_source_part_count": 1,
+  "rcsb_source_taxonomy_count": 1,
+  "src_method": "man",
+  "rcsb_ec_lineage": [
+   {
+    "depth": 1,
+    "id": "2",
+    "name": "Transferases"
+   },
+   {
+    "depth": 2,
+    "id": "2.7",
+    "name": "Transferring phosphorus-containing groups"
+   },
+   {
+    "depth": 3,
+    "id": "2.7.10",
+    "name": "Protein-tyrosine kinases"
+   },
+   {
+    "depth": 4,
+    "id": "2.7.10.1",
+    "name": "receptor protein-tyrosine kinase"
+   }
+  ],
+  "rcsb_macromolecular_names_combined": [
+   {
+    "name": "TYROSINE-PROTEIN KINASE RECEPTOR",
+    "provenance_code": "ECO:0000304",
+    "provenance_source": "PDB Preferred Name"
+   },
+   {
+    "name": "ANAPLASTIC LYMPHOMA KINASE",
+    "provenance_code": "ECO:0000303",
+    "provenance_source": "PDB Synonym"
+   }
+  ],
+  "rcsb_enzyme_class_combined": [
+   {
+    "depth": 4,
+    "ec": "2.7.10.1",
+    "provenance_source": "PDB Primary Data"
+   }
+  ],
+  "rcsb_polymer_name_combined": {
+   "names": [
+    "ALK tyrosine kinase receptor"
+   ],
+   "provenance_source": "UniProt Name"
+  }
+ },
+ "rcsb_polymer_entity_align": [
+  {
+   "provenance_source": "SIFTS",
+   "reference_database_accession": "Q9UM73",
+   "reference_database_name": "UniProt",
+   "aligned_regions": [
+    {
+     "entity_beg_seq_id": 9,
+     "length": 319,
+     "ref_beg_seq_id": 1093
+    }
+   ]
+  }
+ ],
+ "rcsb_polymer_entity_annotation": [
+  {
+   "annotation_id": "PF07714",
+   "assignment_version": "34.0",
+   "name": "Protein tyrosine and serine/threonine kinase (PK_Tyr_Ser-Thr)",
+   "provenance_source": "Pfam",
+   "type": "Pfam"
+  },
+  {
+   "annotation_id": "GO:0038083",
+   "name": "peptidyl-tyrosine autophosphorylation",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0006468",
+     "name": "protein phosphorylation"
+    },
+    {
+     "id": "GO:0046777",
+     "name": "protein autophosphorylation"
+    },
+    {
+     "id": "GO:0016310",
+     "name": "phosphorylation"
+    },
+    {
+     "id": "GO:0044238",
+     "name": "primary metabolic process"
+    },
+    {
+     "id": "GO:0038083",
+     "name": "peptidyl-tyrosine autophosphorylation"
+    },
+    {
+     "id": "GO:0043412",
+     "name": "macromolecule modification"
+    },
+    {
+     "id": "GO:0006796",
+     "name": "phosphate-containing compound metabolic process"
+    },
+    {
+     "id": "GO:0008150",
+     "name": "biological_process"
+    },
+    {
+     "id": "GO:0008152",
+     "name": "metabolic process"
+    },
+    {
+     "id": "GO:0009987",
+     "name": "cellular process"
+    },
+    {
+     "id": "GO:0019538",
+     "name": "protein metabolic process"
+    },
+    {
+     "id": "GO:0043170",
+     "name": "macromolecule metabolic process"
+    },
+    {
+     "id": "GO:0018108",
+     "name": "peptidyl-tyrosine phosphorylation"
+    },
+    {
+     "id": "GO:0036211",
+     "name": "protein modification process"
+    }
+   ]
+  },
+  {
+   "annotation_id": "IPR017441",
+   "name": "Protein kinase, ATP binding site",
+   "provenance_source": "UNIPROT",
+   "type": "InterPro",
+   "annotation_lineage": [
+    {
+     "id": "IPR017441",
+     "name": "Protein kinase, ATP binding site"
+    }
+   ]
+  },
+  {
+   "annotation_id": "IPR002172",
+   "name": "Low-density lipoprotein (LDL) receptor class A repeat",
+   "provenance_source": "UNIPROT",
+   "type": "InterPro",
+   "annotation_lineage": [
+    {
+     "id": "IPR002172",
+     "name": "Low-density lipoprotein (LDL) receptor class A repeat"
+    }
+   ]
+  },
+  {
+   "annotation_id": "IPR055163",
+   "name": "ALK/LTK-like, glycine-rich domain",
+   "provenance_source": "UNIPROT",
+   "type": "InterPro",
+   "annotation_lineage": [
+    {
+     "id": "IPR055163",
+     "name": "ALK/LTK-like, glycine-rich domain"
+    }
+   ]
+  },
+  {
+   "annotation_id": "IPR008266",
+   "name": "Tyrosine-protein kinase, active site",
+   "provenance_source": "UNIPROT",
+   "type": "InterPro",
+   "annotation_lineage": [
+    {
+     "id": "IPR008266",
+     "name": "Tyrosine-protein kinase, active site"
+    }
+   ]
+  },
+  {
+   "annotation_id": "IPR020635",
+   "name": "Tyrosine-protein kinase, catalytic domain",
+   "provenance_source": "UNIPROT",
+   "type": "InterPro",
+   "annotation_lineage": [
+    {
+     "depth": 1,
+     "id": "IPR020635",
+     "name": "Tyrosine-protein kinase, catalytic domain"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:0070062",
+   "name": "extracellular exosome",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0070062",
+     "name": "extracellular exosome"
+    },
+    {
+     "id": "GO:0043227",
+     "name": "membrane-bounded organelle"
+    },
+    {
+     "id": "GO:1903561",
+     "name": "extracellular vesicle"
+    },
+    {
+     "id": "GO:0110165",
+     "name": "cellular anatomical structure"
+    },
+    {
+     "id": "GO:0005575",
+     "name": "cellular_component"
+    },
+    {
+     "id": "GO:0043230",
+     "name": "extracellular organelle"
+    },
+    {
+     "id": "GO:0005576",
+     "name": "extracellular region"
+    },
+    {
+     "id": "GO:0043226",
+     "name": "organelle"
+    },
+    {
+     "id": "GO:0031982",
+     "name": "vesicle"
+    },
+    {
+     "id": "GO:0065010",
+     "name": "extracellular membrane-bounded organelle"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:0030298",
+   "name": "receptor signaling protein tyrosine kinase activator activity",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0030296",
+     "name": "protein tyrosine kinase activator activity"
+    },
+    {
+     "id": "GO:0030234",
+     "name": "enzyme regulator activity"
+    },
+    {
+     "id": "GO:0019209",
+     "name": "kinase activator activity"
+    },
+    {
+     "id": "GO:0008047",
+     "name": "enzyme activator activity"
+    },
+    {
+     "id": "GO:0030298",
+     "name": "receptor signaling protein tyrosine kinase activator activity"
+    },
+    {
+     "id": "GO:0140677",
+     "name": "molecular function activator activity"
+    },
+    {
+     "id": "GO:0098772",
+     "name": "molecular function regulator activity"
+    },
+    {
+     "id": "GO:0030295",
+     "name": "protein kinase activator activity"
+    },
+    {
+     "id": "GO:0003674",
+     "name": "molecular_function"
+    },
+    {
+     "id": "GO:0019887",
+     "name": "protein kinase regulator activity"
+    },
+    {
+     "id": "GO:0019207",
+     "name": "kinase regulator activity"
+    }
+   ]
+  },
+  {
+   "annotation_id": "IPR013320",
+   "name": "Concanavalin A-like lectin/glucanase domain superfamily",
+   "provenance_source": "UNIPROT",
+   "type": "InterPro",
+   "annotation_lineage": [
+    {
+     "id": "IPR013320",
+     "name": "Concanavalin A-like lectin/glucanase domain superfamily"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:0005886",
+   "name": "plasma membrane",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0071944",
+     "name": "cell periphery"
+    },
+    {
+     "id": "GO:0110165",
+     "name": "cellular anatomical structure"
+    },
+    {
+     "id": "GO:0005575",
+     "name": "cellular_component"
+    },
+    {
+     "id": "GO:0005886",
+     "name": "plasma membrane"
+    },
+    {
+     "id": "GO:0016020",
+     "name": "membrane"
+    }
+   ]
+  },
+  {
+   "annotation_id": "IPR000998",
+   "name": "MAM domain",
+   "provenance_source": "UNIPROT",
+   "type": "InterPro",
+   "annotation_lineage": [
+    {
+     "id": "IPR000998",
+     "name": "MAM domain"
+    }
+   ]
+  },
+  {
+   "annotation_id": "IPR000719",
+   "name": "Protein kinase domain",
+   "provenance_source": "UNIPROT",
+   "type": "InterPro",
+   "annotation_lineage": [
+    {
+     "depth": 1,
+     "id": "IPR000719",
+     "name": "Protein kinase domain"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:0097009",
+   "name": "energy homeostasis",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0032501",
+     "name": "multicellular organismal process"
+    },
+    {
+     "id": "GO:0048871",
+     "name": "multicellular organismal-level homeostasis"
+    },
+    {
+     "id": "GO:0042592",
+     "name": "homeostatic process"
+    },
+    {
+     "id": "GO:0008150",
+     "name": "biological_process"
+    },
+    {
+     "id": "GO:0097009",
+     "name": "energy homeostasis"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:0042981",
+   "name": "regulation of apoptotic process",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0050789",
+     "name": "regulation of biological process"
+    },
+    {
+     "id": "GO:0050794",
+     "name": "regulation of cellular process"
+    },
+    {
+     "id": "GO:0042981",
+     "name": "regulation of apoptotic process"
+    },
+    {
+     "id": "GO:0065007",
+     "name": "biological regulation"
+    },
+    {
+     "id": "GO:0008150",
+     "name": "biological_process"
+    },
+    {
+     "id": "GO:0009987",
+     "name": "cellular process"
+    },
+    {
+     "id": "GO:0006915",
+     "name": "apoptotic process"
+    },
+    {
+     "id": "GO:0043067",
+     "name": "regulation of programmed cell death"
+    },
+    {
+     "id": "GO:0008219",
+     "name": "cell death"
+    },
+    {
+     "id": "GO:0012501",
+     "name": "programmed cell death"
+    }
+   ]
+  },
+  {
+   "annotation_id": "IPR036055",
+   "name": "LDL receptor-like superfamily",
+   "provenance_source": "UNIPROT",
+   "type": "InterPro",
+   "annotation_lineage": [
+    {
+     "id": "IPR036055",
+     "name": "LDL receptor-like superfamily"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:0004714",
+   "name": "transmembrane receptor protein tyrosine kinase activity",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0060089",
+     "name": "molecular transducer activity"
+    },
+    {
+     "id": "GO:0140096",
+     "name": "catalytic activity, acting on a protein"
+    },
+    {
+     "id": "GO:0016301",
+     "name": "kinase activity"
+    },
+    {
+     "id": "GO:0004672",
+     "name": "protein kinase activity"
+    },
+    {
+     "id": "GO:0038023",
+     "name": "signaling receptor activity"
+    },
+    {
+     "id": "GO:0016740",
+     "name": "transferase activity"
+    },
+    {
+     "id": "GO:0016773",
+     "name": "phosphotransferase activity, alcohol group as acceptor"
+    },
+    {
+     "id": "GO:0016772",
+     "name": "transferase activity, transferring phosphorus-containing groups"
+    },
+    {
+     "id": "GO:0004713",
+     "name": "protein tyrosine kinase activity"
+    },
+    {
+     "id": "GO:0004714",
+     "name": "transmembrane receptor protein tyrosine kinase activity"
+    },
+    {
+     "id": "GO:0019199",
+     "name": "transmembrane receptor protein kinase activity"
+    },
+    {
+     "id": "GO:0004888",
+     "name": "transmembrane signaling receptor activity"
+    },
+    {
+     "id": "GO:0003824",
+     "name": "catalytic activity"
+    },
+    {
+     "id": "GO:0003674",
+     "name": "molecular_function"
+    }
+   ]
+  },
+  {
+   "annotation_id": "IPR001245",
+   "name": "Serine-threonine/tyrosine-protein kinase, catalytic domain",
+   "provenance_source": "UNIPROT",
+   "type": "InterPro",
+   "annotation_lineage": [
+    {
+     "depth": 1,
+     "id": "IPR001245",
+     "name": "Serine-threonine/tyrosine-protein kinase, catalytic domain"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:0007165",
+   "name": "signal transduction",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0051716",
+     "name": "cellular response to stimulus"
+    },
+    {
+     "id": "GO:0050789",
+     "name": "regulation of biological process"
+    },
+    {
+     "id": "GO:0050794",
+     "name": "regulation of cellular process"
+    },
+    {
+     "id": "GO:0050896",
+     "name": "response to stimulus"
+    },
+    {
+     "id": "GO:0023052",
+     "name": "signaling"
+    },
+    {
+     "id": "GO:0065007",
+     "name": "biological regulation"
+    },
+    {
+     "id": "GO:0008150",
+     "name": "biological_process"
+    },
+    {
+     "id": "GO:0009987",
+     "name": "cellular process"
+    },
+    {
+     "id": "GO:0007165",
+     "name": "signal transduction"
+    },
+    {
+     "id": "GO:0007154",
+     "name": "cell communication"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:0032991",
+   "name": "protein-containing complex",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0032991",
+     "name": "protein-containing complex"
+    },
+    {
+     "id": "GO:0005575",
+     "name": "cellular_component"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:0046777",
+   "name": "protein autophosphorylation",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0006468",
+     "name": "protein phosphorylation"
+    },
+    {
+     "id": "GO:0046777",
+     "name": "protein autophosphorylation"
+    },
+    {
+     "id": "GO:0016310",
+     "name": "phosphorylation"
+    },
+    {
+     "id": "GO:0043412",
+     "name": "macromolecule modification"
+    },
+    {
+     "id": "GO:0006796",
+     "name": "phosphate-containing compound metabolic process"
+    },
+    {
+     "id": "GO:0008150",
+     "name": "biological_process"
+    },
+    {
+     "id": "GO:0008152",
+     "name": "metabolic process"
+    },
+    {
+     "id": "GO:0009987",
+     "name": "cellular process"
+    },
+    {
+     "id": "GO:0044238",
+     "name": "primary metabolic process"
+    },
+    {
+     "id": "GO:0019538",
+     "name": "protein metabolic process"
+    },
+    {
+     "id": "GO:0043170",
+     "name": "macromolecule metabolic process"
+    },
+    {
+     "id": "GO:0036211",
+     "name": "protein modification process"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:0004713",
+   "name": "protein tyrosine kinase activity",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0004713",
+     "name": "protein tyrosine kinase activity"
+    },
+    {
+     "id": "GO:0140096",
+     "name": "catalytic activity, acting on a protein"
+    },
+    {
+     "id": "GO:0016301",
+     "name": "kinase activity"
+    },
+    {
+     "id": "GO:0004672",
+     "name": "protein kinase activity"
+    },
+    {
+     "id": "GO:0016740",
+     "name": "transferase activity"
+    },
+    {
+     "id": "GO:0003824",
+     "name": "catalytic activity"
+    },
+    {
+     "id": "GO:0003674",
+     "name": "molecular_function"
+    },
+    {
+     "id": "GO:0016773",
+     "name": "phosphotransferase activity, alcohol group as acceptor"
+    },
+    {
+     "id": "GO:0016772",
+     "name": "transferase activity, transferring phosphorus-containing groups"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:0005524",
+   "name": "ATP binding",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0005488",
+     "name": "binding"
+    },
+    {
+     "id": "GO:0032559",
+     "name": "adenyl ribonucleotide binding"
+    },
+    {
+     "id": "GO:0000166",
+     "name": "nucleotide binding"
+    },
+    {
+     "id": "GO:0032555",
+     "name": "purine ribonucleotide binding"
+    },
+    {
+     "id": "GO:0035639",
+     "name": "purine ribonucleoside triphosphate binding"
+    },
+    {
+     "id": "GO:1901265",
+     "name": "nucleoside phosphate binding"
+    },
+    {
+     "id": "GO:0043167",
+     "name": "ion binding"
+    },
+    {
+     "id": "GO:0017076",
+     "name": "purine nucleotide binding"
+    },
+    {
+     "id": "GO:0043168",
+     "name": "anion binding"
+    },
+    {
+     "id": "GO:0030554",
+     "name": "adenyl nucleotide binding"
+    },
+    {
+     "id": "GO:0005524",
+     "name": "ATP binding"
+    },
+    {
+     "id": "GO:1901363",
+     "name": "heterocyclic compound binding"
+    },
+    {
+     "id": "GO:0003674",
+     "name": "molecular_function"
+    },
+    {
+     "id": "GO:0097367",
+     "name": "carbohydrate derivative binding"
+    },
+    {
+     "id": "GO:0032553",
+     "name": "ribonucleotide binding"
+    },
+    {
+     "id": "GO:0036094",
+     "name": "small molecule binding"
+    }
+   ]
+  },
+  {
+   "annotation_id": "IPR002011",
+   "name": "Tyrosine-protein kinase, receptor class II, conserved site",
+   "provenance_source": "UNIPROT",
+   "type": "InterPro",
+   "annotation_lineage": [
+    {
+     "id": "IPR002011",
+     "name": "Tyrosine-protein kinase, receptor class II, conserved site"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:0045664",
+   "name": "regulation of neuron differentiation",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0032502",
+     "name": "developmental process"
+    },
+    {
+     "id": "GO:0032501",
+     "name": "multicellular organismal process"
+    },
+    {
+     "id": "GO:0050789",
+     "name": "regulation of biological process"
+    },
+    {
+     "id": "GO:0050794",
+     "name": "regulation of cellular process"
+    },
+    {
+     "id": "GO:0050793",
+     "name": "regulation of developmental process"
+    },
+    {
+     "id": "GO:0048869",
+     "name": "cellular developmental process"
+    },
+    {
+     "id": "GO:0065007",
+     "name": "biological regulation"
+    },
+    {
+     "id": "GO:0045595",
+     "name": "regulation of cell differentiation"
+    },
+    {
+     "id": "GO:0007399",
+     "name": "nervous system development"
+    },
+    {
+     "id": "GO:0048699",
+     "name": "generation of neurons"
+    },
+    {
+     "id": "GO:0022008",
+     "name": "neurogenesis"
+    },
+    {
+     "id": "GO:0007275",
+     "name": "multicellular organism development"
+    },
+    {
+     "id": "GO:0030182",
+     "name": "neuron differentiation"
+    },
+    {
+     "id": "GO:0030154",
+     "name": "cell differentiation"
+    },
+    {
+     "id": "GO:0048856",
+     "name": "anatomical structure development"
+    },
+    {
+     "id": "GO:0008150",
+     "name": "biological_process"
+    },
+    {
+     "id": "GO:0009987",
+     "name": "cellular process"
+    },
+    {
+     "id": "GO:0160108",
+     "name": "animal gross anatomical part developmental process"
+    },
+    {
+     "id": "GO:0045664",
+     "name": "regulation of neuron differentiation"
+    },
+    {
+     "id": "GO:0048731",
+     "name": "system development"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:0007169",
+   "name": "cell surface receptor protein tyrosine kinase signaling pathway",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0051716",
+     "name": "cellular response to stimulus"
+    },
+    {
+     "id": "GO:0050789",
+     "name": "regulation of biological process"
+    },
+    {
+     "id": "GO:0050794",
+     "name": "regulation of cellular process"
+    },
+    {
+     "id": "GO:0007166",
+     "name": "cell surface receptor signaling pathway"
+    },
+    {
+     "id": "GO:0050896",
+     "name": "response to stimulus"
+    },
+    {
+     "id": "GO:0023052",
+     "name": "signaling"
+    },
+    {
+     "id": "GO:0065007",
+     "name": "biological regulation"
+    },
+    {
+     "id": "GO:0007169",
+     "name": "cell surface receptor protein tyrosine kinase signaling pathway"
+    },
+    {
+     "id": "GO:0007154",
+     "name": "cell communication"
+    },
+    {
+     "id": "GO:0008150",
+     "name": "biological_process"
+    },
+    {
+     "id": "GO:0009987",
+     "name": "cellular process"
+    },
+    {
+     "id": "GO:0007165",
+     "name": "signal transduction"
+    },
+    {
+     "id": "GO:0007167",
+     "name": "enzyme-linked receptor protein signaling pathway"
+    }
+   ]
+  },
+  {
+   "annotation_id": "IPR011009",
+   "name": "Protein kinase-like domain superfamily",
+   "provenance_source": "UNIPROT",
+   "type": "InterPro",
+   "annotation_lineage": [
+    {
+     "id": "IPR011009",
+     "name": "Protein kinase-like domain superfamily"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:1900006",
+   "name": "positive regulation of dendrite development",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0010975",
+     "name": "regulation of neuron projection development"
+    },
+    {
+     "id": "GO:0032501",
+     "name": "multicellular organismal process"
+    },
+    {
+     "id": "GO:0051128",
+     "name": "regulation of cellular component organization"
+    },
+    {
+     "id": "GO:0050794",
+     "name": "regulation of cellular process"
+    },
+    {
+     "id": "GO:0051130",
+     "name": "positive regulation of cellular component organization"
+    },
+    {
+     "id": "GO:0050793",
+     "name": "regulation of developmental process"
+    },
+    {
+     "id": "GO:0048869",
+     "name": "cellular developmental process"
+    },
+    {
+     "id": "GO:0030030",
+     "name": "cell projection organization"
+    },
+    {
+     "id": "GO:0048518",
+     "name": "positive regulation of biological process"
+    },
+    {
+     "id": "GO:0048468",
+     "name": "cell development"
+    },
+    {
+     "id": "GO:0031175",
+     "name": "neuron projection development"
+    },
+    {
+     "id": "GO:0016043",
+     "name": "cellular component organization"
+    },
+    {
+     "id": "GO:0051094",
+     "name": "positive regulation of developmental process"
+    },
+    {
+     "id": "GO:0022008",
+     "name": "neurogenesis"
+    },
+    {
+     "id": "GO:0007275",
+     "name": "multicellular organism development"
+    },
+    {
+     "id": "GO:0030182",
+     "name": "neuron differentiation"
+    },
+    {
+     "id": "GO:0016358",
+     "name": "dendrite development"
+    },
+    {
+     "id": "GO:0010976",
+     "name": "positive regulation of neuron projection development"
+    },
+    {
+     "id": "GO:0030154",
+     "name": "cell differentiation"
+    },
+    {
+     "id": "GO:0048856",
+     "name": "anatomical structure development"
+    },
+    {
+     "id": "GO:0008150",
+     "name": "biological_process"
+    },
+    {
+     "id": "GO:0031346",
+     "name": "positive regulation of cell projection organization"
+    },
+    {
+     "id": "GO:0071840",
+     "name": "cellular component organization or biogenesis"
+    },
+    {
+     "id": "GO:0048522",
+     "name": "positive regulation of cellular process"
+    },
+    {
+     "id": "GO:0048731",
+     "name": "system development"
+    },
+    {
+     "id": "GO:0032502",
+     "name": "developmental process"
+    },
+    {
+     "id": "GO:0050789",
+     "name": "regulation of biological process"
+    },
+    {
+     "id": "GO:0120036",
+     "name": "plasma membrane bounded cell projection organization"
+    },
+    {
+     "id": "GO:0031344",
+     "name": "regulation of cell projection organization"
+    },
+    {
+     "id": "GO:1900006",
+     "name": "positive regulation of dendrite development"
+    },
+    {
+     "id": "GO:0065007",
+     "name": "biological regulation"
+    },
+    {
+     "id": "GO:0007399",
+     "name": "nervous system development"
+    },
+    {
+     "id": "GO:0048699",
+     "name": "generation of neurons"
+    },
+    {
+     "id": "GO:0050773",
+     "name": "regulation of dendrite development"
+    },
+    {
+     "id": "GO:0048666",
+     "name": "neuron development"
+    },
+    {
+     "id": "GO:0009987",
+     "name": "cellular process"
+    },
+    {
+     "id": "GO:0160108",
+     "name": "animal gross anatomical part developmental process"
+    },
+    {
+     "id": "GO:0120035",
+     "name": "regulation of plasma membrane bounded cell projection organization"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:0042127",
+   "name": "regulation of cell population proliferation",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0050789",
+     "name": "regulation of biological process"
+    },
+    {
+     "id": "GO:0008283",
+     "name": "cell population proliferation"
+    },
+    {
+     "id": "GO:0050794",
+     "name": "regulation of cellular process"
+    },
+    {
+     "id": "GO:0042127",
+     "name": "regulation of cell population proliferation"
+    },
+    {
+     "id": "GO:0065007",
+     "name": "biological regulation"
+    },
+    {
+     "id": "GO:0008150",
+     "name": "biological_process"
+    },
+    {
+     "id": "GO:0009987",
+     "name": "cellular process"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:0016310",
+   "name": "phosphorylation",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0016310",
+     "name": "phosphorylation"
+    },
+    {
+     "id": "GO:0006796",
+     "name": "phosphate-containing compound metabolic process"
+    },
+    {
+     "id": "GO:0008150",
+     "name": "biological_process"
+    },
+    {
+     "id": "GO:0008152",
+     "name": "metabolic process"
+    },
+    {
+     "id": "GO:0009987",
+     "name": "cellular process"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:0043235",
+   "name": "signaling receptor complex",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0032991",
+     "name": "protein-containing complex"
+    },
+    {
+     "id": "GO:0005575",
+     "name": "cellular_component"
+    },
+    {
+     "id": "GO:0043235",
+     "name": "signaling receptor complex"
+    }
+   ]
+  },
+  {
+   "annotation_id": "IPR050122",
+   "name": "Receptor Tyrosine Kinase",
+   "provenance_source": "UNIPROT",
+   "type": "InterPro",
+   "annotation_lineage": [
+    {
+     "id": "IPR050122",
+     "name": "Receptor Tyrosine Kinase"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:0050995",
+   "name": "negative regulation of lipid catabolic process",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0009895",
+     "name": "negative regulation of catabolic process"
+    },
+    {
+     "id": "GO:0050789",
+     "name": "regulation of biological process"
+    },
+    {
+     "id": "GO:0016042",
+     "name": "lipid catabolic process"
+    },
+    {
+     "id": "GO:0009056",
+     "name": "catabolic process"
+    },
+    {
+     "id": "GO:0050794",
+     "name": "regulation of cellular process"
+    },
+    {
+     "id": "GO:0019216",
+     "name": "regulation of lipid metabolic process"
+    },
+    {
+     "id": "GO:0009892",
+     "name": "negative regulation of metabolic process"
+    },
+    {
+     "id": "GO:0065007",
+     "name": "biological regulation"
+    },
+    {
+     "id": "GO:0048519",
+     "name": "negative regulation of biological process"
+    },
+    {
+     "id": "GO:0044238",
+     "name": "primary metabolic process"
+    },
+    {
+     "id": "GO:0009894",
+     "name": "regulation of catabolic process"
+    },
+    {
+     "id": "GO:0050994",
+     "name": "regulation of lipid catabolic process"
+    },
+    {
+     "id": "GO:0080090",
+     "name": "regulation of primary metabolic process"
+    },
+    {
+     "id": "GO:0048523",
+     "name": "negative regulation of cellular process"
+    },
+    {
+     "id": "GO:0008150",
+     "name": "biological_process"
+    },
+    {
+     "id": "GO:0008152",
+     "name": "metabolic process"
+    },
+    {
+     "id": "GO:0009987",
+     "name": "cellular process"
+    },
+    {
+     "id": "GO:0019222",
+     "name": "regulation of metabolic process"
+    },
+    {
+     "id": "GO:0045833",
+     "name": "negative regulation of lipid metabolic process"
+    },
+    {
+     "id": "GO:0050995",
+     "name": "negative regulation of lipid catabolic process"
+    },
+    {
+     "id": "GO:0006629",
+     "name": "lipid metabolic process"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:0048666",
+   "name": "neuron development",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0032502",
+     "name": "developmental process"
+    },
+    {
+     "id": "GO:0032501",
+     "name": "multicellular organismal process"
+    },
+    {
+     "id": "GO:0048869",
+     "name": "cellular developmental process"
+    },
+    {
+     "id": "GO:0048468",
+     "name": "cell development"
+    },
+    {
+     "id": "GO:0007399",
+     "name": "nervous system development"
+    },
+    {
+     "id": "GO:0048699",
+     "name": "generation of neurons"
+    },
+    {
+     "id": "GO:0022008",
+     "name": "neurogenesis"
+    },
+    {
+     "id": "GO:0007275",
+     "name": "multicellular organism development"
+    },
+    {
+     "id": "GO:0030182",
+     "name": "neuron differentiation"
+    },
+    {
+     "id": "GO:0030154",
+     "name": "cell differentiation"
+    },
+    {
+     "id": "GO:0048666",
+     "name": "neuron development"
+    },
+    {
+     "id": "GO:0048856",
+     "name": "anatomical structure development"
+    },
+    {
+     "id": "GO:0008150",
+     "name": "biological_process"
+    },
+    {
+     "id": "GO:0009987",
+     "name": "cellular process"
+    },
+    {
+     "id": "GO:0160108",
+     "name": "animal gross anatomical part developmental process"
+    },
+    {
+     "id": "GO:0048731",
+     "name": "system development"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:0008201",
+   "name": "heparin binding",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0008201",
+     "name": "heparin binding"
+    },
+    {
+     "id": "GO:0005539",
+     "name": "glycosaminoglycan binding"
+    },
+    {
+     "id": "GO:0005488",
+     "name": "binding"
+    },
+    {
+     "id": "GO:0097367",
+     "name": "carbohydrate derivative binding"
+    },
+    {
+     "id": "GO:0003674",
+     "name": "molecular_function"
+    },
+    {
+     "id": "GO:1901681",
+     "name": "sulfur compound binding"
+    }
+   ]
+  },
+  {
+   "annotation_id": "GO:0042802",
+   "name": "identical protein binding",
+   "provenance_source": "UNIPROT",
+   "type": "GO",
+   "annotation_lineage": [
+    {
+     "id": "GO:0042802",
+     "name": "identical protein binding"
+    },
+    {
+     "id": "GO:0005515",
+     "name": "protein binding"
+    },
+    {
+     "id": "GO:0005488",
+     "name": "binding"
+    },
+    {
+     "id": "GO:0003674",
+     "name": "molecular_function"
+    }
+   ]
+  }
+ ],
+ "rcsb_polymer_entity_container_identifiers": {
+  "asym_ids": [
+   "A"
+  ],
+  "auth_asym_ids": [
+   "A"
+  ],
+  "chem_comp_monomers": [
+   "ALA",
+   "ARG",
+   "ASN",
+   "ASP",
+   "CYS",
+   "GLN",
+   "GLU",
+   "GLY",
+   "HIS",
+   "ILE",
+   "LEU",
+   "LYS",
+   "MET",
+   "PHE",
+   "PRO",
+   "SER",
+   "THR",
+   "TRP",
+   "TYR",
+   "VAL"
+  ],
+  "entity_id": "1",
+  "entry_id": "2XP2",
+  "rcsb_id": "2XP2_1",
+  "uniprot_ids": [
+   "Q9UM73"
+  ],
+  "reference_sequence_identifiers": [
+   {
+    "database_accession": "Q9UM73",
+    "database_name": "UniProt",
+    "entity_sequence_coverage": 0.9755351681957186,
+    "provenance_source": "SIFTS",
+    "reference_sequence_coverage": 0.19691358024691358
+   }
+  ]
+ },
+ "rcsb_polymer_entity_feature": [
+  {
+   "assignment_version": "34.0",
+   "feature_id": "PF07714",
+   "name": "Protein tyrosine and serine/threonine kinase (PK_Tyr_Ser-Thr)",
+   "provenance_source": "Pfam",
+   "type": "Pfam",
+   "feature_positions": [
+    {
+     "beg_seq_id": 32,
+     "end_seq_id": 299
+    }
+   ]
+  },
+  {
+   "assignment_version": "V1.0",
+   "feature_id": "range_feature_1",
+   "name": "expression tag",
+   "provenance_source": "PDB",
+   "type": "artifact",
+   "feature_positions": [
+    {
+     "beg_seq_id": 1,
+     "end_seq_id": 8
+    }
+   ]
+  },
+  {
+   "name": "Hydropathy values",
+   "provenance_source": "biojava-7.3.0",
+   "type": "hydropathy",
+   "feature_positions": [
+    {
+     "beg_seq_id": 5,
+     "values": [
+      -2.11,
+      -2.5,
+      -3.09,
+      -2.88,
+      -2.24,
+      -1.58,
+      -1.02,
+      -0.71,
+      -0.79,
+      -0.48,
+      -0.39,
+      -0.09,
+      0.56,
+      0.19,
+      -0.51,
+      -0.29,
+      -0.68,
+      -0.63,
+      -0.09,
+      -0.18,
+      -0.59,
+      -1.52,
+      -1.82,
+      -0.93,
+      -1.43,
+      -0.58,
+      0.31,
+      -0.66,
+      -0.52,
+      0.4,
+      0.79,
+      0.82,
+      0.28,
+      0.56,
+      0.44,
+      -0.1,
+      0.01,
+      0.52,
+      -0.04,
+      -0.39,
+      -0.08,
+      -0.42,
+      -0.16,
+      -0.56,
+      -0.56,
+      0.04,
+      -0.6,
+      -0.84,
+      -0.84,
+      -0.98,
+      -0.68,
+      -1.32,
+      -0.81,
+      -1.16,
+      -0.9,
+      -0.52,
+      0.33,
+      0.29,
+      0.39,
+      0.9,
+      0.9,
+      0.09,
+      0.94,
+      0.76,
+      0.47,
+      -0.39,
+      -0.34,
+      -0.66,
+      -1.47,
+      -0.87,
+      -0.87,
+      -1.02,
+      -0.88,
+      -0.58,
+      -0.58,
+      0.01,
+      0.82,
+      1.71,
+      1.79,
+      2.09,
+      1.34,
+      1.23,
+      0.63,
+      0.67,
+      0.08,
+      -0.73,
+      -0.73,
+      -0.77,
+      -1.18,
+      -0.47,
+      -0.28,
+      0.07,
+      0.89,
+      1.19,
+      2.0,
+      1.11,
+      0.56,
+      1.48,
+      1.02,
+      0.02,
+      0.38,
+      0.41,
+      0.92,
+      0.92,
+      0.92,
+      1.43,
+      1.22,
+      1.6,
+      2.06,
+      1.7,
+      0.81,
+      0.81,
+      -0.04,
+      0.26,
+      0.14,
+      0.36,
+      -0.34,
+      -0.69,
+      -0.72,
+      -0.83,
+      -1.43,
+      -1.5,
+      -1.59,
+      -1.99,
+      -2.8,
+      -2.48,
+      -2.18,
+      -2.19,
+      -1.27,
+      -0.89,
+      -0.18,
+      0.42,
+      0.12,
+      0.93,
+      1.53,
+      1.27,
+      1.82,
+      1.6,
+      0.9,
+      0.3,
+      0.38,
+      0.97,
+      0.82,
+      0.36,
+      0.99,
+      0.13,
+      -0.21,
+      0.71,
+      0.71,
+      -0.18,
+      -0.77,
+      -1.4,
+      -1.04,
+      -0.82,
+      -0.79,
+      -1.14,
+      -1.96,
+      -1.07,
+      -0.48,
+      0.11,
+      -0.03,
+      -0.73,
+      -0.96,
+      -0.18,
+      0.74,
+      1.06,
+      0.83,
+      0.46,
+      0.21,
+      0.53,
+      0.88,
+      0.1,
+      0.14,
+      -0.08,
+      -0.43,
+      -0.21,
+      -0.08,
+      -0.42,
+      0.07,
+      0.07,
+      0.78,
+      0.51,
+      -0.19,
+      -0.14,
+      -0.14,
+      -0.24,
+      -0.36,
+      -0.47,
+      -0.51,
+      -0.87,
+      -1.21,
+      -1.21,
+      -1.26,
+      -1.8,
+      -1.7,
+      -0.92,
+      -0.92,
+      -0.62,
+      -0.06,
+      -0.09,
+      0.88,
+      0.88,
+      0.82,
+      1.08,
+      0.62,
+      0.24,
+      -0.36,
+      -0.58,
+      -0.09,
+      -0.34,
+      -0.3,
+      -0.24,
+      0.04,
+      0.53,
+      0.63,
+      0.93,
+      0.3,
+      -0.09,
+      -0.69,
+      -0.38,
+      -0.43,
+      -1.02,
+      -1.02,
+      -0.99,
+      -0.43,
+      0.42,
+      0.92,
+      1.21,
+      0.9,
+      1.5,
+      1.9,
+      1.5,
+      1.97,
+      1.46,
+      0.89,
+      0.68,
+      0.6,
+      0.84,
+      0.17,
+      -0.23,
+      -0.58,
+      -1.09,
+      -1.43,
+      -1.68,
+      -2.28,
+      -1.63,
+      -1.07,
+      -1.28,
+      -0.88,
+      0.02,
+      0.03,
+      0.33,
+      0.68,
+      1.02,
+      0.06,
+      -0.16,
+      -0.16,
+      -0.64,
+      -1.29,
+      -1.64,
+      -1.94,
+      -1.62,
+      -1.76,
+      -1.3,
+      -1.69,
+      -0.83,
+      -0.8,
+      -1.12,
+      -0.19,
+      0.41,
+      0.06,
+      -0.16,
+      0.17,
+      0.24,
+      -0.61,
+      -0.82,
+      -0.71,
+      -1.39,
+      -1.99,
+      -2.3,
+      -2.41,
+      -2.87,
+      -3.16,
+      -2.46,
+      -1.9,
+      -1.01,
+      -0.33,
+      0.48,
+      0.48,
+      0.48,
+      1.16,
+      1.16,
+      0.7,
+      0.78,
+      0.2,
+      -0.69,
+      -1.5,
+      -1.29,
+      -1.18,
+      -1.21,
+      -0.32,
+      -0.57,
+      -0.92,
+      -0.64,
+      0.17,
+      0.38,
+      1.06,
+      1.06,
+      0.44,
+      -0.1,
+      0.11,
+      0.61,
+      0.88,
+      0.07,
+      -0.14,
+      -1.03,
+      -1.03,
+      -1.32,
+      -0.81
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Disordered regions",
+   "provenance_source": "IUPred2(short)",
+   "type": "disorder",
+   "feature_positions": [
+    {
+     "beg_seq_id": 1,
+     "values": [
+      0.98,
+      0.93,
+      0.85,
+      0.73,
+      0.68,
+      0.64,
+      0.63,
+      0.58,
+      0.54,
+      0.51,
+      0.4,
+      0.43,
+      0.45,
+      0.38,
+      0.39,
+      0.39,
+      0.34,
+      0.36,
+      0.36,
+      0.36,
+      0.34,
+      0.27,
+      0.35,
+      0.38,
+      0.41,
+      0.42,
+      0.42,
+      0.35,
+      0.35,
+      0.35,
+      0.35,
+      0.39,
+      0.31,
+      0.32,
+      0.4,
+      0.33,
+      0.25,
+      0.31,
+      0.28,
+      0.29,
+      0.23,
+      0.24,
+      0.31,
+      0.28,
+      0.37,
+      0.42,
+      0.44,
+      0.47,
+      0.53,
+      0.56,
+      0.48,
+      0.49,
+      0.45,
+      0.5,
+      0.43,
+      0.4,
+      0.46,
+      0.46,
+      0.47,
+      0.49,
+      0.41,
+      0.41,
+      0.41,
+      0.41,
+      0.45,
+      0.43,
+      0.45,
+      0.34,
+      0.33,
+      0.24,
+      0.14,
+      0.17,
+      0.17,
+      0.2,
+      0.14,
+      0.12,
+      0.07,
+      0.07,
+      0.11,
+      0.05,
+      0.04,
+      0.06,
+      0.08,
+      0.08,
+      0.04,
+      0.02,
+      0.02,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.02,
+      0.04,
+      0.02,
+      0.01,
+      0.02,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.02,
+      0.02,
+      0.03,
+      0.03,
+      0.03,
+      0.06,
+      0.03,
+      0.04,
+      0.04,
+      0.04,
+      0.08,
+      0.06,
+      0.08,
+      0.13,
+      0.23,
+      0.31,
+      0.39,
+      0.42,
+      0.51,
+      0.54,
+      0.49,
+      0.46,
+      0.42,
+      0.34,
+      0.45,
+      0.37,
+      0.29,
+      0.38,
+      0.4,
+      0.37,
+      0.35,
+      0.35,
+      0.28,
+      0.22,
+      0.11,
+      0.09,
+      0.04,
+      0.04,
+      0.02,
+      0.01,
+      0.01,
+      0.02,
+      0.02,
+      0.03,
+      0.02,
+      0.01,
+      0.02,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.02,
+      0.02,
+      0.03,
+      0.01,
+      0.02,
+      0.01,
+      0.03,
+      0.01,
+      0.02,
+      0.04,
+      0.04,
+      0.04,
+      0.04,
+      0.03,
+      0.04,
+      0.07,
+      0.05,
+      0.05,
+      0.05,
+      0.04,
+      0.05,
+      0.05,
+      0.04,
+      0.04,
+      0.1,
+      0.11,
+      0.1,
+      0.1,
+      0.18,
+      0.16,
+      0.1,
+      0.05,
+      0.05,
+      0.05,
+      0.07,
+      0.09,
+      0.06,
+      0.08,
+      0.07,
+      0.04,
+      0.09,
+      0.06,
+      0.07,
+      0.06,
+      0.04,
+      0.04,
+      0.07,
+      0.13,
+      0.11,
+      0.08,
+      0.05,
+      0.1,
+      0.17,
+      0.11,
+      0.06,
+      0.06,
+      0.06,
+      0.08,
+      0.1,
+      0.14,
+      0.2,
+      0.12,
+      0.17,
+      0.11,
+      0.17,
+      0.15,
+      0.09,
+      0.05,
+      0.03,
+      0.04,
+      0.05,
+      0.04,
+      0.04,
+      0.02,
+      0.04,
+      0.04,
+      0.03,
+      0.04,
+      0.02,
+      0.03,
+      0.02,
+      0.02,
+      0.04,
+      0.04,
+      0.07,
+      0.07,
+      0.08,
+      0.08,
+      0.13,
+      0.13,
+      0.08,
+      0.12,
+      0.19,
+      0.2,
+      0.28,
+      0.28,
+      0.33,
+      0.38,
+      0.38,
+      0.49,
+      0.47,
+      0.47,
+      0.4,
+      0.42,
+      0.43,
+      0.44,
+      0.37,
+      0.37,
+      0.43,
+      0.36,
+      0.41,
+      0.47,
+      0.49,
+      0.38,
+      0.3,
+      0.31,
+      0.29,
+      0.33,
+      0.34,
+      0.33,
+      0.32,
+      0.32,
+      0.34,
+      0.41,
+      0.33,
+      0.3,
+      0.22,
+      0.21,
+      0.21,
+      0.23,
+      0.27,
+      0.23,
+      0.25,
+      0.17,
+      0.2,
+      0.28,
+      0.27,
+      0.31,
+      0.33,
+      0.32,
+      0.26,
+      0.18,
+      0.18,
+      0.17,
+      0.15,
+      0.14,
+      0.18,
+      0.16,
+      0.23,
+      0.23,
+      0.22,
+      0.26,
+      0.26,
+      0.19,
+      0.27,
+      0.36,
+      0.38,
+      0.4,
+      0.36,
+      0.28,
+      0.3,
+      0.4,
+      0.5,
+      0.55,
+      0.58,
+      0.65,
+      0.75,
+      0.76,
+      0.87,
+      0.89
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Disordered binding sites",
+   "provenance_source": "Anchor2",
+   "type": "disorder_binding",
+   "feature_positions": [
+    {
+     "beg_seq_id": 1,
+     "values": [
+      0.35,
+      0.36,
+      0.36,
+      0.36,
+      0.36,
+      0.37,
+      0.37,
+      0.38,
+      0.39,
+      0.4,
+      0.4,
+      0.4,
+      0.41,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.39,
+      0.39,
+      0.39,
+      0.38,
+      0.38,
+      0.38,
+      0.38,
+      0.39,
+      0.38,
+      0.38,
+      0.38,
+      0.38,
+      0.38,
+      0.38,
+      0.37,
+      0.36,
+      0.36,
+      0.36,
+      0.36,
+      0.36,
+      0.36,
+      0.36,
+      0.37,
+      0.37,
+      0.37,
+      0.38,
+      0.39,
+      0.4,
+      0.4,
+      0.41,
+      0.42,
+      0.43,
+      0.43,
+      0.43,
+      0.42,
+      0.42,
+      0.42,
+      0.41,
+      0.4,
+      0.39,
+      0.39,
+      0.38,
+      0.37,
+      0.36,
+      0.35,
+      0.34,
+      0.33,
+      0.31,
+      0.31,
+      0.31,
+      0.3,
+      0.3,
+      0.3,
+      0.31,
+      0.32,
+      0.34,
+      0.35,
+      0.37,
+      0.39,
+      0.4,
+      0.41,
+      0.42,
+      0.43,
+      0.43,
+      0.43,
+      0.41,
+      0.38,
+      0.36,
+      0.33,
+      0.3,
+      0.28,
+      0.26,
+      0.24,
+      0.21,
+      0.2,
+      0.18,
+      0.17,
+      0.16,
+      0.16,
+      0.15,
+      0.15,
+      0.14,
+      0.14,
+      0.14,
+      0.15,
+      0.15,
+      0.16,
+      0.17,
+      0.18,
+      0.19,
+      0.19,
+      0.2,
+      0.21,
+      0.21,
+      0.21,
+      0.22,
+      0.22,
+      0.22,
+      0.22,
+      0.21,
+      0.21,
+      0.22,
+      0.22,
+      0.23,
+      0.23,
+      0.24,
+      0.24,
+      0.24,
+      0.24,
+      0.25,
+      0.25,
+      0.26,
+      0.26,
+      0.27,
+      0.28,
+      0.29,
+      0.3,
+      0.31,
+      0.33,
+      0.34,
+      0.36,
+      0.37,
+      0.37,
+      0.35,
+      0.33,
+      0.3,
+      0.27,
+      0.23,
+      0.2,
+      0.18,
+      0.16,
+      0.13,
+      0.12,
+      0.1,
+      0.11,
+      0.11,
+      0.12,
+      0.14,
+      0.16,
+      0.17,
+      0.19,
+      0.21,
+      0.24,
+      0.26,
+      0.26,
+      0.25,
+      0.23,
+      0.19,
+      0.15,
+      0.12,
+      0.09,
+      0.06,
+      0.05,
+      0.03,
+      0.03,
+      0.03,
+      0.02,
+      0.02,
+      0.02,
+      0.03,
+      0.03,
+      0.04,
+      0.05,
+      0.07,
+      0.09,
+      0.1,
+      0.12,
+      0.13,
+      0.16,
+      0.17,
+      0.16,
+      0.15,
+      0.14,
+      0.13,
+      0.11,
+      0.1,
+      0.09,
+      0.07,
+      0.06,
+      0.05,
+      0.05,
+      0.04,
+      0.04,
+      0.04,
+      0.05,
+      0.05,
+      0.05,
+      0.06,
+      0.06,
+      0.07,
+      0.09,
+      0.1,
+      0.11,
+      0.12,
+      0.13,
+      0.13,
+      0.14,
+      0.14,
+      0.15,
+      0.15,
+      0.15,
+      0.16,
+      0.16,
+      0.17,
+      0.18,
+      0.2,
+      0.22,
+      0.25,
+      0.28,
+      0.33,
+      0.37,
+      0.42,
+      0.42,
+      0.38,
+      0.36,
+      0.34,
+      0.33,
+      0.32,
+      0.34,
+      0.37,
+      0.41,
+      0.41,
+      0.37,
+      0.32,
+      0.28,
+      0.24,
+      0.22,
+      0.2,
+      0.19,
+      0.2,
+      0.21,
+      0.22,
+      0.24,
+      0.26,
+      0.29,
+      0.31,
+      0.34,
+      0.36,
+      0.38,
+      0.39,
+      0.39,
+      0.37,
+      0.36,
+      0.34,
+      0.33,
+      0.31,
+      0.29,
+      0.28,
+      0.26,
+      0.26,
+      0.25,
+      0.26,
+      0.26,
+      0.27,
+      0.28,
+      0.29,
+      0.31,
+      0.32,
+      0.33,
+      0.34,
+      0.35,
+      0.36,
+      0.36,
+      0.35,
+      0.36,
+      0.36,
+      0.37,
+      0.38,
+      0.4,
+      0.42,
+      0.43,
+      0.41,
+      0.38,
+      0.35,
+      0.32,
+      0.3,
+      0.29,
+      0.28,
+      0.29,
+      0.3,
+      0.32,
+      0.32,
+      0.33,
+      0.35,
+      0.37,
+      0.39,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.39,
+      0.39,
+      0.39,
+      0.38,
+      0.38,
+      0.37,
+      0.37,
+      0.37,
+      0.38,
+      0.38,
+      0.39,
+      0.4,
+      0.4,
+      0.41,
+      0.43,
+      0.43,
+      0.43,
+      0.42,
+      0.41,
+      0.41
+     ]
+    }
+   ]
+  }
+ ],
+ "rcsb_polymer_entity_feature_summary": [
+  {
+   "count": 1,
+   "coverage": 0.02446,
+   "maximum_length": 8,
+   "minimum_length": 8,
+   "type": "artifact"
+  },
+  {
+   "count": 1,
+   "coverage": 0.81957,
+   "type": "Pfam"
+  }
+ ],
+ "rcsb_polymer_entity_group_membership": [
+  {
+   "aggregation_method": "sequence_identity",
+   "group_id": "1175_95",
+   "similarity_cutoff": 95.0,
+   "aligned_regions": [
+    {
+     "entity_beg_seq_id": 1,
+     "length": 327,
+     "ref_beg_seq_id": 1112
+    }
+   ]
+  },
+  {
+   "aggregation_method": "sequence_identity",
+   "group_id": "1697_100",
+   "similarity_cutoff": 100.0,
+   "aligned_regions": [
+    {
+     "entity_beg_seq_id": 1,
+     "length": 327,
+     "ref_beg_seq_id": 1089
+    }
+   ]
+  },
+  {
+   "aggregation_method": "sequence_identity",
+   "group_id": "2575_50",
+   "similarity_cutoff": 50.0,
+   "aligned_regions": [
+    {
+     "entity_beg_seq_id": 1,
+     "length": 327,
+     "ref_beg_seq_id": 1114
+    }
+   ]
+  },
+  {
+   "aggregation_method": "sequence_identity",
+   "group_id": "2771_30",
+   "similarity_cutoff": 30.0,
+   "aligned_regions": [
+    {
+     "entity_beg_seq_id": 1,
+     "length": 12,
+     "ref_beg_seq_id": 1203
+    },
+    {
+     "entity_beg_seq_id": 13,
+     "length": 8,
+     "ref_beg_seq_id": 1217
+    },
+    {
+     "entity_beg_seq_id": 21,
+     "length": 51,
+     "ref_beg_seq_id": 1230
+    },
+    {
+     "entity_beg_seq_id": 72,
+     "length": 35,
+     "ref_beg_seq_id": 1283
+    },
+    {
+     "entity_beg_seq_id": 107,
+     "length": 94,
+     "ref_beg_seq_id": 1319
+    },
+    {
+     "entity_beg_seq_id": 201,
+     "length": 19,
+     "ref_beg_seq_id": 1416
+    },
+    {
+     "entity_beg_seq_id": 220,
+     "length": 89,
+     "ref_beg_seq_id": 1436
+    },
+    {
+     "entity_beg_seq_id": 309,
+     "length": 19,
+     "ref_beg_seq_id": 1536
+    }
+   ]
+  },
+  {
+   "aggregation_method": "sequence_identity",
+   "group_id": "1825_70",
+   "similarity_cutoff": 70.0,
+   "aligned_regions": [
+    {
+     "entity_beg_seq_id": 1,
+     "length": 327,
+     "ref_beg_seq_id": 1114
+    }
+   ]
+  },
+  {
+   "aggregation_method": "sequence_identity",
+   "group_id": "1289_90",
+   "similarity_cutoff": 90.0,
+   "aligned_regions": [
+    {
+     "entity_beg_seq_id": 1,
+     "length": 327,
+     "ref_beg_seq_id": 1112
+    }
+   ]
+  },
+  {
+   "aggregation_method": "matching_uniprot_accession",
+   "group_id": "Q9UM73",
+   "aligned_regions": [
+    {
+     "entity_beg_seq_id": 9,
+     "length": 319,
+     "ref_beg_seq_id": 1093
+    }
+   ]
+  }
+ ],
+ "rcsb_polymer_entity_name_com": [
+  {
+   "name": "ANAPLASTIC LYMPHOMA KINASE"
+  }
+ ],
+ "rcsb_related_target_references": [
+  {
+   "related_resource_name": "ChEMBL",
+   "related_resource_version": "37",
+   "related_target_id": "CHEMBL5771",
+   "target_taxonomy_id": 10090,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1096
+    }
+   ]
+  },
+  {
+   "related_resource_name": "ChEMBL",
+   "related_resource_version": "37",
+   "related_target_id": "CHEMBL3883330",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  },
+  {
+   "related_resource_name": "ChEMBL",
+   "related_resource_version": "37",
+   "related_target_id": "CHEMBL2111387",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  },
+  {
+   "related_resource_name": "ChEMBL",
+   "related_resource_version": "37",
+   "related_target_id": "CHEMBL4247",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  },
+  {
+   "related_resource_name": "ChEMBL",
+   "related_resource_version": "37",
+   "related_target_id": "CHEMBL6195606",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  },
+  {
+   "related_resource_name": "ChEMBL",
+   "related_resource_version": "37",
+   "related_target_id": "CHEMBL6193829",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  },
+  {
+   "related_resource_name": "ChEMBL",
+   "related_resource_version": "37",
+   "related_target_id": "CHEMBL6193836",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  },
+  {
+   "related_resource_name": "ChEMBL",
+   "related_resource_version": "37",
+   "related_target_id": "CHEMBL6066842",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  },
+  {
+   "related_resource_name": "ChEMBL",
+   "related_resource_version": "37",
+   "related_target_id": "CHEMBL6066862",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  },
+  {
+   "related_resource_name": "ChEMBL",
+   "related_resource_version": "37",
+   "related_target_id": "CHEMBL5465388",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  },
+  {
+   "related_resource_name": "ChEMBL",
+   "related_resource_version": "37",
+   "related_target_id": "CHEMBL5465389",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  },
+  {
+   "related_resource_name": "ChEMBL",
+   "related_resource_version": "37",
+   "related_target_id": "CHEMBL5465390",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  },
+  {
+   "related_resource_name": "ChEMBL",
+   "related_resource_version": "37",
+   "related_target_id": "CHEMBL5465391",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  },
+  {
+   "related_resource_name": "ChEMBL",
+   "related_resource_version": "37",
+   "related_target_id": "CHEMBL5465392",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  },
+  {
+   "related_resource_name": "ChEMBL",
+   "related_resource_version": "37",
+   "related_target_id": "CHEMBL4879537",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  },
+  {
+   "related_resource_name": "ChEMBL",
+   "related_resource_version": "37",
+   "related_target_id": "CHEMBL4748220",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  },
+  {
+   "related_resource_name": "ChEMBL",
+   "related_resource_version": "37",
+   "related_target_id": "CHEMBL4748232",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  },
+  {
+   "related_resource_name": "ChEMBL",
+   "related_resource_version": "37",
+   "related_target_id": "CHEMBL4523743",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  },
+  {
+   "related_resource_name": "ChEMBL",
+   "related_resource_version": "37",
+   "related_target_id": "CHEMBL4296165",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  },
+  {
+   "related_resource_name": "ChEMBL",
+   "related_resource_version": "37",
+   "related_target_id": "CHEMBL4296166",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  },
+  {
+   "related_resource_name": "DrugBank",
+   "related_resource_version": "5.1",
+   "related_target_id": "Q9UM73",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  },
+  {
+   "related_resource_name": "Pharos",
+   "related_resource_version": "6.13.4",
+   "related_target_id": "15882",
+   "target_taxonomy_id": 9606,
+   "aligned_target": [
+    {
+     "entity_beg_seq_id": 8,
+     "length": 319,
+     "target_beg_seq_id": 1092
+    }
+   ]
+  }
+ ],
+ "rcsb_target_cofactors": [
+  {
+   "binding_assay_value": 5.06,
+   "binding_assay_value_type": "pIC50",
+   "cofactor_InChIKey": "FWZMHIPXROINAE-NTFVMDSBSA-N",
+   "cofactor_SMILES": "CN1CCN(c2cc(C(=O)Nc3cccc(Nc4ccc5c(c4)NC(=O)/C5=C\\c4cc(C(=O)O)c[nH]4)c3)cc(C(F)(F)F)c2)CC1",
+   "cofactor_resource_id": "CHEMBL2037220",
+   "neighbor_flag": "N",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL5771"
+  },
+  {
+   "binding_assay_value": 5.66,
+   "binding_assay_value_type": "pEC50",
+   "cofactor_InChIKey": "ZCICFBOTBSKMJF-UHFFFAOYSA-N",
+   "cofactor_SMILES": "C=CC(=O)Nc1cc(Nc2nccc(Nc3ccccc3S(=O)(=O)C(C)C)n2)c(OC)cc1N(C)CCN(C)C",
+   "cofactor_resource_id": "CHEMBL4516287",
+   "neighbor_flag": "N",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL3883330"
+  },
+  {
+   "binding_assay_value": 5.64,
+   "binding_assay_value_type": "pIC50",
+   "cofactor_InChIKey": "OVDSPTSBIQCAIN-UHFFFAOYSA-N",
+   "cofactor_SMILES": "COc1cc(N2CCC(N(C)C)CC2)ccc1Nc1ncc(Cl)c(Nc2ccccc2P(C)(C)=O)n1",
+   "cofactor_chem_comp_id": "E5J",
+   "cofactor_resource_id": "CHEMBL3397300",
+   "neighbor_flag": "N",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL3883330"
+  },
+  {
+   "binding_assay_value": 5.63,
+   "binding_assay_value_type": "pEC50",
+   "cofactor_InChIKey": "BPGJJKMCXBBEBI-UHFFFAOYSA-N",
+   "cofactor_SMILES": "C=CC(=O)Nc1cc(Nc2ncc(I)c(Nc3ccccc3P(C)(C)=O)n2)c(OC)cc1N(C)CCN(C)C",
+   "cofactor_resource_id": "CHEMBL4581316",
+   "neighbor_flag": "N",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL3883330"
+  },
+  {
+   "binding_assay_value": 5.6,
+   "binding_assay_value_type": "pEC50",
+   "cofactor_InChIKey": "SXEYAAMYAQFZGM-UHFFFAOYSA-N",
+   "cofactor_SMILES": "C=CC(=O)Nc1cc(Nc2ncc(F)c(Nc3ccccc3P(C)(C)=O)n2)c(OC)cc1N(C)CCN(C)C",
+   "cofactor_resource_id": "CHEMBL4558227",
+   "neighbor_flag": "N",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL3883330"
+  },
+  {
+   "binding_assay_value": 5.56,
+   "binding_assay_value_type": "pIC50",
+   "cofactor_InChIKey": "VERWOWGGCGHDQE-UHFFFAOYSA-N",
+   "cofactor_SMILES": "Cc1cc(Nc2ncc(Cl)c(Nc3ccccc3S(=O)(=O)C(C)C)n2)c(OC(C)C)cc1C1CCNCC1",
+   "cofactor_chem_comp_id": "4MK",
+   "cofactor_name": "CERITINIB",
+   "cofactor_resource_id": "CHEMBL2403108",
+   "mechanism_of_action": "ALK tyrosine kinase receptor inhibitor",
+   "neighbor_flag": "Y",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL3883330"
+  },
+  {
+   "binding_assay_value": 5.52,
+   "binding_assay_value_type": "pIC50",
+   "cofactor_InChIKey": "KTEIFNKAUNYNJU-GFCCVEGCSA-N",
+   "cofactor_SMILES": "C[C@@H](Oc1cc(-c2cnn(C3CCNCC3)c2)cnc1N)c1c(Cl)ccc(F)c1Cl",
+   "cofactor_chem_comp_id": "VGH",
+   "cofactor_name": "CRIZOTINIB",
+   "cofactor_resource_id": "CHEMBL601719",
+   "mechanism_of_action": "Hepatocyte growth factor receptor inhibitor",
+   "neighbor_flag": "Y",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL3883330"
+  },
+  {
+   "binding_assay_value": 5.3,
+   "binding_assay_value_type": "pEC50",
+   "cofactor_InChIKey": "JBNBUAOVEXTUNO-UHFFFAOYSA-N",
+   "cofactor_SMILES": "C=CC(=O)Nc1cc(Nc2nccc(Nc3ccccc3P(C)(C)=O)n2)c(OC)cc1N(C)CCN(C)C",
+   "cofactor_resource_id": "CHEMBL4465103",
+   "neighbor_flag": "N",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL3883330"
+  },
+  {
+   "binding_assay_value": 5.24,
+   "binding_assay_value_type": "pIC50",
+   "cofactor_InChIKey": "QXAZYKBUUHKHCE-UHFFFAOYSA-N",
+   "cofactor_SMILES": "CCc1cc2c(cc1-c1cnn(C)c1)C(C)(C)c1[nH]c3cc(C#N)ccc3c1C2=O",
+   "cofactor_resource_id": "CHEMBL3747406",
+   "neighbor_flag": "N",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL3883330"
+  },
+  {
+   "binding_assay_value": 5.2,
+   "binding_assay_value_type": "pEC50",
+   "cofactor_InChIKey": "ITTRLTNMFYIYPA-UHFFFAOYSA-N",
+   "cofactor_SMILES": "C=CC(=O)Nc1cccc(Oc2nc(Nc3ccc(N4CCN(C)CC4)cc3OC)ncc2Cl)c1",
+   "cofactor_chem_comp_id": "0UN",
+   "cofactor_resource_id": "CHEMBL1229592",
+   "neighbor_flag": "N",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL3883330"
+  },
+  {
+   "binding_assay_value": 4.0,
+   "binding_assay_value_type": "pIC50",
+   "cofactor_InChIKey": "KTUFNOKKBVMGRW-UHFFFAOYSA-N",
+   "cofactor_SMILES": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+   "cofactor_chem_comp_id": "STI",
+   "cofactor_name": "IMATINIB",
+   "cofactor_resource_id": "CHEMBL941",
+   "neighbor_flag": "N",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL2111387"
+  },
+  {
+   "binding_assay_value": 4.0,
+   "binding_assay_value_type": "pKi",
+   "cofactor_InChIKey": "NXZDRKHGBLONPM-UHFFFAOYSA-N",
+   "cofactor_SMILES": "Fc1ccc(-c2ccc3nccn3n2)cn1",
+   "cofactor_resource_id": "CHEMBL1967211",
+   "neighbor_flag": "N",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL4247"
+  },
+  {
+   "binding_assay_value": 3.95,
+   "binding_assay_value_type": "pIC50",
+   "cofactor_InChIKey": "NRTUTGBOQZQBMB-UHFFFAOYSA-N",
+   "cofactor_SMILES": "c1ccc(Nc2ccnc3ccccc23)cc1",
+   "cofactor_resource_id": "CHEMBL1644358",
+   "neighbor_flag": "N",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL4247"
+  },
+  {
+   "binding_assay_value": 3.66,
+   "binding_assay_value_type": "pIC50",
+   "cofactor_InChIKey": "CGQOLRWLPQPKLV-UHFFFAOYSA-N",
+   "cofactor_SMILES": "Cc1cc(-c2cccnc2)n[nH]1",
+   "cofactor_resource_id": "CHEMBL5189272",
+   "neighbor_flag": "N",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL4247"
+  },
+  {
+   "binding_assay_value": 3.42,
+   "binding_assay_value_type": "pIC50",
+   "cofactor_InChIKey": "KTEIFNKAUNYNJU-GFCCVEGCSA-N",
+   "cofactor_SMILES": "C[C@@H](Oc1cc(-c2cnn(C3CCNCC3)c2)cnc1N)c1c(Cl)ccc(F)c1Cl",
+   "cofactor_chem_comp_id": "VGH",
+   "cofactor_name": "CRIZOTINIB",
+   "cofactor_resource_id": "CHEMBL601719",
+   "mechanism_of_action": "Hepatocyte growth factor receptor inhibitor",
+   "neighbor_flag": "Y",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL4247"
+  },
+  {
+   "binding_assay_value": 3.0,
+   "binding_assay_value_type": "pIC50",
+   "cofactor_InChIKey": "KTUVIYYYARCAAU-UHFFFAOYSA-N",
+   "cofactor_SMILES": "CNC(=O)c1ccccc1Nc1nc(Nc2nc3c(s2)CCN(C2=COC2)CC3)ncc1Cl",
+   "cofactor_resource_id": "CHEMBL3330856",
+   "neighbor_flag": "N",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL4247"
+  },
+  {
+   "binding_assay_value": 3.0,
+   "binding_assay_value_type": "pIC50",
+   "cofactor_InChIKey": "JCWJUWXDVUFQNT-UHFFFAOYSA-N",
+   "cofactor_SMILES": "CNC(=O)c1ccccc1Nc1nc(Nc2nc3c(s2)CCN(C2COC2)CC3)ncc1Cl",
+   "cofactor_resource_id": "CHEMBL3330857",
+   "neighbor_flag": "N",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL4247"
+  },
+  {
+   "binding_assay_value": 3.0,
+   "binding_assay_value_type": "pIC50",
+   "cofactor_InChIKey": "OGGHBGZUAZWTLX-UHFFFAOYSA-N",
+   "cofactor_SMILES": "CC(C)S(=O)(=O)c1ccccc1Nc1nc(Nc2nc3c(s2)CCNCC3)ncc1Cl",
+   "cofactor_resource_id": "CHEMBL3330851",
+   "neighbor_flag": "N",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL4247"
+  },
+  {
+   "binding_assay_value": 0.14,
+   "binding_assay_value_type": "pKi",
+   "cofactor_InChIKey": "VPVLPCIBKVWFDT-UHFFFAOYSA-N",
+   "cofactor_SMILES": "Cc1ccc(Oc2ccnc3cc(-c4cnn(C5CCNCC5)c4)ccc23)cc1",
+   "cofactor_resource_id": "CHEMBL4091441",
+   "neighbor_flag": "N",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL4247"
+  },
+  {
+   "binding_assay_value": 6.93,
+   "binding_assay_value_type": "pEC50",
+   "cofactor_InChIKey": "UMEMOEKJTJMMJN-UHFFFAOYSA-N",
+   "cofactor_SMILES": "CCc1cc2c(cc1N1CCN(C(=O)CNc3cccc4c3C(=O)N(C3CCC(=O)NC3=O)C4=O)CC1)C(C)(C)c1[nH]c3cc(C#N)ccc3c1C2=O",
+   "cofactor_resource_id": "CHEMBL4875115",
+   "neighbor_flag": "N",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL4296165"
+  },
+  {
+   "binding_assay_value": 7.56,
+   "binding_assay_value_type": "pEC50",
+   "cofactor_InChIKey": "UMEMOEKJTJMMJN-UHFFFAOYSA-N",
+   "cofactor_SMILES": "CCc1cc2c(cc1N1CCN(C(=O)CNc3cccc4c3C(=O)N(C3CCC(=O)NC3=O)C4=O)CC1)C(C)(C)c1[nH]c3cc(C#N)ccc3c1C2=O",
+   "cofactor_resource_id": "CHEMBL4875115",
+   "neighbor_flag": "N",
+   "resource_name": "ChEMBL",
+   "resource_version": "37",
+   "target_resource_id": "CHEMBL4296166"
+  },
+  {
+   "cofactor_InChIKey": "ZKHQWZAMYRWXGA-KQYNXXCUSA-N",
+   "cofactor_SMILES": "NC1=NC=NC2=C1N=CN2[C@@H]1O[C@H](COP(O)(=O)OP(O)(=O)OP(O)(O)=O)[C@@H](O)[C@H]1O",
+   "cofactor_chem_comp_id": "ATP",
+   "cofactor_name": "ATP",
+   "cofactor_resource_id": "DB00171",
+   "mechanism_of_action": "ATP is able to store and transport chemical energy within cells. ATP also plays an important role in the synthesis of nucleic acids. ATP can be produced by various cellular processes, most typically in mitochondria by oxidative phosphorylation under the catalytic influence of ATP synthase. The total quantity of ATP in the human body is about 0.1 mole. The energy used by human cells requires the hydrolysis of 200 to 300 moles of ATP daily. This means that each ATP molecule is recycled 2000 to 3000 times during a single day. ATP cannot be stored, hence its consumption must closely follow its synthesis.",
+   "neighbor_flag": "N",
+   "pubmed_ids": [
+    17139284,
+    17016423
+   ],
+   "resource_name": "DrugBank",
+   "resource_version": "5.1",
+   "target_resource_id": "Q9UM73"
+  },
+  {
+   "cofactor_InChIKey": "KTEIFNKAUNYNJU-GFCCVEGCSA-N",
+   "cofactor_SMILES": "C[C@@H](OC1=CC(=CN=C1N)C1=CN(N=C1)C1CCNCC1)C1=C(Cl)C=CC(F)=C1Cl",
+   "cofactor_chem_comp_id": "VGH",
+   "cofactor_name": "Crizotinib",
+   "cofactor_resource_id": "DB08865",
+   "mechanism_of_action": "Crizotinib is a tyrosine kinase receptor inhibitor that targets anaplastic lymphoma kinase (ALK), hepatocyte growth factor receptor (HGFR, c-MET), ROS1 (c-ros), and Recepteur d'Origine Nantais (RON).[L42460] When activated, ALK inhibits apoptosis and promotes cell proliferation, and ALK-gene translocations can lead to the expression of oncogenic fusion proteins. A small portion of non-small cell lung cancer (NSCLC) patients have ALK-positive tumors. Most of these cases are characterized by the fusion of ALK with the chimeric protein echinoderm microtubule-associated protein-like 4 (EML4), resulting in increased kinase activity.[A7418,L42460] Crizotinib inhibits ALK by inhibiting its phosphorylation and creating an inactive protein conformation.[A250785] This ultimately lowers the proliferation of cells carrying this genetic mutation and tumour survivability.[L42460] \r\n\r\n_In vitro_ assays on tumor cell lines demonstrated that crizotinib inhibits ALK, ROS1, and c-Met phosphorylation in a concentration-dependent manner. _In vivo_ studies in mice with tumor xenografts that expressed EML4- or nucleophosmin (NPM)-ALK fusion proteins or c-Met showed that crizotinib has antitumor activity.[L42460]",
+   "neighbor_flag": "Y",
+   "pubmed_ids": [
+    22594847
+   ],
+   "resource_name": "DrugBank",
+   "resource_version": "5.1",
+   "target_resource_id": "Q9UM73"
+  },
+  {
+   "cofactor_InChIKey": "VERWOWGGCGHDQE-UHFFFAOYSA-N",
+   "cofactor_SMILES": "CC(C)OC1=C(NC2=NC=C(Cl)C(N2)=NC2=CC=CC=C2S(=O)(=O)C(C)C)C=C(C)C(=C1)C1CCNCC1",
+   "cofactor_chem_comp_id": "4MK",
+   "cofactor_name": "Ceritinib",
+   "cofactor_resource_id": "DB09063",
+   "mechanism_of_action": "Ceritinib inhibits Anaplastic lymphoma kinase (ALK) also known as ALK tyrosine kinase receptor or CD246 (cluster of differentiation 246), which is an enzyme that in humans is encoded by the ALK gene. About 4-5% of NSCLCs have a chromosomal rearrangement that generates a fusion gene between EML4 (echinoderm microtubule-associated protein-like 4) and ALK (anaplastic lymphoma kinase), which results in constitutive kinase activity that contributes to carcinogenesis and seems to drive the malignant phenotype. Ceritinib exerts its therapeutic effect by inhibiting autophosphorylation of ALK, ALK-mediated phosphorylation of the downstream signaling protein STAT3, and proliferation of ALK-dependent cancer cells. Ceritinib has been shown to inhibit in vitro proliferation of cell lines expressing EML4-ALK and NPM-ALK fusion proteins and demonstrated dose-dependent inhibition of EML4-ALK-positive NSCLC xenograft growth in mice and rats.",
+   "neighbor_flag": "Y",
+   "pubmed_ids": [
+    17185414,
+    23742252,
+    29627725,
+    39574417,
+    31188592,
+    28528303
+   ],
+   "resource_name": "DrugBank",
+   "resource_version": "5.1",
+   "target_resource_id": "Q9UM73"
+  },
+  {
+   "cofactor_InChIKey": "KDGFLJKFZUIJMX-UHFFFAOYSA-N",
+   "cofactor_SMILES": "CCC1=CC2=C(C=C1N1CCC(CC1)N1CCOCC1)C(C)(C)C1=C(C3=CC=C(C=C3N1)C#N)C2=O",
+   "cofactor_chem_comp_id": "EMH",
+   "cofactor_name": "Alectinib",
+   "cofactor_resource_id": "DB11363",
+   "mechanism_of_action": "Alectinib is a second generation oral drug that selectively inhibits the activity of anaplastic lymphoma kinase (ALK) tyrosine kinase. It is specifically used in the treatment of non-small cell lung cancer (NSCLC) expressing the ALK-EML4 (echinoderm microtubule-associated protein-like 4) fusion protein that causes proliferation of NSCLC cells. Inhibition of ALK prevents phosphorylation and subsequent downstream activation of STAT3 and AKT resulting in reduced tumour cell viability. Both alectinib and its major active metabolite M4 demonstrate similar in vivo and in vitro activity against multiple mutant forms of ALK. ",
+   "neighbor_flag": "Y",
+   "pubmed_ids": [
+    37713619,
+    33185101,
+    39574417
+   ],
+   "resource_name": "DrugBank",
+   "resource_version": "5.1",
+   "target_resource_id": "Q9UM73"
+  },
+  {
+   "cofactor_InChIKey": "HAYYBYPASCDWEQ-UHFFFAOYSA-N",
+   "cofactor_SMILES": "CN1CCN(CC1)C1=CC=C(C(=O)NC2=NNC3=CC=C(CC4=CC(F)=CC(F)=C4)C=C23)C(NC2CCOCC2)=C1",
+   "cofactor_chem_comp_id": "YMX",
+   "cofactor_name": "Entrectinib",
+   "cofactor_resource_id": "DB11986",
+   "mechanism_of_action": "Entrectinib is a tyrosine kinase inhibitor which acts on several receptors. It functions as an ATP competitor to inhibit tropomyosin receptor tyrosine kinases (TRK) TRKA, TRKB, TRKC, as well as proto-oncogene tyrosine-protein kinase ROS1 and anaplastic lymphoma kinase (ALK).[A183797,A183926,L8081] TRK receptors produce cell proliferation via downstream signalling through the mitogen activated protein kinase, phosphoinositide 3-kinase, and phospholipase C-γ.[A183797] ALK produces similar signalling with the addition of downstream JAK/STAT activation.[A183929] Inhibition of these pathways suppresses cancer cell proliferation and shifts the balance in favor of apoptosis resulting in shrinking of tumor volume.[A183926]",
+   "neighbor_flag": "Y",
+   "pubmed_ids": [
+    37713619,
+    35033885,
+    39574417,
+    27003761
+   ],
+   "resource_name": "DrugBank",
+   "resource_version": "5.1",
+   "target_resource_id": "Q9UM73"
+  },
+  {
+   "cofactor_InChIKey": "GKDRMWXFWHEQQT-UHFFFAOYSA-N",
+   "cofactor_SMILES": "COC1=CC(NC2=NC=C(F)C(NC3=NC4=C(OC(C)(C)C(=O)N4COP(O)(O)=O)C=C3)=N2)=CC(OC)=C1OC",
+   "cofactor_chem_comp_id": "2RC",
+   "cofactor_name": "Fostamatinib",
+   "cofactor_resource_id": "DB12010",
+   "mechanism_of_action": "The active metabolite of fostamatinib, R406, is an inhibitor of spleen tyrosine kinase (Syk) [A32899]. It binds reversibly to the ATP binding pocket with high affinity (Ki = 30nM), inhibiting the kinase activity with an IC50 of 41nM.\r\n\r\nSyk is a cytosolic protein kinase and part of the signalling cascade which occurs with Fc receptors, TCRs, and BCRs [A32898]. It contains two src homology 2 (SH2) domains separated by a linker domain. These SH2 domains bind to tyrosine residues on the immunoreceptor tyrosine-based activating motif phosphorylated by Lyn, another kinase in the cascade. This motif is located on the cytoplasmic regions of several immune receptors including Fc receptors, TCRs, BCRs, and natural killer cell receptors. The flexibility provided by the linker enables the protein to bind to many receptor types. Inhibition of Syk suppresses downstream signal transduction [A32899].\r\n\r\nWhile Syk plays a role in some pathways involved in the generation of the oxidative burst by neutrophils or phagocytosis by macrophages, R406 does not have a significant effect on these processes [A32899]. This is likely due to redundant pathways which do not involve Syk. Similarly Syk does not produce significant effects on platelet activation despite its involvement in glycoprotein IV and integrin based signalling. Activation of antibody-dependent cell-mediated toxicity by natural killer cells is also unaffected despite the involvement of Syk in Fc receptor signalling [A32898].\r\n\r\nR406 binds to the adenosine A3 receptor as an antagonist as well as the adenosine and monoamine uptake transporters as an inhibitor [A32899,A32906]. It has also been found to be an inhibitor of UDP glucuronosyltransferase UGT1A1, phosphodiesterase PDE5, fatty acid amide hydrolase, 5-lipoxygenase, cathepsin L, and cathepsin S [A32906]. R406 appears to inhibit a wide range of kinases at higher concentrations [A32906]. It is thought that inhibition of some of these targets may be responsible for the increase in blood pressure seen with fostamatinib.",
+   "neighbor_flag": "N",
+   "pubmed_ids": [
+    26516587
+   ],
+   "resource_name": "DrugBank",
+   "resource_version": "5.1",
+   "target_resource_id": "Q9UM73"
+  },
+  {
+   "cofactor_InChIKey": "IIXWYSCJSQVBQM-LLVKDONJSA-N",
+   "cofactor_SMILES": "C[C@H]1OC2=C(N)N=CC(=C2)C2=C(C#N)N(C)N=C2CN(C)C(=O)C2=C1C=C(F)C=C2",
+   "cofactor_chem_comp_id": "5P8",
+   "cofactor_name": "Lorlatinib",
+   "cofactor_resource_id": "DB12130",
+   "mechanism_of_action": "Non-small cell lung cancer (NSCLC) accounts for up to 85% of lung cancer cases worldwide and remains a particularly difficult to treat condition [L4848]. The gene rearrangement of anaplastic lymphoma kinase (ALK) is a genetic alteration that drives the development of NSCLC in a number of patients [A40079, A40080]. Ordinarily, ALK is a natural endogenous tyrosine kinase receptor that plays an important role in the development of the brain and elicits activity on various specific neurons in the nervous system [A40075, A40078, A40079].\r\n\r\nSubsequnetly, lorlatinib is a kinase inhibitor with in vitro activity against ALK and number of other tyrosine kinase receptor related targets including ROS1, TYK1, FER, FPS, TRKA, TRKB, TRKC, FAK, FAK2, and ACK [FDA Label]. Lorlatinib demonstrated in vitro activity against multiple mutant forms of the ALK enzyme, including some mutations detected in tumors at the time of disease progression on crizotinib and other ALK inhibitors [FDA Label]. Moreover, lorlatinib possesses the capability to cross the blood-brain barrier, allowing it to reach and treat progressive or worsening brain metastases as well [L4848, A40078]. The overall antitumor activity of lorlatinib in in-vivo models appears to be dose-dependent and correlated with the inhibition of ALK phosphorylation [FDA Label].\r\n\r\nAlthough many ALK-positive metastatic NSCLC patients respond to initial tyrosine kinase therapies, such patients also often experience tumor progression [A40081]. Various clinical trials performed with lorlatinib, however, have demonstrated its utility  to effect tumor regression in ALK-positive metastatic NSCLC patients who experience tumor progression despite current use or having already used various first and second-generation tyrosine kinase inhibitors like crizotinib, alectinib, or ceritinib [A40086].",
+   "neighbor_flag": "Y",
+   "pubmed_ids": [
+    37713619
+   ],
+   "resource_name": "DrugBank",
+   "resource_version": "5.1",
+   "target_resource_id": "Q9UM73"
+  },
+  {
+   "cofactor_InChIKey": "GYQYAJJFPNQOOW-UHFFFAOYSA-N",
+   "cofactor_SMILES": "CCC1=C(NC2CCOCC2)N=C(NC2=CC=C(N3CCC(CC3)N3CCN(C)CC3)C(OC)=C2)C(=N1)C(N)=O",
+   "cofactor_chem_comp_id": "C6F",
+   "cofactor_name": "Gilteritinib",
+   "cofactor_resource_id": "DB12141",
+   "mechanism_of_action": "Gilteritinib is a potent selective inhibitor of both of the mutations, internal tandem duplication (ITD) and tyrosine kinase domain (TKD), of the FLT3 receptor.[A40039] In the same note, gilteritinib also inhibits AXL and ALK tyrosine kinases.[A40040] FLT3 and AXL are molecules involved in the growth of cancer cells.[A40043] The activity of gilteritinib permits an inhibition of the phosphorylation of FLT3 and its downstream targets such as STAT5, ERK and AKT.[A40048]\r\n\r\nThe interest in FLT3 transmembrane tyrosine kinases was raised when studies reported that approximately 30% of the patients with acute myeloid leukemia presented a mutationally activated isoform.[A40036] As well, the mutation ITD is associated with poor patient outcomes while the mutation TKD produces a resistance mechanism to FLT3 tyrosine kinase inhibitors and the AXL tyrosine kinase tends to produce a resistance mechanism to chemotherapies.[A40043]",
+   "neighbor_flag": "N",
+   "pubmed_ids": [
+    27775694,
+    26279055,
+    28516360,
+    33719439,
+    39574417
+   ],
+   "resource_name": "DrugBank",
+   "resource_version": "5.1",
+   "target_resource_id": "Q9UM73"
+  },
+  {
+   "cofactor_InChIKey": "AILRADAXUVEEIR-UHFFFAOYSA-N",
+   "cofactor_SMILES": "COC1=CC(=CC=C1NC1=NC=C(Cl)C(NC2=CC=CC=C2P(C)(C)=O)=N1)N1CCC(CC1)N1CCN(C)CC1",
+   "cofactor_chem_comp_id": "6GY",
+   "cofactor_name": "Brigatinib",
+   "cofactor_resource_id": "DB12267",
+   "mechanism_of_action": "Brigitanib acts as a tyrosine kinase inhibitor with activity against multiple kinases including ALK, ROS1, insulin-like growth factor 1 receptor and against EGFR deletions and point mutations. It acts by inhibiting ALK phosphorylation and the activation of downstream signaling proteins.[A31319]",
+   "neighbor_flag": "Y",
+   "pubmed_ids": [
+    23239810,
+    25888090,
+    28597393,
+    37713619,
+    27144831,
+    39574417
+   ],
+   "resource_name": "DrugBank",
+   "resource_version": "5.1",
+   "target_resource_id": "Q9UM73"
+  },
+  {
+   "cofactor_InChIKey": "MGGBYMDAPCCKCT-UHFFFAOYSA-N",
+   "cofactor_SMILES": "COC1=CC(=CC=C1NC1=NC(NC2=CC=CC=C2S(=O)(=O)C(C)C)=NC=N1)N1CCC(CC1)N1CCN(C)CC1",
+   "cofactor_chem_comp_id": "F6O",
+   "cofactor_name": "ASP-3026",
+   "cofactor_resource_id": "DB12729",
+   "neighbor_flag": "N",
+   "pubmed_ids": [
+    37713619
+   ],
+   "resource_name": "DrugBank",
+   "resource_version": "5.1",
+   "target_resource_id": "Q9UM73"
+  },
+  {
+   "cofactor_InChIKey": "ONPGOSVDVDPBCY-CQSZACIVSA-N",
+   "cofactor_SMILES": "C[C@@H](OC1=CC(=NN=C1N)C(=O)NC1=CC=C(C=C1)C(=O)N1CCN(C)CC1)C1=C(Cl)C=CC(F)=C1Cl",
+   "cofactor_name": "X-376",
+   "cofactor_resource_id": "DB13104",
+   "neighbor_flag": "N",
+   "pubmed_ids": [
+    37713619
+   ],
+   "resource_name": "DrugBank",
+   "resource_version": "5.1",
+   "target_resource_id": "Q9UM73"
+  },
+  {
+   "cofactor_InChIKey": "GLYMPHUVMRFTFV-QLFBSQMISA-N",
+   "cofactor_SMILES": "C[C@@H](OC1=CC(=NN=C1N)C(=O)NC1=CC=C(C=C1)C(=O)N1C[C@H](C)N[C@H](C)C1)C1=C(Cl)C=CC(F)=C1Cl",
+   "cofactor_name": "Ensartinib",
+   "cofactor_resource_id": "DB14860",
+   "mechanism_of_action": "Ensartinib inhibits the anaplastic lymphoma kinase (ALK) protein and most of its alternations which includes fusions and mutants.[A265030, L52615, L52240] It also potently inhibits the ephrin type-A receptor 2 (EphA2) protein.[L52615] Ensartinib is also an inhibitor of the MET and ROS1 kinases.[L52240]",
+   "neighbor_flag": "N",
+   "pubmed_ids": [
+    37713619
+   ],
+   "resource_name": "DrugBank",
+   "resource_version": "5.1",
+   "target_resource_id": "Q9UM73"
+  },
+  {
+   "binding_assay_value": 9.54,
+   "binding_assay_value_type": "pKi",
+   "cofactor_SMILES": "Cc1nn(C)c2c1-c1cnc(N)c(c1)O[C@H](C)c1cc(F)ccc1C(=O)N(C)C2",
+   "cofactor_chem_comp_id": "IV7",
+   "cofactor_resource_id": "CHEMBL3286820",
+   "neighbor_flag": "Y",
+   "pubmed_ids": [
+    24819116
+   ],
+   "resource_name": "Pharos",
+   "resource_version": "6.13.4",
+   "target_resource_id": "15882"
+  },
+  {
+   "binding_assay_value": 9.4,
+   "binding_assay_value_type": "pKi",
+   "cofactor_SMILES": "Cc1nc(C(C)(C)O)sc1-c1cnc(N)c(O[C@H](C)c2cc(F)ccc2-n2nccn2)c1",
+   "cofactor_chem_comp_id": "AWF",
+   "cofactor_resource_id": "CHEMBL3128064",
+   "neighbor_flag": "Y",
+   "pubmed_ids": [
+    24432909
+   ],
+   "resource_name": "Pharos",
+   "resource_version": "6.13.4",
+   "target_resource_id": "15882"
+  },
+  {
+   "binding_assay_value": 9.33,
+   "binding_assay_value_type": "pEC50",
+   "cofactor_SMILES": "C[C@@H](Oc1cc(-c2cnn(C3CCNCC3)c2)cnc1N)c1c(Cl)ccc(F)c1Cl",
+   "cofactor_chem_comp_id": "VGH",
+   "cofactor_resource_id": "CHEMBL601719",
+   "neighbor_flag": "Y",
+   "pubmed_ids": [
+    30108712
+   ],
+   "resource_name": "Pharos",
+   "resource_version": "6.13.4",
+   "target_resource_id": "15882"
+  },
+  {
+   "binding_assay_value": 9.07,
+   "binding_assay_value_type": "pKi",
+   "cofactor_SMILES": "CNC(=O)c1ccc(F)cc1[C@@H](C)Oc1nc(-c2cccnc2OC)cnc1N",
+   "cofactor_chem_comp_id": "YPW",
+   "cofactor_resource_id": "CHEMBL3286812",
+   "neighbor_flag": "Y",
+   "pubmed_ids": [
+    24819116
+   ],
+   "resource_name": "Pharos",
+   "resource_version": "6.13.4",
+   "target_resource_id": "15882"
+  },
+  {
+   "binding_assay_value": 8.89,
+   "binding_assay_value_type": "pKd",
+   "cofactor_SMILES": "Cc1cc(Nc2ncc(Cl)c(Nc3ccccc3S(=O)(=O)C(C)C)n2)c(OC(C)C)cc1C1CCNCC1",
+   "cofactor_chem_comp_id": "4MK",
+   "cofactor_resource_id": "CHEMBL2403108",
+   "neighbor_flag": "Y",
+   "pubmed_ids": [
+    29627725
+   ],
+   "resource_name": "Pharos",
+   "resource_version": "6.13.4",
+   "target_resource_id": "15882"
+  },
+  {
+   "binding_assay_value": 8.59,
+   "binding_assay_value_type": "pKi",
+   "cofactor_SMILES": "Cc1n[nH]cc1-c1cnc(N)c(O[C@H](C)c2cc(F)ccc2-n2nccn2)c1",
+   "cofactor_chem_comp_id": "OFG",
+   "cofactor_resource_id": "CHEMBL3128074",
+   "neighbor_flag": "Y",
+   "pubmed_ids": [
+    24432909
+   ],
+   "resource_name": "Pharos",
+   "resource_version": "6.13.4",
+   "target_resource_id": "15882"
+  },
+  {
+   "binding_assay_value": 8.52,
+   "binding_assay_value_type": "pEC50",
+   "cofactor_SMILES": "COc1cc(N2CCC(N3CCN(C)CC3)CC2)ccc1Nc1ncc(Cl)c(Nc2ccccc2S(=O)(=O)C(C)C)n1",
+   "cofactor_chem_comp_id": "GUI",
+   "cofactor_resource_id": "CHEMBL509032",
+   "neighbor_flag": "Y",
+   "pubmed_ids": [
+    18077425
+   ],
+   "resource_name": "Pharos",
+   "resource_version": "6.13.4",
+   "target_resource_id": "15882"
+  },
+  {
+   "binding_assay_value": 8.4,
+   "binding_assay_value_type": "pKi",
+   "cofactor_SMILES": "COc1ccc(F)cc1[C@@H](C)Oc1cc(-c2cnnn2C)cnc1N",
+   "cofactor_chem_comp_id": "3U9",
+   "cofactor_resource_id": "CHEMBL3286808",
+   "neighbor_flag": "Y",
+   "pubmed_ids": [
+    24819116
+   ],
+   "resource_name": "Pharos",
+   "resource_version": "6.13.4",
+   "target_resource_id": "15882"
+  },
+  {
+   "binding_assay_value": 8.4,
+   "binding_assay_value_type": "pIC50",
+   "cofactor_SMILES": "Cc1cc(Nc2ncc(Cl)c(Nc3cn(C)nc3S(=O)(=O)C(C)C)n2)c(OC(C)C)cc1C1CCN(C)CC1",
+   "cofactor_chem_comp_id": "CZ4",
+   "cofactor_resource_id": "CHEMBL3604632",
+   "neighbor_flag": "Y",
+   "pubmed_ids": [
+    26130408
+   ],
+   "resource_name": "Pharos",
+   "resource_version": "6.13.4",
+   "target_resource_id": "15882"
+  },
+  {
+   "binding_assay_value": 8.24,
+   "binding_assay_value_type": "pIC50",
+   "cofactor_SMILES": "C[C@H]1Oc2cc(cnc2N)-c2c(C3CC3)nn(C)c2CN(C)C(=O)c2ccc(F)cc21",
+   "cofactor_chem_comp_id": "J99",
+   "cofactor_resource_id": "CHEMBL3286829",
+   "neighbor_flag": "Y",
+   "pubmed_ids": [
+    24819116
+   ],
+   "resource_name": "Pharos",
+   "resource_version": "6.13.4",
+   "target_resource_id": "15882"
+  },
+  {
+   "binding_assay_value": 7.8,
+   "binding_assay_value_type": "pIC50",
+   "cofactor_SMILES": "COc1cc(Nc2nccc(N3CCC[C@H](C(=O)NCc4cccc(OC(F)(F)F)c4)C3)n2)cc(OC)c1OC",
+   "cofactor_chem_comp_id": "NZF",
+   "cofactor_resource_id": "CHEMBL2023556",
+   "neighbor_flag": "Y",
+   "pubmed_ids": [
+    22263917
+   ],
+   "resource_name": "Pharos",
+   "resource_version": "6.13.4",
+   "target_resource_id": "15882"
+  },
+  {
+   "binding_assay_value": 7.66,
+   "binding_assay_value_type": "pKi",
+   "cofactor_SMILES": "Cc1nn(C)cc1-c1cnc(N)c(O[C@H](C)c2cc(F)ccc2C(=O)N(C)C)c1",
+   "cofactor_chem_comp_id": "6YL",
+   "cofactor_resource_id": "CHEMBL3286810",
+   "neighbor_flag": "Y",
+   "pubmed_ids": [
+    24819116
+   ],
+   "resource_name": "Pharos",
+   "resource_version": "6.13.4",
+   "target_resource_id": "15882"
+  },
+  {
+   "binding_assay_value": 7.54,
+   "binding_assay_value_type": "pIC50",
+   "cofactor_SMILES": "Cn1cc(-c2cnc3[nH]cc(-c4cnn(Cc5cc(F)ccc5F)c4)c3c2)cn1",
+   "cofactor_chem_comp_id": "3DK",
+   "cofactor_resource_id": "CHEMBL2418761",
+   "neighbor_flag": "Y",
+   "pubmed_ids": [
+    23880539
+   ],
+   "resource_name": "Pharos",
+   "resource_version": "6.13.4",
+   "target_resource_id": "15882"
+  }
+ ],
+ "rcsb_id": "2XP2_1"
+}

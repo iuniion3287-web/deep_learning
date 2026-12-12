@@ -1,0 +1,95 @@
+{
+  "작성_모델_요청": "solar-pro-4",
+  "작성_모델_응답": "solar-pro4-260806",
+  "생성일": "2026-12-12",
+  "temperature": 0.2,
+  "frequency_penalty": 0.0,
+  "절별_글자수": [
+    {
+      "heading": "0. 핵심 요약",
+      "chars": 442,
+      "budget": 450,
+      "over_budget": false,
+      "줄이기_시도": 0
+    },
+    {
+      "heading": "1. 질병과 타겟 선정",
+      "chars": 471,
+      "budget": 600,
+      "over_budget": false,
+      "줄이기_시도": 0
+    },
+    {
+      "heading": "2. 모델 구성과 선정 이유",
+      "chars": 1444,
+      "budget": 1250,
+      "over_budget": true,
+      "줄이기_시도": 3
+    },
+    {
+      "heading": "3. 후보 축소 결과",
+      "chars": 367,
+      "budget": 500,
+      "over_budget": false,
+      "줄이기_시도": 0
+    },
+    {
+      "heading": "4. 모델 성능과 판정 근거",
+      "chars": 1027,
+      "budget": 1000,
+      "over_budget": true,
+      "줄이기_시도": 3
+    },
+    {
+      "heading": "5. 결합 강도 — GNINA 도킹",
+      "chars": 486,
+      "budget": 600,
+      "over_budget": false,
+      "줄이기_시도": 0
+    },
+    {
+      "heading": "6. 탐색 공간 확장 (REINVENT)",
+      "chars": 455,
+      "budget": 600,
+      "over_budget": false,
+      "줄이기_시도": 0
+    },
+    {
+      "heading": "7. 최종 후보 구조",
+      "chars": 348,
+      "budget": 700,
+      "over_budget": false,
+      "줄이기_시도": 0
+    },
+    {
+      "heading": "8. 한계와 재현 방법",
+      "chars": 317,
+      "budget": 600,
+      "over_budget": false,
+      "줄이기_시도": 0
+    }
+  ],
+  "본문_총_글자수": 5357,
+  "지침_파일": "skill/screening-report/SKILL.md",
+  "검산_통과": true,
+  "최종_후보_상위3": [
+    {
+      "rank": 1,
+      "id": "CHEMBL4998304",
+      "pIC50_pred": 8.2813,
+      "pred_logS": -2.7677
+    },
+    {
+      "rank": 2,
+      "id": "CHEMBL2112208",
+      "pIC50_pred": 7.5623,
+      "pred_logS": -3.4384
+    },
+    {
+      "rank": 3,
+      "id": "CHEMBL3450374",
+      "pIC50_pred": 7.6103,
+      "pred_logS": -2.9993
+    }
+  ]
+}

@@ -1,0 +1,839 @@
+{
+ "audit_author": [
+  {
+   "name": "McTigue, M.",
+   "pdbx_ordinal": 1
+  },
+  {
+   "name": "Deng, Y.",
+   "pdbx_ordinal": 2
+  },
+  {
+   "name": "Liu, W.",
+   "pdbx_ordinal": 3
+  },
+  {
+   "name": "Brooun, A.",
+   "pdbx_ordinal": 4
+  },
+  {
+   "name": "Timofeevski, S.",
+   "pdbx_ordinal": 5
+  },
+  {
+   "name": "Marrone, T.",
+   "pdbx_ordinal": 6
+  },
+  {
+   "name": "Cui, J.J.",
+   "pdbx_ordinal": 7
+  }
+ ],
+ "cell": {
+  "Z_PDB": 4,
+  "angle_alpha": 90.0,
+  "angle_beta": 90.0,
+  "angle_gamma": 90.0,
+  "length_a": 51.633,
+  "length_b": 57.086,
+  "length_c": 104.709
+ },
+ "citation": [
+  {
+   "country": "US",
+   "id": "primary",
+   "journal_abbrev": "J.Med.Chem",
+   "journal_id_ASTM": "JMCMAR",
+   "journal_id_CSD": "0151",
+   "journal_id_ISSN": "0022-2623",
+   "journal_volume": "54",
+   "page_first": "6342",
+   "pdbx_database_id_DOI": "10.1021/JM2007613",
+   "pdbx_database_id_PubMed": 21812414,
+   "rcsb_authors": [
+    "Cui, J.J.",
+    "Tran-Dube, M.",
+    "Shen, H.",
+    "Nambu, M.",
+    "Kung, P.P.",
+    "Pairish, M.",
+    "Jia, L.",
+    "Meng, J.",
+    "Funk, L.",
+    "Botrous, I.",
+    "Mctigue, M.",
+    "Grodsky, N.",
+    "Ryan, K.",
+    "Padrique, E.",
+    "Alton, G.",
+    "Timofeevski, S.",
+    "Yamazaki, S.",
+    "Li, Q.",
+    "Zou, H.",
+    "Christensen, J.",
+    "Mroczkowski, B.",
+    "Bender, S.",
+    "Kania, R.S.",
+    "Edwards, M.P."
+   ],
+   "rcsb_is_primary": "Y",
+   "rcsb_journal_abbrev": "J Med Chem",
+   "title": "Structure Based Drug Design of Crizotinib (Pf-02341066), a Potent and Selective Dual Inhibitor of Mesenchymal-Epithelial Transition Factor (C-met) Kinase and Anaplastic Lymphoma Kinase (Alk).",
+   "year": 2011
+  }
+ ],
+ "database_2": [
+  {
+   "database_code": "2XP2",
+   "database_id": "PDB",
+   "pdbx_DOI": "10.2210/pdb2xp2/pdb",
+   "pdbx_database_accession": "pdb_00002xp2"
+  },
+  {
+   "database_code": "EBI-45126",
+   "database_id": "PDBE"
+  },
+  {
+   "database_code": "D_1290045126",
+   "database_id": "WWPDB"
+  }
+ ],
+ "diffrn": [
+  {
+   "ambient_temp": 80.0,
+   "crystal_id": "1",
+   "id": "1"
+  }
+ ],
+ "diffrn_detector": [
+  {
+   "detector": "CCD",
+   "diffrn_id": "1",
+   "pdbx_collection_date": "2010-03-26T00:00:00.000+00:00",
+   "type": "ADSC CCD"
+  }
+ ],
+ "diffrn_radiation": [
+  {
+   "diffrn_id": "1",
+   "pdbx_diffrn_protocol": "SINGLE WAVELENGTH",
+   "pdbx_monochromatic_or_laue_m_l": "M",
+   "pdbx_scattering_type": "x-ray",
+   "wavelength_id": "1"
+  }
+ ],
+ "diffrn_source": [
+  {
+   "diffrn_id": "1",
+   "pdbx_synchrotron_beamline": "17-ID",
+   "pdbx_synchrotron_site": "APS",
+   "pdbx_wavelength": "1",
+   "source": "SYNCHROTRON",
+   "type": "APS BEAMLINE 17-ID"
+  }
+ ],
+ "entry": {
+  "id": "2XP2"
+ },
+ "exptl": [
+  {
+   "crystals_number": 1,
+   "method": "X-RAY DIFFRACTION"
+  }
+ ],
+ "exptl_crystal": [
+  {
+   "density_Matthews": 1.99,
+   "density_percent_sol": 38.5,
+   "description": "NONE",
+   "id": "1"
+  }
+ ],
+ "exptl_crystal_grow": [
+  {
+   "crystal_id": "1",
+   "method": "VAPOR DIFFUSION, HANGING DROP",
+   "pH": 6.5,
+   "pdbx_details": "CO-CRYSTALS OF ALK KINASE DOMAIN WITH PF-02341066 WERE OBTAINED AT 13 DEGREES C BY USING HANGING-DROP VAPOR-DIFFUSION. 0.5 MICROLITERS OF 1:3 MOLAR RATIO OF 14.9 MG/ML PROTEIN SOLUTION TO PF02341066 WAS MIXED WITH 0.5 MICROLITERS OF RESERVOIR SOLUTION CONTAINING 7-10% (W/V) MEPEG 5K, 0.1M MES, PH6.0-6.5 AND 0.15M (NH4)2SO4.",
+   "temp": 286.0
+  }
+ ],
+ "pdbx_audit_revision_category": [
+  {
+   "category": "exptl_crystal_grow",
+   "data_content_type": "Structure model",
+   "ordinal": 1,
+   "revision_ordinal": 3
+  },
+  {
+   "category": "pdbx_database_proc",
+   "data_content_type": "Structure model",
+   "ordinal": 2,
+   "revision_ordinal": 3
+  },
+  {
+   "category": "pdbx_database_status",
+   "data_content_type": "Structure model",
+   "ordinal": 3,
+   "revision_ordinal": 3
+  },
+  {
+   "category": "exptl_crystal_grow",
+   "data_content_type": "Structure model",
+   "ordinal": 4,
+   "revision_ordinal": 4
+  },
+  {
+   "category": "chem_comp_atom",
+   "data_content_type": "Structure model",
+   "ordinal": 5,
+   "revision_ordinal": 5
+  },
+  {
+   "category": "chem_comp_bond",
+   "data_content_type": "Structure model",
+   "ordinal": 6,
+   "revision_ordinal": 5
+  },
+  {
+   "category": "database_2",
+   "data_content_type": "Structure model",
+   "ordinal": 7,
+   "revision_ordinal": 5
+  },
+  {
+   "category": "pdbx_database_status",
+   "data_content_type": "Structure model",
+   "ordinal": 8,
+   "revision_ordinal": 5
+  },
+  {
+   "category": "pdbx_initial_refinement_model",
+   "data_content_type": "Structure model",
+   "ordinal": 9,
+   "revision_ordinal": 5
+  },
+  {
+   "category": "struct_site",
+   "data_content_type": "Structure model",
+   "ordinal": 10,
+   "revision_ordinal": 5
+  }
+ ],
+ "pdbx_audit_revision_details": [
+  {
+   "data_content_type": "Structure model",
+   "ordinal": 1,
+   "provider": "repository",
+   "revision_ordinal": 1,
+   "type": "Initial release"
+  }
+ ],
+ "pdbx_audit_revision_group": [
+  {
+   "data_content_type": "Structure model",
+   "group": "Database references",
+   "ordinal": 1,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Structure summary",
+   "ordinal": 2,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Version format compliance",
+   "ordinal": 3,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Data collection",
+   "ordinal": 4,
+   "revision_ordinal": 3
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Experimental preparation",
+   "ordinal": 5,
+   "revision_ordinal": 3
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Other",
+   "ordinal": 6,
+   "revision_ordinal": 3
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Data collection",
+   "ordinal": 7,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Experimental preparation",
+   "ordinal": 8,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Data collection",
+   "ordinal": 9,
+   "revision_ordinal": 5
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Database references",
+   "ordinal": 10,
+   "revision_ordinal": 5
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Derived calculations",
+   "ordinal": 11,
+   "revision_ordinal": 5
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Other",
+   "ordinal": 12,
+   "revision_ordinal": 5
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Refinement description",
+   "ordinal": 13,
+   "revision_ordinal": 5
+  }
+ ],
+ "pdbx_audit_revision_history": [
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 0,
+   "ordinal": 1,
+   "revision_date": "2010-09-15T00:00:00.000+00:00"
+  },
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 1,
+   "ordinal": 2,
+   "revision_date": "2011-09-28T00:00:00.000+00:00"
+  },
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 2,
+   "ordinal": 3,
+   "revision_date": "2019-05-08T00:00:00.000+00:00"
+  },
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 3,
+   "ordinal": 4,
+   "revision_date": "2019-05-15T00:00:00.000+00:00"
+  },
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 4,
+   "ordinal": 5,
+   "revision_date": "2023-12-20T00:00:00.000+00:00"
+  }
+ ],
+ "pdbx_audit_revision_item": [
+  {
+   "data_content_type": "Structure model",
+   "item": "_exptl_crystal_grow.temp",
+   "ordinal": 1,
+   "revision_ordinal": 3
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_database_status.recvd_author_approval",
+   "ordinal": 2,
+   "revision_ordinal": 3
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_exptl_crystal_grow.method",
+   "ordinal": 3,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_database_2.pdbx_DOI",
+   "ordinal": 4,
+   "revision_ordinal": 5
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_database_2.pdbx_database_accession",
+   "ordinal": 5,
+   "revision_ordinal": 5
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_database_status.status_code_sf",
+   "ordinal": 6,
+   "revision_ordinal": 5
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_site.pdbx_auth_asym_id",
+   "ordinal": 7,
+   "revision_ordinal": 5
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_site.pdbx_auth_comp_id",
+   "ordinal": 8,
+   "revision_ordinal": 5
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_site.pdbx_auth_seq_id",
+   "ordinal": 9,
+   "revision_ordinal": 5
+  }
+ ],
+ "pdbx_database_status": {
+  "deposit_site": "PDBE",
+  "pdb_format_compatible": "Y",
+  "process_site": "PDBE",
+  "recvd_initial_deposition_date": "2010-08-24T00:00:00.000+00:00",
+  "status_code": "REL",
+  "status_code_sf": "REL"
+ },
+ "pdbx_initial_refinement_model": [
+  {
+   "accession_code": "2WGJ",
+   "details": "PDB ENTRY 2WGJ",
+   "id": 1,
+   "source_name": "PDB",
+   "type": "experimental model"
+  }
+ ],
+ "pdbx_vrpt_summary": {
+  "attempted_validation_steps": "molprobity,validation-pack,xtriage,eds,mogul,buster-report,validation_schema,percentiles,writexml,writecif,writepdf",
+  "ligands_for_buster_report": "Y",
+  "report_creation_date": "2026-03-05T21:24:00.000+00:00"
+ },
+ "pdbx_vrpt_summary_diffraction": [
+  {
+   "B_factor_type": "FULL",
+   "CCP4_version": "9.0.010 (Gargrove)",
+   "DCC_R": 0.2041,
+   "DCC_Rfree": 0.2468,
+   "EDS_R": 0.2045,
+   "EDS_res_high": 1.9,
+   "EDS_res_low": 36.76,
+   "Fo_Fc_correlation": 0.951,
+   "I_over_sigma": "0.00(1.82A)",
+   "Padilla_Yeates_L2_mean": 0.306,
+   "Padilla_Yeates_L_mean": 0.477,
+   "Wilson_B_aniso": "[24.337,23.121,36.263,0.000,0.000,0.000]",
+   "Wilson_B_estimate": 26.986,
+   "acentric_outliers": 0,
+   "bulk_solvent_b": 43.81,
+   "bulk_solvent_k": 0.38,
+   "centric_outliers": 0,
+   "data_anisotropy": 0.471,
+   "data_completeness": 94.94,
+   "density_fitness_version": "1.0.12",
+   "exp_method": "x-ray",
+   "num_miller_indices": 28516,
+   "number_reflns_R_free": 1383,
+   "percent_RSRZ_outliers": 12.46,
+   "percent_free_reflections": 4.85,
+   "trans_NCS_details": "The largest off-origin peak in the Patterson function is 6.25% of the height of the origin peak. No significant pseudotranslation is detected."
+  }
+ ],
+ "pdbx_vrpt_summary_geometry": [
+  {
+   "angles_RMSZ": 0.7,
+   "bonds_RMSZ": 0.42,
+   "clashscore": 16.01,
+   "num_H_reduce": 2269,
+   "num_angles_RMSZ": 3135,
+   "num_bonds_RMSZ": 2314,
+   "percent_ramachandran_outliers": 0.0,
+   "percent_rotamer_outliers": 0.8
+  }
+ ],
+ "rcsb_accession_info": {
+  "deposit_date": "2010-08-24T00:00:00.000+00:00",
+  "has_released_experimental_data": "Y",
+  "initial_release_date": "2010-09-15T00:00:00.000+00:00",
+  "major_revision": 1,
+  "minor_revision": 4,
+  "revision_date": "2023-12-20T00:00:00.000+00:00",
+  "status_code": "REL"
+ },
+ "rcsb_entry_container_identifiers": {
+  "assembly_ids": [
+   "1"
+  ],
+  "entity_ids": [
+   "1",
+   "2",
+   "3"
+  ],
+  "entry_id": "2XP2",
+  "model_ids": [
+   1
+  ],
+  "non_polymer_entity_ids": [
+   "2"
+  ],
+  "polymer_entity_ids": [
+   "1"
+  ],
+  "pubmed_id": 21812414,
+  "rcsb_id": "2XP2"
+ },
+ "rcsb_entry_info": {
+  "assembly_count": 1,
+  "branched_entity_count": 0,
+  "cis_peptide_count": 1,
+  "deposited_atom_count": 2459,
+  "deposited_branched_entity_instance_count": 0,
+  "deposited_deuterated_water_count": 0,
+  "deposited_hydrogen_atom_count": 0,
+  "deposited_model_count": 1,
+  "deposited_modeled_polymer_monomer_count": 289,
+  "deposited_nonpolymer_entity_instance_count": 1,
+  "deposited_polymer_entity_instance_count": 1,
+  "deposited_polymer_monomer_count": 327,
+  "deposited_solvent_atom_count": 167,
+  "deposited_unmodeled_polymer_monomer_count": 38,
+  "diffrn_radiation_wavelength_maximum": 1.0,
+  "diffrn_radiation_wavelength_minimum": 1.0,
+  "disulfide_bond_count": 0,
+  "entity_count": 3,
+  "experimental_method": "X-ray",
+  "experimental_method_count": 1,
+  "inter_mol_covalent_bond_count": 0,
+  "inter_mol_metalic_bond_count": 0,
+  "molecular_weight": 37.36,
+  "na_polymer_entity_types": "Other",
+  "nonpolymer_entity_count": 1,
+  "nonpolymer_molecular_weight_maximum": 0.45,
+  "nonpolymer_molecular_weight_minimum": 0.45,
+  "polymer_composition": "homomeric protein",
+  "polymer_entity_count": 1,
+  "polymer_entity_count_DNA": 0,
+  "polymer_entity_count_RNA": 0,
+  "polymer_entity_count_nucleic_acid": 0,
+  "polymer_entity_count_nucleic_acid_hybrid": 0,
+  "polymer_entity_count_protein": 1,
+  "polymer_entity_taxonomy_count": 1,
+  "polymer_molecular_weight_maximum": 36.91,
+  "polymer_molecular_weight_minimum": 36.91,
+  "polymer_monomer_count_maximum": 327,
+  "polymer_monomer_count_minimum": 327,
+  "resolution_combined": [
+   1.9
+  ],
+  "selected_polymer_entity_types": "Protein (only)",
+  "software_programs_combined": [
+   "CNS",
+   "SCALA",
+   "XDS"
+  ],
+  "solvent_entity_count": 1,
+  "structure_determination_methodology": "experimental",
+  "structure_determination_methodology_priority": 10,
+  "diffrn_resolution_high": {
+   "provenance_source": "Depositor assigned",
+   "value": 1.86
+  }
+ },
+ "rcsb_primary_citation": {
+  "country": "US",
+  "id": "primary",
+  "journal_abbrev": "J.Med.Chem",
+  "journal_id_ASTM": "JMCMAR",
+  "journal_id_CSD": "0151",
+  "journal_id_ISSN": "0022-2623",
+  "journal_volume": "54",
+  "page_first": "6342",
+  "pdbx_database_id_DOI": "10.1021/JM2007613",
+  "pdbx_database_id_PubMed": 21812414,
+  "rcsb_ORCID_identifiers": [
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?"
+  ],
+  "rcsb_authors": [
+   "Cui, J.J.",
+   "Tran-Dube, M.",
+   "Shen, H.",
+   "Nambu, M.",
+   "Kung, P.P.",
+   "Pairish, M.",
+   "Jia, L.",
+   "Meng, J.",
+   "Funk, L.",
+   "Botrous, I.",
+   "Mctigue, M.",
+   "Grodsky, N.",
+   "Ryan, K.",
+   "Padrique, E.",
+   "Alton, G.",
+   "Timofeevski, S.",
+   "Yamazaki, S.",
+   "Li, Q.",
+   "Zou, H.",
+   "Christensen, J.",
+   "Mroczkowski, B.",
+   "Bender, S.",
+   "Kania, R.S.",
+   "Edwards, M.P."
+  ],
+  "rcsb_journal_abbrev": "J Med Chem",
+  "title": "Structure Based Drug Design of Crizotinib (Pf-02341066), a Potent and Selective Dual Inhibitor of Mesenchymal-Epithelial Transition Factor (C-met) Kinase and Anaplastic Lymphoma Kinase (Alk).",
+  "year": 2011
+ },
+ "refine": [
+  {
+   "B_iso_mean": 37.0,
+   "aniso_B_1_1": -4.18,
+   "aniso_B_1_2": 0.0,
+   "aniso_B_1_3": 0.0,
+   "aniso_B_2_2": -6.55,
+   "aniso_B_2_3": 0.0,
+   "aniso_B_3_3": 10.73,
+   "ls_R_factor_R_free": 0.252,
+   "ls_R_factor_R_free_error": 0.007,
+   "ls_R_factor_R_work": 0.207,
+   "ls_R_factor_obs": 0.207,
+   "ls_d_res_high": 1.9,
+   "ls_d_res_low": 36.76,
+   "ls_number_reflns_R_free": 1147,
+   "ls_number_reflns_obs": 23821,
+   "ls_percent_reflns_R_free": 4.8,
+   "ls_percent_reflns_obs": 95.0,
+   "pdbx_R_Free_selection_details": "RANDOM",
+   "pdbx_data_cutoff_high_absF": 1420278.56,
+   "pdbx_data_cutoff_low_absF": 0.0,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_isotropic_thermal_model": "RESTRAINED",
+   "pdbx_ls_cross_valid_method": "THROUGHOUT",
+   "pdbx_ls_sigma_F": 0.0,
+   "pdbx_method_to_determine_struct": "MOLECULAR REPLACEMENT",
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "pdbx_starting_model": "PDB ENTRY 2WGJ",
+   "solvent_model_details": "FLAT MODEL",
+   "solvent_model_param_bsol": 55.504,
+   "solvent_model_param_ksol": 0.394755
+  }
+ ],
+ "refine_analyze": [
+  {
+   "Luzzati_coordinate_error_free": 0.28,
+   "Luzzati_coordinate_error_obs": 0.22,
+   "Luzzati_d_res_low_obs": 5.0,
+   "Luzzati_sigma_a_free": 0.26,
+   "Luzzati_sigma_a_obs": 0.23,
+   "pdbx_refine_id": "X-RAY DIFFRACTION"
+  }
+ ],
+ "refine_hist": [
+  {
+   "cycle_id": "LAST",
+   "d_res_high": 1.9,
+   "d_res_low": 36.76,
+   "number_atoms_solvent": 167,
+   "number_atoms_total": 2459,
+   "pdbx_number_atoms_ligand": 30,
+   "pdbx_number_atoms_nucleic_acid": 0,
+   "pdbx_number_atoms_protein": 2262,
+   "pdbx_refine_id": "X-RAY DIFFRACTION"
+  }
+ ],
+ "refine_ls_restr": [
+  {
+   "dev_ideal": 0.005,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "c_bond_d"
+  },
+  {
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "c_bond_d_na"
+  },
+  {
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "c_bond_d_prot"
+  },
+  {
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "c_angle_d"
+  },
+  {
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "c_angle_d_na"
+  },
+  {
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "c_angle_d_prot"
+  },
+  {
+   "dev_ideal": 0.8,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "c_angle_deg"
+  },
+  {
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "c_angle_deg_na"
+  },
+  {
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "c_angle_deg_prot"
+  },
+  {
+   "dev_ideal": 18.5,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "c_dihedral_angle_d"
+  },
+  {
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "c_dihedral_angle_d_na"
+  },
+  {
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "c_dihedral_angle_d_prot"
+  },
+  {
+   "dev_ideal": 0.69,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "c_improper_angle_d"
+  },
+  {
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "c_improper_angle_d_na"
+  },
+  {
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "c_improper_angle_d_prot"
+  },
+  {
+   "dev_ideal": 1.56,
+   "dev_ideal_target": 1.5,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "c_mcbond_it"
+  },
+  {
+   "dev_ideal": 2.5,
+   "dev_ideal_target": 2.0,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "c_mcangle_it"
+  },
+  {
+   "dev_ideal": 2.39,
+   "dev_ideal_target": 2.0,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "c_scbond_it"
+  },
+  {
+   "dev_ideal": 3.61,
+   "dev_ideal_target": 2.5,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "c_scangle_it"
+  }
+ ],
+ "reflns": [
+  {
+   "B_iso_Wilson_estimate": 18.8,
+   "d_resolution_high": 1.86,
+   "d_resolution_low": 104.71,
+   "number_obs": 24837,
+   "observed_criterion_sigma_I": 2.0,
+   "pdbx_Rmerge_I_obs": 0.07,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_netI_over_sigmaI": 16.0,
+   "pdbx_ordinal": 1,
+   "pdbx_redundancy": 5.7,
+   "percent_possible_obs": 92.8
+  }
+ ],
+ "reflns_shell": [
+  {
+   "Rmerge_I_obs": 0.33,
+   "d_res_high": 1.86,
+   "d_res_low": 1.96,
+   "meanI_over_sigI_obs": 2.0,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 1,
+   "pdbx_redundancy": 2.3,
+   "percent_possible_all": 64.0
+  }
+ ],
+ "software": [
+  {
+   "classification": "refinement",
+   "name": "CNS",
+   "pdbx_ordinal": 1,
+   "version": "2005"
+  },
+  {
+   "classification": "data reduction",
+   "name": "XDS",
+   "pdbx_ordinal": 2
+  },
+  {
+   "classification": "data scaling",
+   "name": "SCALA",
+   "pdbx_ordinal": 3
+  },
+  {
+   "classification": "phasing",
+   "name": "CNS",
+   "pdbx_ordinal": 4
+  }
+ ],
+ "struct": {
+  "title": "Structure of the Human Anaplastic Lymphoma Kinase in Complex with Crizotinib (PF-02341066)"
+ },
+ "struct_keywords": {
+  "pdbx_keywords": "TRANSFERASE",
+  "text": "CRIZOTINIB, TRANSFERASE"
+ },
+ "symmetry": {
+  "Int_Tables_number": 19,
+  "space_group_name_H_M": "P 21 21 21"
+ },
+ "rcsb_id": "2XP2"
+}

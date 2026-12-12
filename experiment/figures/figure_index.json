@@ -1,0 +1,88 @@
+{
+  "그림": [
+    {
+      "파일": "experiment/figures/fig1_funnel.png",
+      "제목": "후보 축소 흐름(퍼널)",
+      "설명": "ChEMBL 37 전체에서 최종 후보까지 단계별로 남은 후보 수. 가로축은 로그 눈금이다.",
+      "원자료": [
+        "experiment/counts.csv",
+        "experiment/solubility_metrics.json",
+        "experiment/alk_pred_meta.json",
+        "experiment/admet_meta.json"
+      ]
+    },
+    {
+      "파일": "experiment/figures/fig2_gnn.png",
+      "제목": "ALK 활성 예측 모델 성능",
+      "설명": "(a) 골격 분할 테스트셋의 실측-예측 산점도. (b) 분할 방식과 모델별 R² 비교. 무작위 분할이 높게 나오는 것은 같은 계열이 학습·테스트에 섞이기 때문이며, 후보 선별에는 보수적인 골격 분할 모델을 썼다.",
+      "원자료": [
+        "experiment/alk_gnn_test_predictions.csv",
+        "experiment/alk_gnn_metrics.json"
+      ]
+    },
+    {
+      "파일": "experiment/figures/fig3_solubility.png",
+      "제목": "용해도 예측과 후보 분포",
+      "설명": "(a) ESOL 평가셋의 실측-예측 산점도. (b) 후보의 예측 logS 분포와 판정 임계선. MAE 0.5833 log 단위이므로 임계선 근처의 판정은 불확실하다.",
+      "원자료": [
+        "experiment/solubility_test_predictions.csv",
+        "experiment/solubility.csv"
+      ]
+    },
+    {
+      "파일": "experiment/figures/fig4_admet.png",
+      "제목": "ADMET 관문 통과율과 후보별 값",
+      "설명": "(a) 엔드포인트별 통과율. 색은 값이 큰 쪽이 해로운지 이로운지를 나타낸다. (b) 전 항목을 통과한 후보의 주요 예측값. 초록이 유리한 방향이다.",
+      "원자료": [
+        "experiment/admet_gate.csv",
+        "experiment/admet_meta.json"
+      ]
+    },
+    {
+      "파일": "experiment/figures/fig5_expansion.png",
+      "제목": "생성 분자와 ChEMBL 표본의 관문 통과 비교",
+      "설명": "(a) 같은 세 관문을 통과한 비율. (b) 예측 pIC50 분포. 전이학습 모델이 활성 쪽으로 분포를 옮겼다는 뜻이며, 활성 자체의 증거는 아니다.",
+      "원자료": [
+        "experiment/generated_screen.csv",
+        "experiment/generated_screen_meta.json",
+        "experiment/alk_pred_candidates.csv"
+      ]
+    },
+    {
+      "파일": "experiment/figures/fig6_chemspace.png",
+      "제목": "화학 공간 지도",
+      "설명": "ECFP4 지문을 PCA 로 2차원에 투영했다. 전이학습 생성 분자가 ALK 활성 분자 쪽으로 모이는지, 사전학습 생성 분자가 ChEMBL 과 다른 영역을 덮는지 확인한다.",
+      "원자료": [
+        "experiment/generated_screen.csv",
+        "experiment/alk_pred_candidates.csv",
+        "experiment/alk_activity_dataset.csv"
+      ]
+    },
+    {
+      "파일": "experiment/figures/fig7_docking.png",
+      "제목": "GNINA 도킹 결과",
+      "설명": "(a) 결합이 강한 상위 후보. 붉은 점선은 공결정 리간드 crizotinib 을 같은 조건으로 다시 도킹한 점수이며, 이 설정이 결정 구조를 RMSD 0.46 Å 로 재현했다. (b) ChEMBL 경로와 생성 분자 경로의 점수 분포. 두 경로는 같은 관문을 거쳤다.",
+      "원자료": [
+        "experiment/docking/docking_results.csv",
+        "experiment/docking_meta.json",
+        "experiment/docking/docking_results_generated.csv"
+      ]
+    },
+    {
+      "파일": "experiment/figures/fig8_final_structures.png",
+      "제목": "최종 후보 구조",
+      "설명": "최종 후보 상위 8개의 2D 구조. 괄호 안은 예측 pIC50 과 예측 logS 이며 모두 예측값이다.",
+      "원자료": [
+        "experiment/final_candidates.csv"
+      ]
+    },
+    {
+      "파일": "experiment/figures/fig9_shape.png",
+      "제목": "3D 중첩도와 예측 활성",
+      "설명": "PDB 2XP2 의 공결정 리간드(crizotinib)에 Open3DAlign 으로 정렬한 뒤의 부피 겹침. 2D 유사도가 낮은데 3D 겹침이 높은 후보는 골격이 다르면서 형태가 닮은 분자다.",
+      "원자료": [
+        "experiment/shape_similarity.csv"
+      ]
+    }
+  ]
+}

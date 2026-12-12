@@ -1,0 +1,178 @@
+{
+ "data": {
+  "disease": {
+   "id": "MONDO_0005233",
+   "name": "non-small cell lung carcinoma",
+   "description": "A group of at least three distinct histological types of lung cancer, including non-small cell squamous cell carcinoma, adenocarcinoma, and large cell carcinoma. Non-small cell lung carcinomas have a poor response to conventional chemotherapy.",
+   "associatedTargets": {
+    "count": 24,
+    "rows": [
+     {
+      "target": {
+       "id": "ENSG00000171094",
+       "approvedSymbol": "ALK"
+      },
+      "score": 0.812639901007996,
+      "datatypeScores": [
+       {
+        "id": "literature",
+        "score": 0.9986655400216085
+       },
+       {
+        "id": "affected_pathway",
+        "score": 0.979400228199195
+       },
+       {
+        "id": "somatic_mutation",
+        "score": 0.8215585199131575
+       },
+       {
+        "id": "clinical",
+        "score": 0.9890250504174458
+       }
+      ]
+     },
+     {
+      "target": {
+       "id": "ENSG00000091542",
+       "approvedSymbol": "ALKBH5"
+      },
+      "score": 0.11504308413951506,
+      "datatypeScores": [
+       {
+        "id": "literature",
+        "score": 0.9461856891564389
+       }
+      ]
+     },
+     {
+      "target": {
+       "id": "ENSG00000089157",
+       "approvedSymbol": "RPLP0"
+      },
+      "score": 0.095176215730133,
+      "datatypeScores": [
+       {
+        "id": "literature",
+        "score": 0.7827882392539742
+       }
+      ]
+     },
+     {
+      "target": {
+       "id": "ENSG00000162551",
+       "approvedSymbol": "ALPL"
+      },
+      "score": 0.08617503534461413,
+      "datatypeScores": [
+       {
+        "id": "literature",
+        "score": 0.7052237652241101
+       },
+       {
+        "id": "rna_expression",
+        "score": 0.014132731186808283
+       }
+      ]
+     },
+     {
+      "target": {
+       "id": "ENSG00000160993",
+       "approvedSymbol": "ALKBH4"
+      },
+      "score": 0.08565433836562451,
+      "datatypeScores": [
+       {
+        "id": "literature",
+        "score": 0.704474413059306
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "target": {
+   "id": "ENSG00000171094",
+   "approvedSymbol": "ALK",
+   "approvedName": "ALK receptor tyrosine kinase",
+   "biotype": "protein_coding",
+   "proteinIds": [
+    {
+     "id": "Q9UM73",
+     "source": "uniprot_swissprot"
+    },
+    {
+     "id": "A0A087WZL3",
+     "source": "uniprot_trembl"
+    },
+    {
+     "id": "A0A0K2YUJ3",
+     "source": "uniprot_trembl"
+    },
+    {
+     "id": "E7EPW7",
+     "source": "uniprot_trembl"
+    },
+    {
+     "id": "H7BZ33",
+     "source": "uniprot_trembl"
+    },
+    {
+     "id": "ENSP00000373700",
+     "source": "ensembl_PRO"
+    },
+    {
+     "id": "ENSP00000387488",
+     "source": "ensembl_PRO"
+    },
+    {
+     "id": "ENSP00000414027",
+     "source": "ensembl_PRO"
+    },
+    {
+     "id": "ENSP00000482733",
+     "source": "ensembl_PRO"
+    },
+    {
+     "id": "ENSP00000493203",
+     "source": "ensembl_PRO"
+    },
+    {
+     "id": "ENSP00000811409",
+     "source": "ensembl_PRO"
+    },
+    {
+     "id": "A6P4T4",
+     "source": "uniprot_obsolete"
+    },
+    {
+     "id": "A6P4V4",
+     "source": "uniprot_obsolete"
+    },
+    {
+     "id": "Q4ZFX9",
+     "source": "uniprot_obsolete"
+    },
+    {
+     "id": "Q53QQ6",
+     "source": "uniprot_obsolete"
+    },
+    {
+     "id": "Q53RZ4",
+     "source": "uniprot_obsolete"
+    },
+    {
+     "id": "Q59FI3",
+     "source": "uniprot_obsolete"
+    },
+    {
+     "id": "Q9Y4K6",
+     "source": "uniprot_obsolete"
+    }
+   ],
+   "functionDescriptions": [
+    "Neuronal receptor tyrosine kinase that is essentially and transiently expressed in specific regions of the central and peripheral nervous systems and plays an important role in the genesis and differentiation of the nervous system (PubMed:11121404, PubMed:11387242, PubMed:16317043, PubMed:17274988, PubMed:30061385, PubMed:34646012, PubMed:34819673). Also acts as a key thinness protein involved in the resistance to weight gain: in hypothalamic neurons, controls energy expenditure acting as a negative regulator of white adipose tissue lipolysis and sympathetic tone to fine-tune energy homeostasis (By similarity). Following activation by ALKAL2 ligand at the cell surface, transduces an extracellular signal into an intracellular response (PubMed:30061385, PubMed:33411331, PubMed:34646012, PubMed:34819673). In contrast, ALKAL1 is not a potent physiological ligand for ALK (PubMed:34646012). Ligand-binding to the extracellular domain induces tyrosine kinase activation, leading to activation of the mitogen-activated protein kinase (MAPK) pathway (PubMed:34819673). Phosphorylates almost exclusively at the first tyrosine of the Y-x-x-x-Y-Y motif (PubMed:15226403, PubMed:16878150). Induces tyrosine phosphorylation of CBL, FRS2, IRS1 and SHC1, as well as of the MAP kinases MAPK1/ERK2 and MAPK3/ERK1 (PubMed:15226403, PubMed:16878150). ALK activation may also be regulated by pleiotrophin (PTN) and midkine (MDK) (PubMed:11278720, PubMed:11809760, PubMed:12107166, PubMed:12122009). PTN-binding induces MAPK pathway activation, which is important for the anti-apoptotic signaling of PTN and regulation of cell proliferation (PubMed:11278720, PubMed:11809760, PubMed:12107166). MDK-binding induces phosphorylation of the ALK target insulin receptor substrate (IRS1), activates mitogen-activated protein kinases (MAPKs) and PI3-kinase, resulting also in cell proliferation induction (PubMed:12122009). Drives NF-kappa-B activation, probably through IRS1 and the activation of the AKT serine/threonine kinase (PubMed:15226403, PubMed:16878150). Recruitment of IRS1 to activated ALK and the activation of NF-kappa-B are essential for the autocrine growth and survival signaling of MDK (PubMed:15226403, PubMed:16878150). May function as regulator of gastric epithelial differentiation (By similarity). {ECO:0000250|UniProtKB:P97793, ECO:0000269|PubMed:11121404, ECO:0000269|PubMed:11278720, ECO:0000269|PubMed:11387242, ECO:0000269|PubMed:11809760, ECO:0000269|PubMed:12107166, ECO:0000269|PubMed:12122009, ECO:0000269|PubMed:15226403, ECO:0000269|PubMed:16317043, ECO:0000269|PubMed:16878150, ECO:0000269|PubMed:17274988, ECO:0000269|PubMed:30061385, ECO:0000269|PubMed:33411331, ECO:0000269|PubMed:34646012, ECO:0000269|PubMed:34819673}."
+   ]
+  }
+ }
+}

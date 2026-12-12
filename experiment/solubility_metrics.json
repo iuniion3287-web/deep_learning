@@ -1,0 +1,29 @@
+{
+  "모델": "scikit-learn MLPRegressor (은닉층 64-32, early stopping)",
+  "역할": "수용해도 logS 예측으로 거의 녹지 않는 후보를 제거",
+  "입력": "RDKit 기술자 8개: ['MolWt', 'MolLogP', 'NumHDonors', 'NumHAcceptors', 'TPSA', 'NumRotatableBonds', 'NumAromaticRings', 'FractionCSP3']",
+  "출력": "예측 logS = log10(mol/L), 클수록 잘 녹는 방향",
+  "학습_데이터": {
+    "이름": "ESOL (Delaney)",
+    "파일": "data/delaney-processed.csv",
+    "분자_수": 1128,
+    "고유_골격_수": 269
+  },
+  "평가": {
+    "방식": "GroupShuffleSplit (Bemis-Murcko 골격 그룹 분리), test_size 0.2",
+    "seed": 13,
+    "학습": 1025,
+    "평가": 103,
+    "MAE_log단위": 0.5833,
+    "RMSE_log단위": 0.7892,
+    "R2": 0.8879
+  },
+  "판정_기준": "예측 logS >= -4.0 이면 유지",
+  "적용_결과": {
+    "입력_후보": 15980,
+    "통과": 5049,
+    "제외": 10931
+  },
+  "모델_선정_이유": "거르기 단계는 수만 건을 통과시켜야 하므로 속도가 기준이다. 기술자 8개 + 얕은 MLP 는 CPU 에서 수만 건을 수 초에 처리한다. 정밀도가 필요한 활성 예측에는 더 무거운 그래프 모델(D-MPNN)을 따로 쓴다.",
+  "한계": "MAE 0.58 log 단위이므로 임계값 -4.0 근처 후보의 판정은 불확실하다. ESOL 은 1,128개의 소규모 측정 데이터이고, 염·결정형·pH 효과는 반영하지 않는다."
+}

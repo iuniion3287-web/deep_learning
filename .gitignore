@@ -1,0 +1,17 @@
+# 비밀값
+.env
+
+# 대용량 원자료 (재현 시 스크립트가 다시 내려받는다)
+data/raw/chembl_37_chemreps.txt.gz
+
+# 도구 상태 (제출물 아님)
+.omc/
+
+# 작업 중 산출물
+__pycache__/
+*.pyc
+.venv/
+reference_zip/
+experiment/reinvent/*.model
+experiment/reinvent/prior_sampled.csv
+experiment/reinvent/focused_sampled.csv

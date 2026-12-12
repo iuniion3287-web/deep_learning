@@ -1,0 +1,16 @@
+# 실행 환경: Python 3.13 (Windows). CPU 만으로 전 과정이 돌아간다.
+rdkit==2026.3.6
+numpy==2.5.4
+pandas==3.1.1
+scikit-learn==1.9.1
+joblib
+matplotlib==3.11.2
+requests==2.34.2
+torch==2.15.0
+lightning==2.6.6
+chemprop==2.3.1
+admet-ai==2.0.1
+python-docx
+# 구조 생성 모델. GitHub 에서 받아 설치한다 (pip install -e).
+# https://github.com/MolecularAI/REINVENT4  → reinvent==4.9.34
+# 사전학습 prior: https://doi.org/10.5281/zenodo.15641296
