@@ -70,8 +70,13 @@ def main():
         if ref_aff is not None:
             cutoff = ref_aff + DOCK_MARGIN
             passed_ids = set(dock.loc[dock.affinity_kcal_per_mol <= cutoff, "id"].astype(str))
-            dock_rule = (f"도킹 affinity ≤ {cutoff:.2f} kcal/mol "
-                         f"(공결정 리간드 crizotinib 재도킹 {ref_aff:.2f} + {DOCK_MARGIN})")
+            dock_rule = (
+                f"도킹 affinity ≤ {cutoff:.2f} kcal/mol. "
+                f"affinity 는 음수이고 낮을수록 결합이 강하다. 기준선은 공결정 리간드 "
+                f"crizotinib 을 같은 조건으로 다시 도킹한 {ref_aff:.2f} kcal/mol 이며, "
+                f"여기서 {DOCK_MARGIN} kcal/mol 까지 **더 약해도** 통과시킨다. "
+                f"즉 'crizotinib 보다 강할 것' 을 요구하는 관문이 아니라 "
+                f"'crizotinib 수준에서 크게 벗어나지 않을 것' 을 요구하는 관문이다.")
         else:
             cutoff = DOCK_ABS_CUTOFF
             passed_ids = set(dock.loc[dock.affinity_kcal_per_mol <= cutoff, "id"].astype(str))
