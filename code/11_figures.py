@@ -107,10 +107,15 @@ def fig_funnel():
         vals.append(act["골격_중복_제거_후"])
         notes.append("학습범위 안 · seed 일치")
     if adm:
-        stages.append("ADMET 전 항목 통과")
+        stages.append("ADMET 9개 관문 전부 통과")
         vals.append(adm["결과"]["전_항목_통과"])
-        notes.append(f"상위 {adm['결과']['입력']}개 대상")
-    if shp:
+        notes.append(f"후보 {adm['결과']['입력']:,}개 전부 계산")
+    pre = jload("docking_prefilter_meta.json")
+    if pre:
+        stages.append("도킹 전 화학 관문")
+        vals.append(pre["도킹_대상"])
+        notes.append("독성 강화·QED·골격·3D 형태")
+    elif shp:
         stages.append("3D 중첩 계산 완료")
         vals.append(shp["결과"]["계산_성공"])
         notes.append("crizotinib 기준")
@@ -133,7 +138,8 @@ def fig_funnel():
          "ChEMBL 37 배포 파일 전체를 출발점으로 단계별로 남은 후보 수. 표본이 아니라 "
          "전체를 파싱해 규칙에 걸리는 분자를 실제로 제거했다. 가로축은 로그 눈금이다.",
          ["experiment/counts_full.csv", "experiment/solubility_full_meta.json",
-          "experiment/alk_pred_meta.json", "experiment/admet_meta.json"])
+          "experiment/alk_pred_meta.json", "experiment/admet_meta.json",
+          "experiment/docking_prefilter_meta.json"])
 
 
 def fig_gnn():

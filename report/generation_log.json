@@ -7,89 +7,89 @@
   "절별_글자수": [
     {
       "heading": "0. 핵심 요약",
-      "chars": 347,
-      "budget": 450,
+      "chars": 332,
+      "budget": 350,
       "over_budget": false,
       "줄이기_시도": 0
     },
     {
       "heading": "1. 질병과 타겟 선정",
-      "chars": 562,
-      "budget": 600,
-      "over_budget": false,
-      "줄이기_시도": 3
-    },
-    {
-      "heading": "2. 모델 구성과 선정 이유",
-      "chars": 1402,
-      "budget": 1250,
-      "over_budget": true,
-      "줄이기_시도": 3
-    },
-    {
-      "heading": "3. 후보 축소 결과",
-      "chars": 343,
+      "chars": 418,
       "budget": 500,
       "over_budget": false,
       "줄이기_시도": 0
     },
     {
-      "heading": "4. 모델 성능과 판정 근거",
-      "chars": 1038,
-      "budget": 1000,
+      "heading": "2. 모델 구성과 선정 이유",
+      "chars": 1387,
+      "budget": 900,
       "over_budget": true,
-      "줄이기_시도": 3
+      "줄이기_시도": 4
     },
     {
-      "heading": "5. 결합 강도 — GNINA 도킹",
-      "chars": 583,
-      "budget": 600,
+      "heading": "3. 후보 축소 결과",
+      "chars": 223,
+      "budget": 350,
       "over_budget": false,
       "줄이기_시도": 0
     },
     {
+      "heading": "4. 모델 성능과 판정 근거",
+      "chars": 902,
+      "budget": 750,
+      "over_budget": true,
+      "줄이기_시도": 4
+    },
+    {
+      "heading": "5. 결합 강도 — GNINA 도킹",
+      "chars": 995,
+      "budget": 700,
+      "over_budget": true,
+      "줄이기_시도": 4
+    },
+    {
       "heading": "6. 탐색 공간 확장 (REINVENT)",
-      "chars": 550,
-      "budget": 600,
+      "chars": 469,
+      "budget": 500,
       "over_budget": false,
       "줄이기_시도": 0
     },
     {
       "heading": "7. 최종 후보 구조",
-      "chars": 359,
-      "budget": 700,
+      "chars": 348,
+      "budget": 500,
       "over_budget": false,
       "줄이기_시도": 0
     },
     {
       "heading": "8. 한계와 재현 방법",
-      "chars": 325,
-      "budget": 600,
+      "chars": 390,
+      "budget": 400,
       "over_budget": false,
       "줄이기_시도": 0
     }
   ],
-  "본문_총_글자수": 5509,
+  "본문_총_글자수": 5464,
   "지침_파일": "skill/screening-report/SKILL.md",
   "검산_통과": true,
   "최종_후보_상위3": [
     {
       "rank": 1,
-      "id": "CHEMBL5956228",
-      "pIC50_pred": 9.516358,
-      "pred_logS": -3.1654215203861757
+      "id": "CHEMBL316611",
+      "pIC50_pred": 8.253235,
+      "pred_logS": -3.805622889484331
     },
     {
       "rank": 2,
-      "id": "CHEMBL2048932",
-      "pIC50_pred": 9.804504,
-      "pred_logS": -3.381093175129044
+      "id": "CHEMBL4961258",
+      "pIC50_pred": 7.2697086,
+      "pred_logS": -3.202533982909623
     },
     {
       "rank": 3,
-      "id": "CHEMBL3482175",
-      "pIC50_pred": 9.458646,
-      "pred_logS": -1.009234899837898
+      "id": "CHEMBL5310858",
+      "pIC50_pred": 8.11917,
+      "pred_logS": -3.067295657142383
     }
   ]
 }

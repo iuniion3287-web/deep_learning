@@ -101,8 +101,14 @@ def main():
         dock_available = False
         print("     도킹 결과 없음 — 도킹 관문을 적용하지 않는다.")
 
+    # 09b 가 도킹 전 관문에서 후보 전부의 3D 형태 겹침을 이미 계산해 캐시해 두었다.
+    # 그 값을 쓰면 09단계를 다시 돌릴 필요가 없다 (같은 방법·같은 기준 리간드).
+    cache = EXP / "shape_candidates_cache.csv"
     shape_path = EXP / "shape_similarity.csv"
-    if shape_path.exists():
+    if cache.exists():
+        sh = pd.read_csv(cache)[["id", "shape_tanimoto_3d"]]
+        passed = passed.merge(sh, on="id", how="left")
+    elif shape_path.exists():
         sh = pd.read_csv(shape_path)[
             ["id", "O3A_score", "shape_tanimoto_3d", "morgan_tanimoto_2d"]]
         passed = passed.merge(sh, on="id", how="left")
@@ -204,6 +210,8 @@ def main():
     sol = json.loads(sol_path.read_text(encoding="utf-8"))
     # 모델 성능 수치는 학습·평가를 기록한 04단계 파일에만 있다.
     sol_fit = json.loads((EXP / "solubility_metrics.json").read_text(encoding="utf-8"))
+    pre_path = EXP / "docking_prefilter_meta.json"
+    pre = json.loads(pre_path.read_text(encoding="utf-8")) if pre_path.exists() else None
     act = json.loads((EXP / "alk_pred_meta.json").read_text(encoding="utf-8"))
     adm = json.loads((EXP / "admet_meta.json").read_text(encoding="utf-8"))
     scr = json.loads((EXP / "screen_meta.json").read_text(encoding="utf-8"))
@@ -217,13 +225,16 @@ def main():
         "탐색_범위": ("ChEMBL 37 배포 파일 전체를 파싱해 규칙·용해도·활성으로 줄였다 (표본이 아니다)"
                  if full_screen else "고정 해시 표본 20,000개"),
         **({"신뢰도_관문": act["신뢰도_관문"]} if "신뢰도_관문" in act else {}),
+        **({"도킹_전_화학_관문": pre["기준"]} if pre else {}),
         "단계별_후보_수": {
             **{r.stage: int(r.n) for _, r in counts.iterrows()},
             f"용해도 logS >= {sol['판정_기준'].split('>= ')[-1]}": sol["적용_결과"]["통과"],
             f"ALK 예측 pIC50 >= {act['임계값']}": act["통과"],
             **({"신뢰도 관문 통과 후 골격 중복 제거": act["골격_중복_제거_후"]}
                if "골격_중복_제거_후" in act else {}),
-            f"ADMET 관문 전 항목 통과 (상위 {adm['결과']['입력']}개 대상)": adm["결과"]["전_항목_통과"],
+            f"ADMET 9개 관문 전부 통과 (후보 {adm['결과']['입력']:,}개 대상)":
+                adm["결과"]["전_항목_통과"],
+            **({f"도킹 전 화학 관문": pre["도킹_대상"]} if pre else {}),
             "최종 보고 후보": len(final),
         },
         "최종_후보_ID": final.id.tolist(),

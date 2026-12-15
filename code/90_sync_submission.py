@@ -34,7 +34,9 @@ COPY_DIRS = ["code", "skill", "report", "experiment", "data"]
 
 # full_screen 은 전체 스크리닝의 중간 조각(약 342MB)이다. 코드로 다시 만들 수 있고
 # 요약은 counts_full.csv·full_screen_meta.json 에 있으므로 제출물에 넣지 않는다.
-SKIP_DIR_NAMES = {"__pycache__", ".venv", "raw", "full_screen", ".omc"}
+SKIP_DIR_NAMES = {"__pycache__", ".venv", "raw", "full_screen", ".omc",
+                  # ADMET 조각 파일(140MB). 합본은 admet_gate.csv 에 있다.
+                  "admet_parts"}
 SKIP_SUFFIX = {".pyc"}
 SKIP_NAMES = {".env", "prior_sampled.csv", "focused_sampled.csv",
               # 중간 산출물: 각각 115MB·24MB 이고 다음 단계 입력일 뿐이다.

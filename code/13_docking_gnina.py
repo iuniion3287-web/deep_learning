@@ -138,6 +138,22 @@ def common_args():
 
 
 def main():
+    # --read-only : 도킹을 새로 돌리지 않고 이미 있는 결과만 표로 정리한다.
+    # 도킹이 백그라운드로 돌고 있을 때 결과를 중간 저장하려면 이 길을 쓴다.
+    # (같은 수용체에 두 번째 도킹을 띄우면 서로 느려지고 출력 파일이 섞인다.)
+    if "--read-only" in sys.argv:
+        scores = read_scores(DOCK / "docked.sdf")
+        if (DOCK / "docked_rest.sdf").exists():
+            scores.update(read_scores(DOCK / "docked_rest.sdf"))
+        n_lig = sum(1 for m in Chem.SDMolSupplier(str(DOCK / "ligands.sdf"), sanitize=False)
+                    if m is not None)
+        rmsd, pose_i = heavy_rmsd(DOCK / "crystal_ligand.sdf", DOCK / "redock_crystal.sdf")
+        redock_scores = read_scores(DOCK / "redock_crystal.sdf")
+        print(f"[13] 기존 도킹 결과만 읽는다 — {len(scores)}/{n_lig}개")
+        return finish_dock(scores, rmsd, pose_i, redock_scores,
+                           rmsd is not None and rmsd <= REDOCK_RMSD_LIMIT, n_lig,
+                           partial=len(scores) < n_lig)
+
     ok, info = docker_available()
     if not ok:
         sys.exit("Docker 엔진에 연결할 수 없다. Docker Desktop 을 실행한 뒤 다시 돌린다.\n"
@@ -165,12 +181,43 @@ def main():
     # --- 2) 후보 도킹 ---
     n_lig = sum(1 for m in Chem.SDMolSupplier(str(DOCK / "ligands.sdf"), sanitize=False)
                 if m is not None)
+    # 끝난 분자는 다시 돌리지 않는다. 도킹은 이 파이프라인에서 가장 비싼 계산이라
+    # 중간에 멈춰도 이어서 할 수 있어야 한다.
+    out_sdf = DOCK / "docked.sdf"
+    done = set()
+    if out_sdf.exists():
+        done = {m.GetProp("_Name") for m in Chem.SDMolSupplier(str(out_sdf), sanitize=False)
+                if m is not None and m.HasProp("_Name")}
+    if done:
+        rest = [m for m in Chem.SDMolSupplier(str(DOCK / "ligands.sdf"), removeHs=False)
+                if m is not None and m.GetProp("_Name") not in done]
+        print(f"  (2) 도킹 {len(done)}/{n_lig}개 완료 — 남은 {len(rest)}개를 이어서 돌린다")
+        if rest:
+            rest_in = DOCK / "ligands_rest.sdf"
+            w = Chem.SDWriter(str(rest_in))
+            for m in rest:
+                w.write(m)
+            w.close()
+            run_gnina(common + ["-l", rest_in.name, "-o", "docked_rest.sdf",
+                                "--num_modes", str(NUM_MODES)], "dock_rest")
+        scores = read_scores(out_sdf)
+        if (DOCK / "docked_rest.sdf").exists():
+            scores.update(read_scores(DOCK / "docked_rest.sdf"))
+        print(f"      점수를 얻은 후보 {len(scores)}개")
+        return finish_dock(scores, rmsd, pose_i, redock_scores, redock_pass, n_lig)
+
     print(f"  (2) 후보 {n_lig}개 도킹 (exhaustiveness {EXHAUSTIVENESS}, CPU)")
     run_gnina(common + ["-l", "ligands.sdf", "-o", "docked.sdf",
                         "--num_modes", str(NUM_MODES)], "dock")
     scores = read_scores(DOCK / "docked.sdf")
     print(f"      점수를 얻은 후보 {len(scores)}개")
 
+    return finish_dock(scores, rmsd, pose_i, redock_scores, redock_pass, n_lig)
+
+
+def finish_dock(scores, rmsd, pose_i, redock_scores, redock_pass, n_lig,
+                partial=False):
+    """결과 표와 meta 기록. 처음 돌릴 때나 이어서 돌릴 때나 같은 경로를 탄다."""
     # --- 3) 표로 정리 ---
     rows = []
     for name, s in scores.items():
@@ -219,7 +266,16 @@ def main():
             "해석": "결정 구조의 자세를 다시 찾아내는지 본 것이다. 통과해야 후보 점수를 해석할 수 있다.",
         },
         "결과": {
-            "입력_리간드": len(input_ids), "점수_획득": len(scores), "실패_ID": failed,
+            "입력_리간드": len(input_ids),
+            "점수_획득": len(scores),
+            # 아직 돌리지 않은 분자와 돌렸는데 점수를 못 얻은 분자는 다른 것이다.
+            # 중간 저장(--read-only) 때 남은 분자를 '실패' 로 적으면 사실과 다르다.
+            ("미도킹_ID" if partial else "실패_ID"): failed,
+            "미도킹_수" if partial else "실패_수": len(failed),
+            "완료_비율": f"{len(scores)} / {len(input_ids)}",
+            **({"미완료_안내": ("도킹이 아직 끝나지 않은 상태에서 기록했다. 남은 분자는 실패가 "
+                           "아니라 계산 전이다. 보고서에는 몇 개를 도킹했는지 그대로 쓴다.")}
+               if partial else {}),
             "최저_affinity": rows[0] if rows else None,
         },
         "한계": (

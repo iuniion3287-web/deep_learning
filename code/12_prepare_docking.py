@@ -105,10 +105,18 @@ def main():
     # --- 후보 리간드 3D ---
     # 도킹은 최종 선정(10단계)보다 먼저 돌린다. 도킹 결과가 마지막 관문이기 때문이다.
     # 따라서 ADMET 관문을 통과한 후보를 활성 예측 순으로 가져온다.
-    cand = pd.read_csv(EXP / "admet_gate.csv").sort_values(
-        ["admet_all_pass", "pIC50_pred"], ascending=False)
-    origin = "admet_gate.csv — ADMET 관문 9개 전부 통과한 후보 전원"
-    cand = cand[cand.admet_all_pass == 1].reset_index(drop=True)
+    # 09b 가 화학 기준으로 추린 목록이 있으면 그것을 쓴다. 도킹은 분자당 약 17초라
+    # ADMET 통과분 전부(7,091개)를 돌리면 33시간이 걸리기 때문이다.
+    short = EXP / "docking_shortlist.csv"
+    if short.exists():
+        cand = pd.read_csv(short).reset_index(drop=True)
+        origin = ("docking_shortlist.csv — 독성 기준 강화·QED·골격 1개·crizotinib 과의 "
+                  "3D 형태 겹침으로 추린 목록 (09b)")
+    else:
+        cand = pd.read_csv(EXP / "admet_gate.csv").sort_values(
+            ["admet_all_pass", "pIC50_pred"], ascending=False)
+        origin = "admet_gate.csv — ADMET 관문 9개 전부 통과한 후보 전원"
+        cand = cand[cand.admet_all_pass == 1].reset_index(drop=True)
     if N_LIGANDS is not None:
         cand = cand.head(N_LIGANDS).reset_index(drop=True)
 

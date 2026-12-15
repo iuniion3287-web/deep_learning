@@ -186,6 +186,10 @@ def build_facts() -> str:
         parts.append(block("REINVENT 생성 (experiment/reinvent_generation_meta.json)", gen))
     if gs:
         parts.append(block("생성 분자 스크리닝 비교 (experiment/generated_screen_meta.json)", gs))
+    pre_m = jread(EXP / "docking_prefilter_meta.json")
+    if pre_m:
+        parts.append(block("도킹 대상 선별 근거 (experiment/docking_prefilter_meta.json)",
+                           pre_m))
     dock_m = jread(EXP / "docking_meta.json")
     if dock_m:
         parts.append(block("GNINA 도킹 (experiment/docking_meta.json)", dock_m))
@@ -209,18 +213,18 @@ def build_facts() -> str:
 
 # ---------------------------------------------------------------- Solar 호출
 SECTIONS = [
-    ("0. 핵심 요약", 450, [], []),
-    ("1. 질병과 타겟 선정", 600, [], ["target_evidence"]),
-    ("2. 모델 구성과 선정 이유", 1250, [], ["model_spec"]),
-    ("3. 후보 축소 결과", 500, ["fig1_funnel.png"], ["stage_counts"]),
-    ("4. 모델 성능과 판정 근거", 1000,
+    ("0. 핵심 요약", 350, [], []),
+    ("1. 질병과 타겟 선정", 500, [], ["target_evidence"]),
+    ("2. 모델 구성과 선정 이유", 900, [], ["model_spec"]),
+    ("3. 후보 축소 결과", 350, ["fig1_funnel.png"], []),
+    ("4. 모델 성능과 판정 근거", 750,
      ["fig2_gnn.png", "fig3_solubility.png", "fig4_admet.png"], []),
-    ("5. 결합 강도 — GNINA 도킹", 600, ["fig7_docking.png"], ["docking"]),
-    ("6. 탐색 공간 확장 (REINVENT)", 600,
+    ("5. 결합 강도 — GNINA 도킹", 700, ["fig7_docking.png"], ["docking"]),
+    ("6. 탐색 공간 확장 (REINVENT)", 500,
      ["fig5_expansion.png", "fig6_chemspace.png"], ["generated_summary"]),
-    ("7. 최종 후보 구조", 700,
+    ("7. 최종 후보 구조", 500,
      ["fig8_final_structures.png", "fig9_shape.png"], ["final_candidates"]),
-    ("8. 한계와 재현 방법", 600, [], []),
+    ("8. 한계와 재현 방법", 400, [], []),
 ]
 
 
@@ -317,7 +321,7 @@ def generate():
             "- 줄인 본문만 출력한다. 머리말·설명·따옴표를 붙이지 않는다."
         )
         tries = 0
-        while len(text) > budget and tries < 3:
+        while len(text) > budget and tries < 4:
             tries += 1
             over = len(text) - budget
             shrink = (f"아래 글은 {len(text)}자다. {budget}자 이하로 줄여라 "

@@ -8,7 +8,8 @@
         "experiment/counts_full.csv",
         "experiment/solubility_full_meta.json",
         "experiment/alk_pred_meta.json",
-        "experiment/admet_meta.json"
+        "experiment/admet_meta.json",
+        "experiment/docking_prefilter_meta.json"
       ]
     },
     {

@@ -71,9 +71,9 @@ class Builder:
             rf.set(qn(attr), HANGUL)
         rpr.append(rf)
         for s in self.doc.sections:
-            s.left_margin = s.right_margin = Inches(0.8)
-            s.top_margin = Inches(0.7)
-            s.bottom_margin = Inches(0.7)
+            s.left_margin = s.right_margin = Inches(0.7)
+            s.top_margin = Inches(0.6)
+            s.bottom_margin = Inches(0.6)
         self.fig_n = 0
         self.tab_n = 0
         self._add_page_number()
@@ -130,7 +130,7 @@ class Builder:
         p.paragraph_format.space_after = Pt(6)
 
     # ---------- 그림 ----------
-    def figure(self, filename, caption, width=6.3):
+    def figure(self, filename, caption, width=5.4):  # 폭을 줄이면 9장의 세로 공간이 함께 줄어 쪽수가 준다
         path = ROOT / filename if (ROOT / filename).exists() else FIG / filename
         self.fig_n += 1
         if not path.exists():
