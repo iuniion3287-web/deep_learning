@@ -459,6 +459,88 @@ def fig_docking():
           "experiment/docking/docking_results_generated.csv"])
 
 
+def fig_confidence():
+    """신뢰도 관문 — 예측값이 학습 범위를 넘을 때 seed 가 엇갈린다."""
+    d = cload("confidence_sample.csv")
+    act = jload("alk_pred_meta.json")
+    if d is None or act is None or "신뢰도_관문" not in act:
+        return
+    g = act["신뢰도_관문"]
+    tmax, smax = g["학습범위_상한"], g["표준편차_상한"]
+
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.2),
+                             gridspec_kw={"width_ratios": [1.3, 1]})
+    ax = axes[0]
+    ok = (d.pIC50_pred <= tmax) & (d.pIC50_sd <= smax)
+    ax.scatter(d.pIC50_pred[ok], d.pIC50_sd[ok], s=6, alpha=0.35,
+               color=C["chembl"], edgecolor="none", label=f"관문 통과 (n={int(ok.sum()):,})")
+    ax.scatter(d.pIC50_pred[~ok], d.pIC50_sd[~ok], s=12, alpha=0.8,
+               color=C["warn"], edgecolor="none", label=f"관문 탈락 (n={int((~ok).sum()):,})")
+    ax.axvline(tmax, color=C["accent"], lw=1.2, ls="--")
+    ax.axhline(smax, color=C["accent"], lw=1.2, ls="--")
+    ax.text(tmax, ax.get_ylim()[1]*0.96, f" 학습 최대 {tmax}", fontsize=7,
+            color=C["accent"], va="top")
+    ax.text(ax.get_xlim()[0], smax, f" seed 표준편차 {smax}", fontsize=7,
+            color=C["accent"], va="bottom")
+    ax.set_xlabel("예측 pIC50 (3-seed 평균)")
+    ax.set_ylabel("seed 간 표준편차")
+    ax.legend(fontsize=7, frameon=False, loc="upper left")
+    ax.set_title("(a) 학습 범위를 벗어날수록 seed 가 엇갈린다", fontsize=9, loc="left", pad=14)
+
+    ax = axes[1]
+    over = d.pIC50_pred > tmax
+    ax.boxplot([d.pIC50_sd[~over], d.pIC50_sd[over]], tick_labels=["10.0 이하", "10.0 초과"],
+               widths=0.5, showfliers=False,
+               medianprops=dict(color=C["warn"], lw=1.6))
+    ax.set_ylabel("seed 간 표준편차")
+    ax.set_title("(b) 예측값 구간별 불일치", fontsize=9, loc="left", pad=14)
+    for i, sel in enumerate([~over, over]):
+        med = d.pIC50_sd[sel].median()
+        ax.annotate(f"중앙값 {med:.2f}", xy=(i + 1, med), xytext=(i + 1.28, med),
+                    fontsize=7.5, va="center", color=C["accent"],
+                    arrowprops=dict(arrowstyle="-", lw=0.6, color=C["accent"]))
+
+    fig.suptitle("그림 10. 신뢰도 관문 — 세 seed 의 불일치가 외삽을 가려낸다",
+                 x=0.01, y=1.0, ha="left", fontsize=10)
+    save(fig, "fig10_confidence.png", "신뢰도 관문",
+         f"표본 {len(d):,}개. 학습 데이터의 pIC50 최대값은 {tmax} 이다. 그보다 큰 값을 내는 분자는 "
+         f"세 seed 가 크게 엇갈린다(중앙값 {d.pIC50_sd[over].median():.2f} 대 "
+         f"{d.pIC50_sd[~over].median():.2f}). 이 관문으로 범위 밖 "
+         f"{g['범위_밖이라_버림']:,}개와 seed 불일치 {g['세_seed_가_엇갈려_버림']:,}개를 뺐다.",
+         ["experiment/confidence_sample.csv", "experiment/alk_pred_meta.json"])
+
+
+def fig_prefilter():
+    """도킹 전 화학 관문 — 어떤 기준이 몇 개를 걸렀는가."""
+    m = jload("docking_prefilter_meta.json")
+    if m is None:
+        return
+    steps = m["단계별_생존"]
+    names = [s["기준"] for s in steps]
+    vals = [s["남은_수"] for s in steps]
+
+    fig, ax = plt.subplots(figsize=(7.2, 2.9))
+    y = np.arange(len(names))[::-1]
+    ax.barh(y, vals, color=[C["accent"]] + [C["chembl"]] * (len(names) - 2) + [C["focused"]],
+            height=0.6)
+    for yy, v in zip(y, vals):
+        ax.text(v * 1.08, yy, f"{v:,}", va="center", fontsize=8, color="#333")
+    ax.set_yticks(y)
+    ax.set_yticklabels(names, fontsize=8)
+    ax.set_xscale("log")
+    ax.set_xlim(100, max(vals) * 4)
+    ax.set_xlabel("남은 후보 수 (로그 눈금)")
+    ax.set_title("그림 11. 도킹 전 화학 관문 — 개수가 아니라 기준으로 줄였다",
+                 loc="left", fontsize=10)
+    cut = m["기준"][-1]["저해제_분포"]
+    save(fig, "fig11_prefilter.png", "도킹 전 화학 관문",
+         f"GNINA 는 분자당 약 17초라 ADMET 통과분 {vals[0]:,}개를 전부 도킹하면 "
+         f"약 {vals[0]*17/3600:.0f}시간이 걸린다. 마지막 기준인 3D 형태 겹침 문턱은 "
+         f"실제 ALK 저해제 {cut['표본_수']}개를 같은 방법으로 공결정 리간드에 겹쳐 본 분포에서 "
+         f"가져왔다(중앙값 {cut['중앙값']}, 75분위 {cut['75분위']}).",
+         ["experiment/docking_prefilter_meta.json"])
+
+
 def fig_final_structures():
     f = cload("final_candidates.csv")
     if f is None or not len(f):
@@ -486,7 +568,7 @@ def main():
     print("[11] 그림 생성")
     for fn in [fig_funnel, fig_gnn, fig_solubility, fig_admet,
                fig_expansion, fig_chemspace, fig_docking, fig_final_structures,
-               fig_shape]:
+               fig_shape, fig_confidence, fig_prefilter]:
         try:
             fn()
         except Exception as e:

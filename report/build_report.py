@@ -172,7 +172,15 @@ def build_facts() -> str:
     sf = jread(EXP / "solubility_full_meta.json")
     if sf:
         parts.append(block("전체 분자 용해도 적용 (experiment/solubility_full_meta.json)", sf))
-    parts.append(block("용해도 모델 (experiment/solubility_metrics.json)", sol))
+    # 04단계 메타에는 학습 당시 2만 개 표본에 적용한 결과가 남아 있다. 전체 스크리닝을
+    # 돌린 뒤에는 그 수가 더 이상 맞지 않으므로, 모델 성능만 넘기고 적용 결과는 뺀다.
+    # (적용 결과는 solubility_full_meta.json 에 있다.)
+    sol_facts = dict(sol)
+    if (EXP / "solubility_full_meta.json").exists():
+        sol_facts.pop("적용_결과", None)
+        sol_facts["적용_결과_위치"] = ("전체 분자에 적용한 결과는 solubility_full_meta.json 에 있다. "
+                                "이 파일의 수치는 모델 학습·평가에 대한 것이다.")
+    parts.append(block("용해도 모델 — 학습과 평가 (experiment/solubility_metrics.json)", sol_facts))
     parts.append(block("활성 모델 성능 (experiment/alk_gnn_metrics.json)", gnn))
     rank_m = jread(EXP / "alk_gnn_ranking_metrics.json")
     if rank_m:
@@ -220,9 +228,10 @@ SECTIONS = [
     ("1. 질병과 타겟 선정", 900, [], ["target_evidence"]),
     ("2. 모델 구성과 선정 이유", 1200, [], ["model_spec"]),
     ("3. 후보 축소 결과", 500, ["fig1_funnel.png"], []),
-    ("4. 모델 성능과 판정 근거", 1000,
-     ["fig2_gnn.png", "fig3_solubility.png", "fig4_admet.png"], []),
-    ("5. 결합 강도 — GNINA 도킹", 900, ["fig7_docking.png"], ["docking"]),
+    ("4. 모델 성능과 판정 근거", 850,
+     ["fig2_gnn.png", "fig3_solubility.png", "fig4_admet.png",
+      "fig10_confidence.png"], []),
+    ("5. 결합 강도 — GNINA 도킹", 900, ["fig11_prefilter.png","fig7_docking.png"], ["docking"]),
     ("6. 탐색 공간 확장 (REINVENT)", 800,
      # 경로별 통과 수는 그림 5에 있다. 같은 수를 표로 또 싣지 않는다.
      ["fig5_expansion.png", "fig6_chemspace.png"], []),

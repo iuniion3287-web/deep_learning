@@ -84,6 +84,23 @@
       "원자료": [
         "experiment/shape_similarity.csv"
       ]
+    },
+    {
+      "파일": "experiment/figures/fig10_confidence.png",
+      "제목": "신뢰도 관문",
+      "설명": "표본 5,000개. 학습 데이터의 pIC50 최대값은 10.0 이다. 그보다 큰 값을 내는 분자는 세 seed 가 크게 엇갈린다(중앙값 5.08 대 0.33). 이 관문으로 범위 밖 419개와 seed 불일치 4,795개를 뺐다.",
+      "원자료": [
+        "experiment/confidence_sample.csv",
+        "experiment/alk_pred_meta.json"
+      ]
+    },
+    {
+      "파일": "experiment/figures/fig11_prefilter.png",
+      "제목": "도킹 전 화학 관문",
+      "설명": "GNINA 는 분자당 약 17초라 ADMET 통과분 7,091개를 전부 도킹하면 약 33시간이 걸린다. 마지막 기준인 3D 형태 겹침 문턱은 실제 ALK 저해제 399개를 같은 방법으로 공결정 리간드에 겹쳐 본 분포에서 가져왔다(중앙값 0.376, 75분위 0.376).",
+      "원자료": [
+        "experiment/docking_prefilter_meta.json"
+      ]
     }
   ]
 }
