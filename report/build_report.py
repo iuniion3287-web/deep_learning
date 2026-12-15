@@ -194,6 +194,9 @@ def build_facts() -> str:
         parts.append(block("REINVENT 생성 (experiment/reinvent_generation_meta.json)", gen))
     if gs:
         parts.append(block("생성 분자 스크리닝 비교 (experiment/generated_screen_meta.json)", gs))
+    tp = jread(EXP / "throughput.json")
+    if tp:
+        parts.append(block("계산별 실측 처리량 (experiment/throughput.json)", tp))
     sf = jread(EXP / "structure_features.json")
     if sf:
         parts.append(block("최종 후보의 실제 부분구조 (experiment/structure_features.json)", sf))
@@ -226,7 +229,7 @@ def build_facts() -> str:
 SECTIONS = [
     ("0. 핵심 요약", 500, [], []),
     ("1. 질병과 타겟 선정", 900, [], ["target_evidence"]),
-    ("2. 모델 구성과 선정 이유", 1200, [], ["model_spec"]),
+    ("2. 모델 구성과 선정 이유", 750, [], ["model_spec"]),
     ("3. 후보 축소 결과", 500, ["fig1_funnel.png"], []),
     ("4. 모델 성능과 판정 근거", 850,
      ["fig2_gnn.png", "fig3_solubility.png", "fig4_admet.png",
@@ -397,6 +400,19 @@ def table_data(kind):
             "질병·타겟·구조 선정 근거. URL 은 직접 열어 확인할 수 있다."
 
     if kind == "model_spec":
+        tp = jread(EXP / "throughput.json") or {}
+        rate = tp.get("처리량_mol_per_sec", {})
+
+        def speed(key):
+            """측정한 처리량을 표에 넣는다. 본문에서 숫자를 되풀이하지 않기 위해서다."""
+            if key == "도킹":
+                g = tp.get("GNINA 도킹", {})
+                return f"{g.get('분자당_초', '?')}초/분자" if g else "—"
+            for k, v in rate.items():
+                if key in k:
+                    return f"{v:,.0f} mol/s"
+            return "—"
+
         sol = jread(EXP / "solubility_metrics.json")
         gnn = jread(EXP / "alk_gnn_metrics.json")
         act = jread(EXP / "alk_pred_meta.json")
@@ -406,33 +422,44 @@ def table_data(kind):
         g = gnn["분할별_성능"]["scaffold_balanced"]["D-MPNN_앙상블_3seed"]
         rows = [
             {"모델": "RDKit 규칙 (Ro5·Bemis-Murcko)", "종류": "규칙", "입력": "SMILES",
-             "출력": "위반 수·골격", "판정": "위반 ≤ 1, 골격당 ≤ 3", "성능": "—"},
+             "출력": "위반 수·골격", "판정": "위반 ≤ 1, 골격당 ≤ 3", "성능": "—",
+             "처리량": speed("RDKit")},
             {"모델": "MLP 회귀 (scikit-learn)", "종류": "딥러닝(얕음)", "입력": "기술자 8개",
              "출력": "예측 logS", "판정": f"logS ≥ {sol['판정_기준'].split('>= ')[-1]}",
-             "성능": f"MAE {sol['평가']['MAE_log단위']:.3f} · R² {sol['평가']['R2']:.3f}"},
+             "성능": f"MAE {sol['평가']['MAE_log단위']:.3f} · R² {sol['평가']['R2']:.3f}",
+             "처리량": "행렬 연산 (250만 개 2분)"},
             {"모델": "D-MPNN 앙상블 (Chemprop)", "종류": "그래프 신경망", "입력": "분자 그래프",
              "출력": "예측 pIC50", "판정": f"pIC50 ≥ {act['임계값']}",
-             "성능": f"RMSE {g['RMSE']:.3f} · R² {g['R2']:.3f} (골격 분할)"},
+             "성능": f"RMSE {g['RMSE']:.3f} · R² {g['R2']:.3f} (골격 분할)",
+             "처리량": speed("D-MPNN")},
             {"모델": "ADMET-AI (다중작업)", "종류": "사전학습 추론", "입력": "SMILES",
              "출력": "41개 엔드포인트", "판정": f"관문 {len(adm['관문_기준'])}개 전부 통과",
-             "성능": "사전학습 가중치 (추가 학습 없음)"},
+             "성능": "사전학습 가중치 (추가 학습 없음)", "처리량": speed("ADMET")},
             ({"모델": "GNINA (Docker)", "종류": "3D 합성곱 신경망 도킹",
               "입력": "수용체 구조 + 리간드 3D", "출력": "affinity·CNNscore",
               "판정": (jread(EXP / "key_numbers.json") or {}).get("도킹_관문", "—"),
-              "성능": f"재도킹 RMSD {jread(EXP/'docking_meta.json')['재도킹_검증']['최저_RMSD_A']} Å"}
+              "성능": f"재도킹 RMSD {jread(EXP/'docking_meta.json')['재도킹_검증']['최저_RMSD_A']} Å",
+              "처리량": speed("도킹")}
              if (EXP / "docking_meta.json").exists() else None),
             {"모델": "Open3DAlign (RDKit)", "종류": "3D 정렬", "입력": "3D 좌표",
-             "출력": "부피 겹침", "판정": "순위 보조", "성능": "도킹과 별개의 리간드 기반 지표"}
+             "출력": "부피 겹침", "판정": "순위 보조", "성능": "도킹과 별개의 리간드 기반 지표",
+             "처리량": speed("Open3DAlign")}
             if shp else None,
             {"모델": "REINVENT4 생성 RNN", "종류": "생성 모델", "입력": "없음 / 전이학습 SMILES",
              "출력": "새 SMILES", "판정": "동일 관문 재적용",
-             "성능": f"신규율 {gen['생성_결과']['focused']['신규율_%']:.1f}% (전이학습)"}
+             "성능": f"신규율 {gen['생성_결과']['focused']['신규율_%']:.1f}% (전이학습)",
+             "처리량": "생성 전용"}
             if gen else None,
         ]
         rows = [r for r in rows if r]
-        return rows, [("모델", "모델"), ("종류", "종류"), ("입력", "입력"), ("출력", "출력"),
-                      ("판정", "판정 기준"), ("성능", "성능 / 비고")], \
-            "사용한 모델의 입력·출력·판정 기준. 성능은 각 모델의 평가셋 기준이다."
+        # 열이 너무 많으면 표가 읽히지 않는다. 입력과 출력을 한 칸에 합치고
+        # 그 자리에 실측 처리량을 넣는다. 처리량이 모델 배치 순서의 근거이기 때문이다.
+        for r in rows:
+            r["입출력"] = f"{r['입력']} → {r['출력']}"
+        return rows, [("모델", "모델"), ("종류", "종류"), ("입출력", "입력 → 출력"),
+                      ("판정", "판정 기준"), ("성능", "성능"), ("처리량", "실측 처리량")], \
+            ("사용한 모델과 각각의 판정 기준. 실측 처리량이 배치 순서의 근거다 — "
+             "싼 계산을 앞에 두고 비싼 계산을 뒤에 두어야 전체가 감당된다.")
 
     if kind == "stage_counts":
         key = jread(EXP / "key_numbers.json")
