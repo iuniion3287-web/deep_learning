@@ -57,6 +57,20 @@ def set_font(run, size=BODY_PT, bold=False, italic=False, color=INK, name=HANGUL
         rf.set(qn(attr), name)
 
 
+def _strip_borders(table):
+    """표 테두리를 지운다. 그림을 나란히 놓으려고 쓴 표가 표로 보이면 안 된다."""
+    from docx.oxml.ns import qn
+    from docx.oxml import OxmlElement
+    tblPr = table._tbl.tblPr
+    borders = OxmlElement("w:tblBorders")
+    for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        e = OxmlElement(f"w:{edge}")
+        e.set(qn("w:val"), "none")
+        e.set(qn("w:sz"), "0")
+        borders.append(e)
+    tblPr.append(borders)
+
+
 class Builder:
     def __init__(self):
         self.doc = Document()
@@ -143,6 +157,53 @@ class Builder:
         set_font(p.add_run(f"그림 {self.fig_n}. {caption}"), CAPTION_PT, color=INK2)
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.space_after = Pt(8)
+
+    # 세로로 쌓으면 그림 한 장이 반 쪽씩 먹는다. 나란히 놓을 수 있는 그림은 2장씩
+    # 한 줄에 넣어 쪽수를 줄인다. 표 테두리는 지워 표처럼 보이지 않게 한다.
+    WIDE = {"fig1_funnel.png", "fig7_docking.png", "fig8_final_structures.png"}
+
+    def figure_row(self, items, width=2.95):
+        """items: [(filename, caption), ...] 2장을 한 줄에 나란히 놓는다."""
+        avail = [(f, c) for f, c in items
+                 if (ROOT / f).exists() or (FIG / f).exists()]
+        if not avail:
+            return
+        if len(avail) == 1:
+            self.figure(*avail[0])
+            return
+        t = self.doc.add_table(rows=1, cols=len(avail))
+        t.autofit = True
+        for cell, (fn, cap) in zip(t.rows[0].cells, avail):
+            path = ROOT / fn if (ROOT / fn).exists() else FIG / fn
+            self.fig_n += 1
+            para = cell.paragraphs[0]
+            para.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            para.paragraph_format.space_after = Pt(2)
+            para.add_run().add_picture(str(path), width=Inches(width))
+            cp = cell.add_paragraph()
+            set_font(cp.add_run(f"그림 {self.fig_n}. {cap}"), CAPTION_PT - 0.5, color=INK2)
+            cp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            cp.paragraph_format.space_after = Pt(2)
+        _strip_borders(t)
+        tail = self.doc.add_paragraph()
+        tail.paragraph_format.space_after = Pt(6)
+
+    def figures(self, items):
+        """그림 목록을 받아 넓은 그림은 한 줄로, 나머지는 2장씩 묶어 배치한다."""
+        buf = []
+        for fn, cap in items:
+            if fn in self.WIDE:
+                if buf:
+                    self.figure_row(buf)
+                    buf = []
+                self.figure(fn, cap)
+            else:
+                buf.append((fn, cap))
+                if len(buf) == 2:
+                    self.figure_row(buf)
+                    buf = []
+        if buf:
+            self.figure_row(buf)
 
     # ---------- 표 ----------
     def table(self, rows, cols, caption, limit=14, note=None):

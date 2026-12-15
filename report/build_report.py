@@ -221,7 +221,8 @@ SECTIONS = [
      ["fig2_gnn.png", "fig3_solubility.png", "fig4_admet.png"], []),
     ("5. 결합 강도 — GNINA 도킹", 700, ["fig7_docking.png"], ["docking"]),
     ("6. 탐색 공간 확장 (REINVENT)", 500,
-     ["fig5_expansion.png", "fig6_chemspace.png"], ["generated_summary"]),
+     # 경로별 통과 수는 그림 5에 있다. 같은 수를 표로 또 싣지 않는다.
+     ["fig5_expansion.png", "fig6_chemspace.png"], []),
     ("7. 최종 후보 구조", 500,
      ["fig8_final_structures.png", "fig9_shape.png"], ["final_candidates"]),
     ("8. 한계와 재현 방법", 400, [], []),
@@ -509,10 +510,15 @@ def typeset():
             rows, cols, cap = table_data(t)
             if rows:
                 b.table(rows, cols, cap)
+        # 그림은 한 장씩 쌓지 않고 조판기에 맡긴다. 넓은 그림은 한 줄을 다 쓰고,
+        # 나머지는 2장씩 나란히 놓여 쪽수가 준다.
+        items = []
         for fname in s.get("figures", []):
             name = Path(fname).name
             meta = capmap.get(name, {})
-            b.figure(name, meta.get("설명", meta.get("제목", name)))
+            items.append((name, meta.get("설명", meta.get("제목", name))))
+        if items:
+            b.figures(items)
     path = b.save(OUT / "final.docx")
     print(f"  -> {path}  (그림 {b.fig_n}개 · 표 {b.tab_n}개)")
     return path
