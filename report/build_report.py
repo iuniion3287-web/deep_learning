@@ -186,6 +186,9 @@ def build_facts() -> str:
         parts.append(block("REINVENT 생성 (experiment/reinvent_generation_meta.json)", gen))
     if gs:
         parts.append(block("생성 분자 스크리닝 비교 (experiment/generated_screen_meta.json)", gs))
+    sf = jread(EXP / "structure_features.json")
+    if sf:
+        parts.append(block("최종 후보의 실제 부분구조 (experiment/structure_features.json)", sf))
     pre_m = jread(EXP / "docking_prefilter_meta.json")
     if pre_m:
         parts.append(block("도킹 대상 선별 근거 (experiment/docking_prefilter_meta.json)",
@@ -213,19 +216,19 @@ def build_facts() -> str:
 
 # ---------------------------------------------------------------- Solar 호출
 SECTIONS = [
-    ("0. 핵심 요약", 350, [], []),
-    ("1. 질병과 타겟 선정", 500, [], ["target_evidence"]),
-    ("2. 모델 구성과 선정 이유", 900, [], ["model_spec"]),
-    ("3. 후보 축소 결과", 350, ["fig1_funnel.png"], []),
-    ("4. 모델 성능과 판정 근거", 750,
+    ("0. 핵심 요약", 500, [], []),
+    ("1. 질병과 타겟 선정", 900, [], ["target_evidence"]),
+    ("2. 모델 구성과 선정 이유", 1200, [], ["model_spec"]),
+    ("3. 후보 축소 결과", 500, ["fig1_funnel.png"], []),
+    ("4. 모델 성능과 판정 근거", 1000,
      ["fig2_gnn.png", "fig3_solubility.png", "fig4_admet.png"], []),
-    ("5. 결합 강도 — GNINA 도킹", 700, ["fig7_docking.png"], ["docking"]),
-    ("6. 탐색 공간 확장 (REINVENT)", 500,
+    ("5. 결합 강도 — GNINA 도킹", 900, ["fig7_docking.png"], ["docking"]),
+    ("6. 탐색 공간 확장 (REINVENT)", 800,
      # 경로별 통과 수는 그림 5에 있다. 같은 수를 표로 또 싣지 않는다.
      ["fig5_expansion.png", "fig6_chemspace.png"], []),
-    ("7. 최종 후보 구조", 500,
+    ("7. 최종 후보 구조", 1100,
      ["fig8_final_structures.png", "fig9_shape.png"], ["final_candidates"]),
-    ("8. 한계와 재현 방법", 400, [], []),
+    ("8. 한계와 재현 방법", 600, [], []),
 ]
 
 
