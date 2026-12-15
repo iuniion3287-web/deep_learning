@@ -193,8 +193,17 @@ def main():
     print(f"     데이터 누출 점검: 후보 {len(pred_pool)}개 중 학습셋과 겹침 {pool_overlap}개")
 
     # --- 검산표 ---
-    counts = pd.read_csv(EXP / "counts.csv", encoding="utf-8-sig")
-    sol = json.loads((EXP / "solubility_metrics.json").read_text(encoding="utf-8"))
+    # 전체 스크리닝(02b)을 돌렸으면 그 수를 쓴다. 02단계의 해시 표본은 강의 배포본
+    # 재현 증거로만 남기고, 후보를 줄인 실제 경로는 전체 스크리닝이다.
+    full_path = EXP / "counts_full.csv"
+    full_screen = full_path.exists()
+    counts = pd.read_csv(full_path if full_screen else EXP / "counts.csv",
+                         encoding="utf-8-sig")
+    sol_path = EXP / ("solubility_full_meta.json" if full_screen
+                      else "solubility_metrics.json")
+    sol = json.loads(sol_path.read_text(encoding="utf-8"))
+    # 모델 성능 수치는 학습·평가를 기록한 04단계 파일에만 있다.
+    sol_fit = json.loads((EXP / "solubility_metrics.json").read_text(encoding="utf-8"))
     act = json.loads((EXP / "alk_pred_meta.json").read_text(encoding="utf-8"))
     adm = json.loads((EXP / "admet_meta.json").read_text(encoding="utf-8"))
     scr = json.loads((EXP / "screen_meta.json").read_text(encoding="utf-8"))
@@ -205,10 +214,15 @@ def main():
         "ADMET_전항목_통과_수": n_all,
         "도킹_관문": dock_rule or "적용 안 함 (도킹 결과 없음)",
         "데이터_누출_점검": leak,
+        "탐색_범위": ("ChEMBL 37 배포 파일 전체를 파싱해 규칙·용해도·활성으로 줄였다 (표본이 아니다)"
+                 if full_screen else "고정 해시 표본 20,000개"),
+        **({"신뢰도_관문": act["신뢰도_관문"]} if "신뢰도_관문" in act else {}),
         "단계별_후보_수": {
             **{r.stage: int(r.n) for _, r in counts.iterrows()},
             f"용해도 logS >= {sol['판정_기준'].split('>= ')[-1]}": sol["적용_결과"]["통과"],
             f"ALK 예측 pIC50 >= {act['임계값']}": act["통과"],
+            **({"신뢰도 관문 통과 후 골격 중복 제거": act["골격_중복_제거_후"]}
+               if "골격_중복_제거_후" in act else {}),
             f"ADMET 관문 전 항목 통과 (상위 {adm['결과']['입력']}개 대상)": adm["결과"]["전_항목_통과"],
             "최종 보고 후보": len(final),
         },
@@ -223,7 +237,7 @@ def main():
             "ALK_D-MPNN_골격분할_앙상블": json.loads(
                 (EXP / "alk_gnn_metrics.json").read_text(encoding="utf-8")
             )["분할별_성능"]["scaffold_balanced"]["D-MPNN_앙상블_3seed"],
-            "용해도_MLP": {"MAE": sol["평가"]["MAE_log단위"], "R2": sol["평가"]["R2"]},
+            "용해도_MLP": {"MAE": sol_fit["평가"]["MAE_log단위"], "R2": sol_fit["평가"]["R2"]},
         },
     }
     if gen_final is not None and len(gen_final):

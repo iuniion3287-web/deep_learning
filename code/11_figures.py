@@ -77,8 +77,11 @@ def save(fig, name, title, desc, sources):
 
 # ----------------------------------------------------------------------------
 def fig_funnel():
-    counts = cload("counts.csv")
-    sol = jload("solubility_metrics.json")
+    # 전체 스크리닝을 돌렸으면 그 수를 쓴다 (표본이 아니라 배포 파일 전체가 출발점이다).
+    full = cload("counts_full.csv")
+    counts = full if full is not None else cload("counts.csv")
+    sol = (jload("solubility_full_meta.json") if full is not None
+           else jload("solubility_metrics.json"))
     act = jload("alk_pred_meta.json")
     adm = jload("admet_meta.json")
     shp = jload("shape_meta.json")
@@ -89,14 +92,20 @@ def fig_funnel():
     for _, r in counts.iterrows():
         stages.append(r.stage)
         vals.append(int(r.n))
-    notes = ["ChEMBL 37 배포 파일", "sha256 고정 규칙", "RDKit 파싱·중복 제거",
-             "Lipinski 위반 ≤ 1", "Bemis-Murcko 골격당 ≤ 3"]
+    notes = (["ChEMBL 37 배포 파일 전체", "RDKit 파싱 성공", "Lipinski 위반 ≤ 1"]
+             if full is not None else
+             ["ChEMBL 37 배포 파일", "sha256 고정 규칙", "RDKit 파싱·중복 제거",
+              "Lipinski 위반 ≤ 1", "Bemis-Murcko 골격당 ≤ 3"])
     stages.append("용해도 logS ≥ -4")
     vals.append(sol["적용_결과"]["통과"])
     notes.append("MLP 회귀")
     stages.append(f"ALK pIC50 ≥ {act['임계값']}")
     vals.append(act["통과"])
     notes.append("D-MPNN 앙상블")
+    if "골격_중복_제거_후" in act:
+        stages.append("신뢰도 관문 + 골격 대표")
+        vals.append(act["골격_중복_제거_후"])
+        notes.append("학습범위 안 · seed 일치")
     if adm:
         stages.append("ADMET 전 항목 통과")
         vals.append(adm["결과"]["전_항목_통과"])
@@ -108,7 +117,9 @@ def fig_funnel():
 
     fig, ax = plt.subplots(figsize=(7.2, 3.6))
     y = np.arange(len(stages))[::-1]
-    colors = [C["accent"]] * 3 + [C["chembl"]] * 2 + [C["focused"]] * (len(stages) - 5)
+    n_rule = len(counts)          # 규칙 단계 (파일에서 읽은 만큼)
+    colors = ([C["accent"]] * n_rule
+              + [C["focused"]] * (len(stages) - n_rule))
     ax.barh(y, vals, color=colors, height=0.62)
     ax.set_yticks(y)
     ax.set_yticklabels([f"{s}" for s in stages])
@@ -119,8 +130,9 @@ def fig_funnel():
     ax.set_xlim(1, max(vals) * 40)
     ax.set_title("그림 1. 후보 축소 흐름 — 각 단계에서 무엇이 몇 개를 걸렀는가", loc="left")
     save(fig, "fig1_funnel.png", "후보 축소 흐름(퍼널)",
-         "ChEMBL 37 전체에서 최종 후보까지 단계별로 남은 후보 수. 가로축은 로그 눈금이다.",
-         ["experiment/counts.csv", "experiment/solubility_metrics.json",
+         "ChEMBL 37 배포 파일 전체를 출발점으로 단계별로 남은 후보 수. 표본이 아니라 "
+         "전체를 파싱해 규칙에 걸리는 분자를 실제로 제거했다. 가로축은 로그 눈금이다.",
+         ["experiment/counts_full.csv", "experiment/solubility_full_meta.json",
           "experiment/alk_pred_meta.json", "experiment/admet_meta.json"])
 
 

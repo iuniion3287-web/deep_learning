@@ -3,10 +3,10 @@
     {
       "파일": "experiment/figures/fig1_funnel.png",
       "제목": "후보 축소 흐름(퍼널)",
-      "설명": "ChEMBL 37 전체에서 최종 후보까지 단계별로 남은 후보 수. 가로축은 로그 눈금이다.",
+      "설명": "ChEMBL 37 배포 파일 전체를 출발점으로 단계별로 남은 후보 수. 표본이 아니라 전체를 파싱해 규칙에 걸리는 분자를 실제로 제거했다. 가로축은 로그 눈금이다.",
       "원자료": [
-        "experiment/counts.csv",
-        "experiment/solubility_metrics.json",
+        "experiment/counts_full.csv",
+        "experiment/solubility_full_meta.json",
         "experiment/alk_pred_meta.json",
         "experiment/admet_meta.json"
       ]

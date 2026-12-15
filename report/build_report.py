@@ -81,18 +81,29 @@ def verify() -> dict:
     key = jread(EXP / "key_numbers.json")
     if key is None:
         sys.exit("experiment/key_numbers.json 이 없다. code/10_final_selection.py 를 먼저 돌린다.")
-    counts = cread(EXP / "counts.csv")
+    full_path = EXP / "counts_full.csv"
+    full_screen = full_path.exists()
+    counts = cread(full_path if full_screen else EXP / "counts.csv")
     audit = cread(EXP / "audit.csv")
     final = cread(EXP / "final_candidates.csv")
 
-    rep_counts = int([r for r in counts if r["stage"] == "골격별 대표"][0]["n"])
-    rep_audit = sum(1 for r in audit if r["status"] == "representative")
     stage = key["단계별_후보_수"]
     problems = []
-    if rep_counts != stage.get("골격별 대표"):
-        problems.append(f"counts.csv 골격별 대표 {rep_counts} != key_numbers {stage.get('골격별 대표')}")
-    if rep_audit != rep_counts:
-        problems.append(f"audit.csv representative {rep_audit} != counts.csv {rep_counts}")
+    if full_screen:
+        # 전체 스크리닝 경로: 배포 파일 전체 행과 Ro5 통과 수가 맞는지 본다.
+        rows = {r["stage"]: int(r["n"]) for r in counts}
+        for name, n in rows.items():
+            if stage.get(name) != n:
+                problems.append(f"counts_full.csv {name} {n} != key_numbers {stage.get(name)}")
+        if rows.get("배포 파일 전체 행") != 2897819:
+            problems.append(f"배포 파일 전체 행이 2,897,819 가 아니다: {rows.get('배포 파일 전체 행')}")
+    else:
+        rep_counts = int([r for r in counts if r["stage"] == "골격별 대표"][0]["n"])
+        rep_audit = sum(1 for r in audit if r["status"] == "representative")
+        if rep_counts != stage.get("골격별 대표"):
+            problems.append(f"counts.csv 골격별 대표 {rep_counts} != key_numbers {stage.get('골격별 대표')}")
+        if rep_audit != rep_counts:
+            problems.append(f"audit.csv representative {rep_audit} != counts.csv {rep_counts}")
     if len(final) != stage.get("최종 보고 후보"):
         problems.append(f"final_candidates.csv {len(final)}행 != key_numbers {stage.get('최종 보고 후보')}")
     if not key["재현_검산_강의배포본"].get("일치"):
@@ -111,7 +122,12 @@ def verify() -> dict:
         sys.exit(1)
 
     print("[검산] 통과")
-    print(f"  골격별 대표 {rep_counts:,} (audit.csv 직접 집계 일치)")
+    if full_screen:
+        print(f"  배포 파일 전체 {stage['배포 파일 전체 행']:,} 행에서 시작 "
+              f"(표본이 아니다)")
+        print(f"  Ro5 통과 {stage['Ro5 위반 <= 1']:,}")
+    else:
+        print(f"  골격별 대표 {rep_counts:,} (audit.csv 직접 집계 일치)")
     print(f"  최종 후보 {len(final)}개 · 상위 3개 {[r['id'] for r in final[:3]]}")
     print(f"  강의 배포본 재현: 512 → 453 → 442 일치")
     return key
@@ -150,6 +166,12 @@ def build_facts() -> str:
     parts = ["# 사실 묶음 — 보고서에 쓸 수 있는 값은 이 안에 있는 것뿐이다.\n"]
     parts.append(block("질병·타겟·구조 근거 (experiment/target_evidence.json)", ev))
     parts.append(block("규칙 기반 필터와 재현 검산 (experiment/screen_meta.json)", scr))
+    fs = jread(EXP / "full_screen_meta.json")
+    if fs:
+        parts.append(block("ChEMBL 전체 스크리닝 (experiment/full_screen_meta.json)", fs))
+    sf = jread(EXP / "solubility_full_meta.json")
+    if sf:
+        parts.append(block("전체 분자 용해도 적용 (experiment/solubility_full_meta.json)", sf))
     parts.append(block("용해도 모델 (experiment/solubility_metrics.json)", sol))
     parts.append(block("활성 모델 성능 (experiment/alk_gnn_metrics.json)", gnn))
     rank_m = jread(EXP / "alk_gnn_ranking_metrics.json")
