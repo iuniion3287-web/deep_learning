@@ -7,69 +7,69 @@
   "절별_글자수": [
     {
       "heading": "0. 핵심 요약",
-      "chars": 332,
+      "chars": 341,
       "budget": 500,
       "over_budget": false,
       "줄이기_시도": 0
     },
     {
       "heading": "1. 질병과 타겟 선정",
-      "chars": 875,
+      "chars": 758,
       "budget": 900,
       "over_budget": false,
       "줄이기_시도": 0
     },
     {
       "heading": "2. 모델 구성과 선정 이유",
-      "chars": 647,
+      "chars": 561,
       "budget": 750,
       "over_budget": false,
       "줄이기_시도": 0
     },
     {
       "heading": "3. 후보 축소 결과",
-      "chars": 382,
+      "chars": 629,
       "budget": 700,
       "over_budget": false,
       "줄이기_시도": 0
     },
     {
       "heading": "4. 모델 성능과 판정 근거",
-      "chars": 1278,
+      "chars": 1249,
       "budget": 1200,
       "over_budget": true,
       "줄이기_시도": 5
     },
     {
       "heading": "5. 결합 강도 — GNINA 도킹",
-      "chars": 1632,
+      "chars": 1988,
       "budget": 1300,
       "over_budget": true,
       "줄이기_시도": 5
     },
     {
       "heading": "6. 탐색 공간 확장 (REINVENT)",
-      "chars": 2358,
+      "chars": 1990,
       "budget": 1700,
       "over_budget": true,
       "줄이기_시도": 5
     },
     {
       "heading": "7. 최종 후보 구조",
-      "chars": 854,
+      "chars": 803,
       "budget": 1100,
       "over_budget": false,
       "줄이기_시도": 0
     },
     {
       "heading": "8. 한계와 재현 방법",
-      "chars": 444,
+      "chars": 429,
       "budget": 600,
       "over_budget": false,
       "줄이기_시도": 0
     }
   ],
-  "본문_총_글자수": 8802,
+  "본문_총_글자수": 8748,
   "지침_파일": "skill/screening-report/SKILL.md",
   "검산_통과": true,
   "최종_후보_상위3": [
