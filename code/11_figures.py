@@ -578,8 +578,8 @@ def fig_prefilter():
                  loc="left", fontsize=10)
     cut = m["기준"][-1]["저해제_분포"]
     save(fig, "fig11_prefilter.png", "도킹 전 화학 관문",
-         f"GNINA 는 분자당 약 17초라 ADMET 통과분 {vals[0]:,}개를 전부 도킹하면 "
-         f"약 {vals[0]*17/3600:.0f}시간이 걸린다. 마지막 기준인 3D 형태 겹침 문턱은 "
+         f"GNINA 는 분자당 17~24초라 ADMET 통과분 {vals[0]:,}개를 전부 도킹하면 "
+         f"약 {vals[0]*17/3600:.0f}~{vals[0]*24/3600:.0f}시간이 걸린다. 마지막 기준인 3D 형태 겹침 문턱은 "
          f"실제 ALK 저해제 {cut['표본_수']}개를 같은 방법으로 공결정 리간드에 겹쳐 본 분포에서 "
          f"가져왔다(중앙값 {cut['중앙값']}, 75분위 {cut['75분위']}).",
          ["experiment/docking_prefilter_meta.json"])
