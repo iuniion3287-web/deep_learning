@@ -459,6 +459,50 @@ def fig_docking():
           "experiment/docking/docking_results_generated.csv"])
 
 
+def fig_sources():
+    """세 출처를 같은 관문에 태웠을 때의 비교."""
+    m = jload("merged_sources_meta.json")
+    if m is None:
+        return
+    res = m["ADMET_결과"]
+    names = {"ChEMBL": "ChEMBL 37\n(논문 보고)", "ZINC": "ZINC20\n(구매 카탈로그)",
+             "REINVENT_RL": "REINVENT 강화학습\n(만들어 간 분자)"}
+    order = [k for k in ["ChEMBL", "ZINC", "REINVENT_RL"] if k in res]
+    cols = {"ChEMBL": C["chembl"], "ZINC": C["accent"], "REINVENT_RL": C["focused"]}
+
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.2))
+    ax = axes[0]
+    vals = [res[k]["대상"] for k in order]
+    ax.bar(range(len(order)), vals, color=[cols[k] for k in order], width=0.6)
+    for i, v in enumerate(vals):
+        ax.text(i, v * 1.1, f"{v:,}", ha="center", fontsize=8)
+    ax.set_yscale("log")
+    ax.set_xticks(range(len(order)))
+    ax.set_xticklabels([names[k] for k in order], fontsize=7.5)
+    ax.set_ylabel("ADMET 대상 수 (로그)")
+    ax.set_title("(a) 같은 관문까지 올라온 수", fontsize=9, loc="left")
+
+    ax = axes[1]
+    rates = [res[k]["통과율_%"] for k in order]
+    ax.bar(range(len(order)), rates, color=[cols[k] for k in order], width=0.6)
+    for i, v in enumerate(rates):
+        ax.text(i, v + 0.8, f"{v:.1f}%", ha="center", fontsize=8)
+    ax.set_xticks(range(len(order)))
+    ax.set_xticklabels([names[k] for k in order], fontsize=7.5)
+    ax.set_ylabel("ADMET 9개 전부 통과 비율 (%)")
+    ax.set_ylim(0, max(rates) * 1.3)
+    ax.set_title("(b) 통과율", fontsize=9, loc="left")
+
+    fig.suptitle("그림 12. 세 출처를 같은 관문으로 비교", x=0.01, y=1.0,
+                 ha="left", fontsize=10)
+    save(fig, "fig12_sources.png", "세 출처 비교",
+         "ChEMBL 은 논문에 보고된 분자, ZINC 는 구매 가능한 카탈로그, REINVENT 강화학습은 "
+         "점수 함수를 보고 만들어 간 분자다. 세 출처 모두 용해도·두 활성 모델 합의·신뢰도 "
+         "관문을 통과한 분자만 ADMET 대상이 되었다. 생성 분자의 통과율이 높은 것은 점수 "
+         "함수에 QED 와 경보 구조 회피를 넣었기 때문이며, 활성 자체의 증거는 아니다.",
+         ["experiment/merged_sources_meta.json"])
+
+
 def fig_confidence():
     """신뢰도 관문 — 예측값이 학습 범위를 넘을 때 seed 가 엇갈린다."""
     d = cload("confidence_sample.csv")
@@ -568,7 +612,7 @@ def main():
     print("[11] 그림 생성")
     for fn in [fig_funnel, fig_gnn, fig_solubility, fig_admet,
                fig_expansion, fig_chemspace, fig_docking, fig_final_structures,
-               fig_shape, fig_confidence, fig_prefilter]:
+               fig_shape, fig_confidence, fig_prefilter, fig_sources]:
         try:
             fn()
         except Exception as e:

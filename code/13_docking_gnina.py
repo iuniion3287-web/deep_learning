@@ -185,13 +185,24 @@ def main():
     # 중간에 멈춰도 이어서 할 수 있어야 한다.
     out_sdf = DOCK / "docked.sdf"
     done = set()
-    if out_sdf.exists():
-        done = {m.GetProp("_Name") for m in Chem.SDMolSupplier(str(out_sdf), sanitize=False)
-                if m is not None and m.HasProp("_Name")}
+    # 이미 점수를 얻은 분자는 세 곳 어디에 있든 다시 돌리지 않는다.
+    #   docked.sdf          : 처음 실행 결과
+    #   docked_rest.sdf     : 이어서 돌린 결과 (다음 실행 때 덮어쓰일 수 있다)
+    #   docking_results.csv : 지금까지 읽어 정리한 표 (가장 믿을 만한 누적 기록)
+    for f in [out_sdf, DOCK / "docked_rest.sdf"]:
+        if f.exists():
+            done |= {m.GetProp("_Name") for m in Chem.SDMolSupplier(str(f), sanitize=False)
+                     if m is not None and m.HasProp("_Name")}
+    res = DOCK / "docking_results.csv"
+    if res.exists():
+        import csv as _csv
+        with open(res, encoding="utf-8-sig", newline="") as fh:
+            done |= {r["id"] for r in _csv.DictReader(fh) if r.get("id")}
     if done:
         rest = [m for m in Chem.SDMolSupplier(str(DOCK / "ligands.sdf"), removeHs=False)
                 if m is not None and m.GetProp("_Name") not in done]
-        print(f"  (2) 도킹 {len(done)}/{n_lig}개 완료 — 남은 {len(rest)}개를 이어서 돌린다")
+        print(f"  (2) 현재 대상 {n_lig}개 중 {n_lig - len(rest)}개는 이미 도킹돼 있다 "
+              f"(그동안 누적 {len(done)}개). 남은 {len(rest)}개를 돌린다")
         if rest:
             rest_in = DOCK / "ligands_rest.sdf"
             w = Chem.SDWriter(str(rest_in))
@@ -272,7 +283,11 @@ def finish_dock(scores, rmsd, pose_i, redock_scores, redock_pass, n_lig,
             # 중간 저장(--read-only) 때 남은 분자를 '실패' 로 적으면 사실과 다르다.
             ("미도킹_ID" if partial else "실패_ID"): failed,
             "미도킹_수" if partial else "실패_수": len(failed),
-            "완료_비율": f"{len(scores)} / {len(input_ids)}",
+            # docked.sdf 는 이전 실행 결과까지 쌓인다. 현재 대상과 누적을 구분해 적는다.
+            "현재_대상_완료_비율": f"{len(set(input_ids) & set(scores))} / {len(input_ids)}",
+            "그동안_도킹한_분자_총수": len(scores),
+            "비고": ("도킹 대상은 관문이 바뀌면 달라진다. 이미 도킹한 분자는 다시 돌리지 않으므로 "
+                   "누적 수가 현재 대상보다 많을 수 있다."),
             **({"미완료_안내": ("도킹이 아직 끝나지 않은 상태에서 기록했다. 남은 분자는 실패가 "
                            "아니라 계산 전이다. 보고서에는 몇 개를 도킹했는지 그대로 쓴다.")}
                if partial else {}),

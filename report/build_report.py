@@ -134,6 +134,35 @@ def verify() -> dict:
 
 
 # ---------------------------------------------------------------- 사실 묶음
+# 절마다 필요한 사실만 보낸다. 전부 보내면 64KB 가 넘어 모델이 읽기 어렵고,
+# 관계없는 수치가 섞여 들어갈 위험도 커진다. 키워드로 블록 제목을 고른다.
+SECTION_FACTS = {
+    "0.": ["검산용", "최종 후보", "생성 분자 최종", "세 출처"],
+    "1.": ["질병·타겟", "활성 모델 성능"],
+    "2.": ["처리량", "두 번째 활성 모델", "용해도 모델", "활성 모델 성능", "ADMET 관문",
+           "REINVENT", "3D 중첩", "GNINA 도킹"],
+    "3.": ["ChEMBL 전체 스크리닝", "전체 분자 용해도", "활성 예측 적용", "검산용",
+           "ChEMBL 밖 라이브러리", "세 출처", "규칙 기반 필터"],
+    "4.": ["활성 모델 성능", "활성 모델 순위", "두 번째 활성 모델", "합의 관문",
+           "ADMET 관문", "용해도 모델", "세 출처"],
+    "5.": ["GNINA 도킹", "도킹 대상 선별", "처리량", "활성 모델 순위"],
+    "6.": ["REINVENT", "강화학습", "생성 분자", "ChEMBL 밖 라이브러리", "세 출처"],
+    "7.": ["최종 후보", "생성 분자 최종", "부분구조", "검산용"],
+    "8.": ["검산용", "활성 예측 적용", "GNINA 도킹", "ChEMBL 밖 라이브러리",
+           "도킹 대상 선별", "합의 관문"],
+}
+
+
+def facts_for(heading: str, blocks: list) -> str:
+    """이 절에 필요한 블록만 골라 잇는다."""
+    keys = SECTION_FACTS.get(heading[:2], [])
+    if not keys:
+        return "".join(blocks)
+    picked = [b for b in blocks if any(k in b.split("\n")[1] for k in keys)]
+    head = "# 사실 묶음 — 이 절에 필요한 자료만 추렸다. 여기 없는 수치는 쓰지 않는다.\n"
+    return head + "".join(picked)
+
+
 def build_facts() -> str:
     ev = jread(EXP / "target_evidence.json")
     scr = jread(EXP / "screen_meta.json")
@@ -194,6 +223,22 @@ def build_facts() -> str:
         parts.append(block("REINVENT 생성 (experiment/reinvent_generation_meta.json)", gen))
     if gs:
         parts.append(block("생성 분자 스크리닝 비교 (experiment/generated_screen_meta.json)", gs))
+    for title, fname in [
+        ("두 번째 활성 모델과 성능 비교 (experiment/second_model_metrics.json)",
+         "second_model_metrics.json"),
+        ("두 활성 모델의 합의 관문 (experiment/consensus_meta.json)", "consensus_meta.json"),
+        ("ChEMBL 밖 라이브러리 수집 (experiment/zinc_screen_meta.json)", "zinc_screen_meta.json"),
+        ("ChEMBL 밖 라이브러리 스크리닝 (experiment/zinc_activity_meta.json)",
+         "zinc_activity_meta.json"),
+        ("REINVENT 강화학습 (experiment/reinvent_rl_meta.json)", "reinvent_rl_meta.json"),
+        ("강화학습 분자 스크리닝 (experiment/rl_screen_meta.json)", "rl_screen_meta.json"),
+        ("세 출처 통합과 출처별 ADMET (experiment/merged_sources_meta.json)",
+         "merged_sources_meta.json"),
+    ]:
+        j = jread(EXP / fname)
+        if j:
+            parts.append(block(title, j))
+
     tp = jread(EXP / "throughput.json")
     if tp:
         parts.append(block("계산별 실측 처리량 (experiment/throughput.json)", tp))
@@ -222,7 +267,7 @@ def build_facts() -> str:
         gcols = ["rank", "source", "smiles", "pIC50_pred", "pred_logS", "MW", "cLogP"]
         parts.append(block("생성 분자 최종 후보 (experiment/final_candidates_generated.csv)",
                            [{c: r.get(c, "") for c in gcols} for r in gfinal]))
-    return "".join(parts)
+    return parts   # 절별로 골라 쓰도록 블록 목록 그대로 돌려준다
 
 
 # ---------------------------------------------------------------- Solar 호출
@@ -230,14 +275,14 @@ SECTIONS = [
     ("0. 핵심 요약", 500, [], []),
     ("1. 질병과 타겟 선정", 900, [], ["target_evidence"]),
     ("2. 모델 구성과 선정 이유", 750, [], ["model_spec"]),
-    ("3. 후보 축소 결과", 500, ["fig1_funnel.png"], []),
-    ("4. 모델 성능과 판정 근거", 850,
+    ("3. 후보 축소 결과", 700, ["fig1_funnel.png"], []),
+    ("4. 모델 성능과 판정 근거", 1100,
      ["fig2_gnn.png", "fig3_solubility.png", "fig4_admet.png",
       "fig10_confidence.png"], []),
     ("5. 결합 강도 — GNINA 도킹", 900, ["fig11_prefilter.png","fig7_docking.png"], ["docking"]),
-    ("6. 탐색 공간 확장 (REINVENT)", 800,
+    ("6. 탐색 공간 확장 (REINVENT)", 1100,
      # 경로별 통과 수는 그림 5에 있다. 같은 수를 표로 또 싣지 않는다.
-     ["fig5_expansion.png", "fig6_chemspace.png"], []),
+     ["fig5_expansion.png", "fig6_chemspace.png", "fig12_sources.png"], []),
     ("7. 최종 후보 구조", 1100,
      ["fig8_final_structures.png", "fig9_shape.png"], ["final_candidates"]),
     ("8. 한계와 재현 방법", 600, [], []),
@@ -293,7 +338,7 @@ def clean(text):
 
 def generate():
     key_numbers = verify()
-    facts = build_facts()
+    fact_blocks = build_facts()
     skill = SKILL.read_text(encoding="utf-8")
     dmap = SKILL.parent / "DATA_MAP.md"
     if dmap.exists():
@@ -301,20 +346,21 @@ def generate():
                  dmap.read_text(encoding="utf-8")
     api = api_key()
 
-    system = (
+    system_head = (
         "너는 가상 스크리닝 결과 보고서를 쓰는 작성자다. "
         "아래 작성 지침(SKILL.md)을 그대로 따른다. "
         "사실 묶음에 없는 수치·출처·모델 이름은 절대 쓰지 않는다. "
         "한국어로 쓰고, 마크다운 제목(#)이나 표를 출력하지 않는다. "
         "본문 문단만 출력한다. 불릿은 '- ' 로 시작하는 줄로만 쓴다.\n\n"
         f"=== 작성 지침 (skill/screening-report/SKILL.md) ===\n{skill}\n\n"
-        f"=== 사실 묶음 ===\n{facts}"
     )
 
     sections, log = [], []
     model_name = MODEL
     for heading, budget, figures, tables in SECTIONS:
-        print(f"  [Solar] {heading} (상한 {budget}자)")
+        system = system_head + f"=== 사실 묶음 ===\n{facts_for(heading, fact_blocks)}"
+        print(f"  [Solar] {heading} (상한 {budget}자) "
+              f"· 사실 {len(facts_for(heading, fact_blocks)):,}자")
         user = (
             f"'{heading}' 절의 본문만 쓴다.\n"
             f"- 글자 수 {budget}자 이하. 넘기지 않는다.\n"

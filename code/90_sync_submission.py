@@ -34,13 +34,18 @@ COPY_DIRS = ["code", "skill", "report", "experiment", "data"]
 
 # full_screen 은 전체 스크리닝의 중간 조각(약 342MB)이다. 코드로 다시 만들 수 있고
 # 요약은 counts_full.csv·full_screen_meta.json 에 있으므로 제출물에 넣지 않는다.
-SKIP_DIR_NAMES = {"__pycache__", ".venv", "raw", "full_screen", ".omc",
+SKIP_DIR_NAMES = {"__pycache__", ".venv", "raw", "full_screen", ".omc", "zinc", "zinc_screen",
+                  "admet_parts_all", "gnn_parts", "cheap_pass", "pred_parts", "ens_parts",
+                  # TensorBoard 로그(61MB). 학습 곡선은 rl_results CSV 에 있다.
+                  "rl_tb_0", "rl_tb",
                   # ADMET 조각 파일(140MB). 합본은 admet_gate.csv 에 있다.
                   "admet_parts"}
 SKIP_SUFFIX = {".pyc"}
 SKIP_NAMES = {".env", "prior_sampled.csv", "focused_sampled.csv",
               # 중간 산출물: 각각 115MB·24MB 이고 다음 단계 입력일 뿐이다.
-              "solubility_full.csv", "alk_pred_full.csv"}
+              "solubility_full.csv", "alk_pred_full.csv",
+              "zinc_candidates.csv", "alk_pred_consensus.csv",
+              "admet_gate_all.csv", "admet_gate.csv"}
 SKIP_PATTERNS = ["TL_alk_focused", ".model"]
 MAX_MB = 95  # GitHub 권고 한도
 

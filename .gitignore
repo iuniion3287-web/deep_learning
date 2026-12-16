@@ -25,3 +25,13 @@ experiment/alk_pred_full.csv
 작업_이어하기.md
 experiment/admet_parts/
 experiment/admet_predictions.csv
+
+# 외부 라이브러리 원자료와 중간 산출물 (code/21·22 로 다시 만들 수 있다)
+data/raw/zinc/
+experiment/zinc_screen/
+experiment/zinc_candidates.csv
+experiment/admet_parts_all/
+experiment/admet_gate_all.csv
+experiment/admet_gate.csv
+experiment/alk_pred_consensus.csv
+experiment/reinvent/rl_tb*/

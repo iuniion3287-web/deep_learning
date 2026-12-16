@@ -42,10 +42,19 @@ DOCK_ABS_CUTOFF = -8.0
 
 
 def main():
-    gate = pd.read_csv(EXP / "admet_gate.csv")
+    merged = EXP / "admet_gate_all.csv"
+    gate = pd.read_csv(merged if merged.exists() else EXP / "admet_gate.csv")
     n_all = int(gate.admet_all_pass.sum())
     rule = "ADMET 관문 9개 전부 통과"
     passed = gate[gate.admet_all_pass == 1].copy()
+    # 활성 판정은 두 모델의 합의를 요구한다. 도킹 결과에는 관문이 바뀌기 전에 돌린
+    # 분자도 남아 있으므로, 여기서 합의를 통과한 분자만 남겨야 기준이 일관된다.
+    cons_path = EXP / "alk_pred_consensus.csv"
+    if cons_path.exists() and "source" not in gate.columns:
+        cons = set(pd.read_csv(cons_path).id)
+        before = len(passed)
+        passed = passed[passed.id.isin(cons)]
+        print(f"     두 활성 모델 합의: {before:,} → {len(passed):,}")
     if len(passed) < TOP_FINAL:
         # 전 항목 통과가 적으면 통과 항목 수 기준으로 보충한다. 규칙을 기록한다.
         need = TOP_FINAL - len(passed)
