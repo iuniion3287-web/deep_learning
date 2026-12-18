@@ -370,6 +370,16 @@ for _h, _b, _figs, _t in SECTIONS:
         SECTION_FIGS[_h[:2]].append(_n)
 
 
+# 표 번호도 조판 순서대로 1부터 붙는다. 절별 번호를 미리 계산해 본문의 '표 N' 참조를 점검한다.
+SECTION_TABS = {}
+_t = 0
+for _h, _b, _figs, _tabs in SECTIONS:
+    SECTION_TABS[_h[:2]] = []
+    for _k in _tabs:
+        _t += 1
+        SECTION_TABS[_h[:2]].append(_t)
+
+
 def call_solar(key, system, user, retries=4):
     payload = {
         "model": MODEL,
@@ -522,6 +532,19 @@ def find_problems(text, facts="", heading=""):
         for n in sorted({int(x) for x in re.findall(r"그림 (\d+)", text)} - set(own)):
             probs.append(f"'그림 {n}' 은 이 절의 그림이 아니다. 이 절의 그림 번호"
                          f"({', '.join(map(str, own)) or '없음'})만 쓴다")
+    owntab = SECTION_TABS.get(heading[:2])
+    if heading and owntab is not None:
+        for n in sorted({int(x) for x in re.findall(r"표 (\d+)", text)} - set(owntab)):
+            probs.append(f"'표 {n}' 은 이 절의 표가 아니다. 이 절의 표 번호"
+                         f"({', '.join(map(str, owntab)) or '없음'})만 쓴다. 이 절에 표가 없으면 '표 N' 을 쓰지 않는다")
+    if re.search(r"[\w-]+\.(json|csv|py|md)", text):
+        probs.append("본문에 파일 이름(.json·.csv 등)을 쓰지 않는다. 출처 설명 문장도 쓰지 않는다")
+    for g in CITE_RE.findall(raw):
+        if len(re.split(r"[,\s]+", g.strip())) > 3:
+            probs.append(f"인용 [{g}] 에 번호가 4개 이상이다. 한 곳에 3개까지만 쓰고 나머지는 해당 모델을 처음 말하는 문장으로 옮긴다")
+            break
+    if heading.startswith("7.") and len(re.findall(r"가진다", text)) >= 3:
+        probs.append("후보별 부분구조를 문장으로 나열하지 않는다. 표 4 에 있으므로 '표 4 에 있다' 고만 쓰고 공통점·집계만 쓴다")
     if heading.startswith("2.") and "CPU" not in text:
         probs.append("계산자원 제약이 없다. GPU 없는 CPU 전용 환경이라 처리량을 재고 싼 모델을 앞에 두었다고 "
                      "한 문장으로 쓴다 (사실 묶음의 측정_환경 값)")
