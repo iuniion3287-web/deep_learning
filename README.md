@@ -8,7 +8,7 @@ ChEMBL 37 전체(2,897,819개)에서 출발해 **ALK 재배열 비소세포폐�
 experiment/   계산 증거 — 단계별 수, ID별 입력·예측·판정, 그림 원자료, 실패 기록
 skill/        재생 지침 — SKILL.md(검산 규칙·중단 조건·분량 예산·문체 규칙), DATA_MAP.md(자료 사전)
 report/       최종 보고서 final.docx 와 생성·조판 코드
-code/         00~26 단계 계산 코드
+code/         00~27 단계 계산 코드
 data/         입력 데이터와 원응답 캐시
 ```
 
@@ -84,7 +84,7 @@ python -m venv .venv
 # REINVENT4 는 별도 설치: https://github.com/MolecularAI/REINVENT4
 # GNINA: docker pull gnina/gnina:v1.0.1
 
-.\.venv\Scripts\python run_all.py          # 00~26 계산 전부 (수 시간, 도킹은 Docker 필요)
+.\.venv\Scripts\python run_all.py          # 00~27 계산 전부 (수 시간, 도킹은 Docker 필요)
 copy .env.example .env                      # UPSTAGE_API_KEY 를 채운다
 .\.venv\Scripts\python report\build_report.py   # Solar Pro 4 가 보고서 작성 → report/final.docx
 ```

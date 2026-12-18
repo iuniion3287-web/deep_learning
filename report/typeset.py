@@ -268,6 +268,18 @@ class Builder:
         else:
             self.doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
+    # ---------- 참고문헌 ----------
+    def references(self, items):
+        """items: [(번호, 서지 정보, URL), ...]  분량에 포함되므로 작은 글자로 촘촘히 싣는다."""
+        self.heading("참고문헌")
+        for n, text, url in items:
+            p = self.doc.add_paragraph()
+            set_font(p.add_run(f"[{n}] {text}" + ("" if url in text else f" {url}")), 8.5, color=INK2)
+            p.paragraph_format.left_indent = Pt(16)
+            p.paragraph_format.first_line_indent = Pt(-16)
+            p.paragraph_format.space_after = Pt(1.5)
+            p.paragraph_format.line_spacing = 1.0
+
     def save(self, path):
         self.doc.save(str(path))
         return path

@@ -44,8 +44,16 @@ OUT = ROOT / "report"
 SKILL = ROOT / "skill" / "screening-report" / "SKILL.md"
 
 API_URL = "https://api.upstage.ai/v1/chat/completions"
-MODEL = "solar-pro-4"
-MAX_TOKENS = 1800
+# 모델과 추론 수준은 환경 변수로 바꿀 수 있다(교수님이 solar-pro-4 / solar-mini-4-5 와 reasoning 수준을
+# 바꿔 가며 재현하므로). 공식 문서: 두 모델 모두 컨텍스트 512K·최대 출력 128K, reasoning_effort 는
+# none·minimal(끔) / low·medium·high·xhigh·max(켬)이고 생략하면 꺼진다. 추론 토큰은 max_tokens 에
+# 포함되므로 추론을 켜면 max_tokens 를 크게 잡아야 한다(작으면 본문이 비고 finish_reason=length).
+MODEL = os.environ.get("SOLAR_MODEL", "solar-pro-4").strip()
+REASONING = os.environ.get("SOLAR_REASONING", "high").strip().lower()  # 테스트로 고정한 수준(SKILL.md). 끄려면 none
+REASONING_ON = REASONING in {"low", "medium", "high", "xhigh", "max"}
+MAX_TOKENS = int(os.environ.get("SOLAR_MAX_TOKENS", "0") or 0) or (32000 if REASONING_ON else 1800)
+HTTP_TIMEOUT = 900 if REASONING_ON else 180
+LAST_USAGE = {}
 # Upstage 는 frequency_penalty 기본값이 0 이 아니다. 보고서는 용어를 일관되게 반복해야 하므로 0 으로 고정한다.
 FREQUENCY_PENALTY = 0.0
 TEMPERATURE = 0.2
@@ -54,6 +62,42 @@ TEMPERATURE = 0.2
 # ---------------------------------------------------------------- 읽기 도우미
 def jread(path: Path):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+# 참고문헌: 방법 설명을 본문에 길게 쓰는 대신 [번호] 로 인용해 본문을 줄인다(분량에는 참고문헌도 포함).
+# 번호는 experiment/references.json 의 순서이고, 조판할 때 실제 인용된 것만 첫 인용 순서로 다시 매긴다.
+REFS = (json.loads((EXP / "references.json").read_text(encoding="utf-8"))["참고문헌"]
+        if (EXP / "references.json").exists() else [])
+REF_NO = {r["key"]: i + 1 for i, r in enumerate(REFS)}
+CITE_RE = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
+# 절마다 인용해도 되는 문헌과, 최소 몇 번은 인용해야 하는지(설명을 인용으로 대신했는지 점검)
+SECTION_REFS = {
+    "1.": ["opentargets", "kwak2010", "crizotinib_sbdd", "chembl"],
+    "2.": ["rdkit", "lipinski", "bemis", "esol", "dmpnn", "chemprop", "ecfp", "sklearn", "admetai",
+           "open3dalign", "gnina", "reinvent4"],
+    "3.": ["chembl", "zinc20", "lipinski"],
+    "4.": ["dmpnn", "chemprop", "ecfp", "sklearn", "esol", "admetai", "pains", "brenk"],
+    "5.": ["gnina", "open3dalign", "crizotinib_sbdd"],
+    "6.": ["reinvent4", "zinc20", "qed", "pains", "brenk", "ecfp", "dmpnn", "chembl"],
+    "7.": ["bemis", "open3dalign", "qed", "pains", "brenk"],
+}
+MIN_CITES = {"1.": 2, "2.": 3, "3.": 2, "4.": 2, "5.": 2, "6.": 3, "7.": 1}
+
+
+def cite(*keys):
+    """표 안에 넣는 인용 표기. 예: cite('dmpnn','chemprop') -> '[8,9]'"""
+    nums = [REF_NO[k] for k in keys if k in REF_NO]
+    return "[" + ",".join(map(str, nums)) + "]" if nums else ""
+
+
+def ref_table(heading):
+    """이 절에서 인용할 수 있는 문헌 번호표(모델에게 준다)."""
+    keys = SECTION_REFS.get(heading[:2], [])
+    if not keys or not REFS:
+        return ""
+    lines = [f"[{REF_NO[k]}] {REFS[REF_NO[k]-1]['용도']}" for k in keys if k in REF_NO]
+    return ("\n\n=== 참고문헌 번호표 (이 절에서 인용할 수 있는 것만) ===\n" + "\n".join(lines) +
+            "\n(번호표에 없는 번호는 쓰지 않는다. 저자·연도·제목은 본문에 쓰지 않는다.)")
 
 
 def cread(path: Path) -> list[dict]:
@@ -327,23 +371,37 @@ for _h, _b, _figs, _t in SECTIONS:
 
 
 def call_solar(key, system, user, retries=4):
-    body = json.dumps({
+    payload = {
         "model": MODEL,
         "messages": [{"role": "system", "content": system},
                      {"role": "user", "content": user}],
         "max_tokens": MAX_TOKENS,
         "temperature": TEMPERATURE,
         "frequency_penalty": FREQUENCY_PENALTY,
-    }).encode("utf-8")
+    }
+    if REASONING:
+        payload["reasoning_effort"] = REASONING
+    body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
         API_URL, data=body,
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     last = None
     for i in range(retries):
         try:
-            with urllib.request.urlopen(req, timeout=180) as r:
+            with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT) as r:
                 d = json.loads(r.read().decode("utf-8"))
-            return d["choices"][0]["message"]["content"].strip(), d.get("model", MODEL)
+            ch = d["choices"][0]
+            u = d.get("usage", {}) or {}
+            LAST_USAGE.update({
+                "finish_reason": ch.get("finish_reason"),
+                "completion_tokens": u.get("completion_tokens"),
+                "reasoning_tokens": (u.get("completion_tokens_details") or {}).get("reasoning_tokens"),
+                "prompt_tokens": u.get("prompt_tokens")})
+            content = (ch.get("message") or {}).get("content")
+            if not content:                      # 추론이 토큰을 다 써서 본문이 빈 경우
+                raise RuntimeError(f"본문이 비었다 (finish_reason={ch.get('finish_reason')}, "
+                                   f"max_tokens={MAX_TOKENS}). SOLAR_MAX_TOKENS 를 늘린다")
+            return content.strip(), d.get("model", MODEL)
         except urllib.error.HTTPError as e:
             last = f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:300]}"
         except Exception as e:  # noqa: BLE001
@@ -443,6 +501,16 @@ def ungrounded(text, facts):
 
 def find_problems(text, facts="", heading=""):
     probs = []
+    raw = text
+    text = CITE_RE.sub("", text)          # [8,9] 같은 인용 표기는 숫자 점검에서 뺀다
+    allowed = {REF_NO[k] for k in SECTION_REFS.get(heading[:2], []) if k in REF_NO}
+    used = [int(n) for g in CITE_RE.findall(raw) for n in re.split(r"[,\s]+", g) if n]
+    for n in sorted({u for u in used if allowed and u not in allowed}):
+        probs.append(f"[{n}] 은 이 절에서 인용할 수 있는 문헌이 아니다. 번호표의 번호만 쓴다")
+    need = MIN_CITES.get(heading[:2], 0)
+    if REFS and need and len(set(used)) < need:
+        probs.append(f"참고문헌 인용이 {len(set(used))}개뿐이다. 모델·데이터·방법의 설명을 번호표의 [번호] 인용으로 "
+                     f"대신해 {need}개 이상 인용하고 그만큼 설명을 줄인다")
     if facts:
         for t in ungrounded(text, facts):
             probs.append(f"수치 '{t}' 는 사실 묶음에 없다. 사실 묶음에 있는 값만 쓴다")
@@ -490,7 +558,7 @@ def generate():
     sections, log = [], []
     model_name = MODEL
     for heading, budget, figures, tables in SECTIONS:
-        system = system_head + f"=== 사실 묶음 ===\n{facts_for(heading, fact_blocks)}"
+        system = system_head + f"=== 사실 묶음 ===\n{facts_for(heading, fact_blocks)}" + ref_table(heading)
         print(f"  [Solar] {heading} (상한 {budget}자) "
               f"· 사실 {len(facts_for(heading, fact_blocks)):,}자")
         user = (
@@ -500,6 +568,8 @@ def generate():
             f"표 {tables or '없음'} 가 함께 배치된다. "
             "본문에서 그림을 가리킬 때는 위에 적힌 번호만 쓰고, 다른 절의 그림 번호는 쓰지 않는다. "
             "그림·표가 이미 보여 주는 수를 본문에 반복하지 않는다.\n"
+            "- 모델·데이터·방법을 처음 언급할 때 '참고문헌 번호표' 의 [번호] 로 인용하고, 그 방법의 원리·정의 설명은 "
+            "인용으로 대신해 쓰지 않는다(본문을 줄이기 위해서다).\n"
             "- 제목 줄을 다시 쓰지 않는다. 본문만 출력한다."
         )
         text, model_name = call_solar(api, system, user)
@@ -588,6 +658,7 @@ def generate():
     total = sum(l["chars"] for l in log)
     (OUT / "generation_log.json").write_text(json.dumps({
         "작성_모델_요청": MODEL, "작성_모델_응답": model_name,
+        "reasoning_effort": REASONING or "(생략=꺼짐)", "max_tokens": MAX_TOKENS,
         "생성일": date.today().isoformat(),
         "temperature": TEMPERATURE, "frequency_penalty": FREQUENCY_PENALTY,
         "절별_글자수": log, "본문_총_글자수": total,
@@ -618,17 +689,17 @@ def table_data(kind):
         ev = jread(EXP / "target_evidence.json")
         rows = [
             {"항목": "질병", "내용": ev["질병"]["이름"], "근거": ev["질병"]["Open_Targets_URL"]},
-            {"항목": "하위유형", "내용": ev["질병"]["하위유형"],
+            {"항목": "하위유형", "내용": f"{ev['질병']['하위유형']} {cite('kwak2010')}",
              "근거": ev["연관_근거"]["Open_Targets_연관_URL"]},
             {"항목": "타겟 단백질", "내용": f"{ev['타겟']['기호']} ({ev['타겟']['이름']})",
              "근거": ev["타겟"]["UniProt_URL"]},
             {"항목": "연관 점수", "내용": f"{ev['연관_근거']['Open_Targets_종합점수']:.3f} "
                                   f"(clinical {ev['연관_근거']['근거유형별_점수'].get('clinical','-')})",
-             "근거": "Open Targets Platform"},
-            {"항목": "조절 방향", "내용": ev["타겟"]["조절_방향"], "근거": ev["타겟"]["ChEMBL_URL"]},
+             "근거": f"Open Targets Platform {cite('opentargets')}"},
+            {"항목": "조절 방향", "내용": ev["타겟"]["조절_방향"], "근거": f"{ev['타겟']['ChEMBL_URL']} {cite('chembl')}"},
             {"항목": "구조", "내용": f"PDB {ev['구조']['PDB_ID']} · {ev['구조']['실험법']} "
                                f"{ev['구조']['분해능_A']}Å · {ev['구조']['wild_type_여부']}",
-             "근거": ev["구조"]["PDB_URL"]},
+             "근거": f"{ev['구조']['PDB_URL']} {cite('crizotinib_sbdd')}"},
             {"항목": "공결정 리간드", "내용": f"{ev['구조']['공결정_리간드_ID']} "
                                     f"({ev['구조']['공결정_리간드_이름'][:40]}…)",
              "근거": ev["구조"]["PDB_URL"]},
@@ -694,6 +765,15 @@ def table_data(kind):
             if gen else None,
         ]
         rows = [r for r in rows if r]
+        MODEL_CITES = [("RDKit", ("rdkit", "lipinski", "bemis")), ("MLP", ("esol", "sklearn")),
+                       ("D-MPNN", ("dmpnn", "chemprop")), ("ECFP4", ("ecfp", "sklearn")),
+                       ("ADMET-AI", ("admetai",)), ("GNINA", ("gnina",)),
+                       ("Open3DAlign", ("open3dalign",)), ("REINVENT4", ("reinvent4",))]
+        for r in rows:
+            for key, refs in MODEL_CITES:
+                if key in r["모델"]:
+                    r["모델"] = f"{r['모델']} {cite(*refs)}"
+                    break
         # 열이 너무 많으면 표가 읽히지 않는다. 입력과 출력을 한 칸에 합치고
         # 그 자리에 실측 처리량을 넣는다. 처리량이 모델 배치 순서의 근거이기 때문이다.
         for r in rows:
@@ -800,19 +880,64 @@ def typeset():
 
     doc = jread(OUT / "sections.json")
     if doc is None:
-        sys.exit("report/sections.json 이 없다. 먼저 생성한다.")
+        sys.exit("report/sections.json 이 없다. 먼저 생성한다 (python report/build_report.py --brief 로 작업 지시서를 본다).")
+    # 구조는 코드가 정한다: 절 9개, 절별 그림·표는 SECTIONS 를 따른다. 작성자(모델)가 쓴 것은 본문뿐이다.
+    # 작성자가 그림·표를 빼거나 다른 걸 넣거나 절을 바꿔 써도 여기서 바로잡는다.
+    by_no = {}
+    for s in doc.get("sections", []):
+        m = re.match(r"\s*(\d+)\s*[.)]", s.get("heading", ""))
+        if m:
+            by_no[m.group(1)] = s
+    fixed, miss = [], []
+    for heading, budget, figures, tables in SECTIONS:
+        s = by_no.get(heading[0])
+        body = (s or {}).get("body", "").strip()
+        if len(body) < 80:
+            miss.append(heading)
+        fixed.append({"heading": heading, "body": body, "figures": figures, "tables": tables})
+    if miss:
+        sys.exit("본문이 비었거나 너무 짧은 절: " + ", ".join(miss) +
+                 "\n(sections.json 의 각 절 body 를 채운다. 그림·표는 조판기가 자동으로 넣는다)")
+    doc = {**doc, "sections": fixed}
     figs = jread(FIG / "figure_index.json") or {"그림": []}
     capmap = {Path(f["파일"]).name: f for f in figs["그림"]}
+
+    # 인용 번호: 문서에 나오는 순서(본문 → 그 절의 표)대로 1부터 다시 매기고, 인용된 문헌만 싣는다.
+    tabs = {}
+    order = []
+
+    def scan(txt):
+        for g in CITE_RE.findall(str(txt or "")):
+            for n in re.split(r"[,\s]+", g):
+                if n and 1 <= int(n) <= len(REFS) and int(n) not in order:
+                    order.append(int(n))
+
+    for s in doc["sections"]:
+        scan(s.get("body"))
+        for t in s.get("tables", []):
+            tabs[t] = table_data(t)
+            for r in tabs[t][0]:
+                for v in r.values():
+                    scan(v)
+    newno = {old: i + 1 for i, old in enumerate(order)}
+
+    def ren(txt):
+        def sub(m):
+            nums = sorted({newno[int(n)] for n in re.split(r"[,\s]+", m.group(1))
+                           if n and int(n) in newno})
+            return "[" + ",".join(map(str, nums)) + "]" if nums else ""
+        return CITE_RE.sub(sub, str(txt))
 
     b = Builder()
     b.title(doc["title"], doc.get("subtitle", ""))
     for s in doc["sections"]:
         b.heading(s["heading"])
         if s.get("body"):
-            b.body(s["body"])
+            b.body(ren(s["body"]))
         for t in s.get("tables", []):
-            rows, cols, cap = table_data(t)
+            rows, cols, cap = tabs[t]
             if rows:
+                rows = [{k: ren(v) for k, v in r.items()} for r in rows]
                 if t == "final_structures":
                     b.table(rows, cols, cap, widths=[0.5, 1.2, 1.7, 0.65, 2.25], small=("smiles",))
                 elif t == "final_candidates":
@@ -828,17 +953,69 @@ def typeset():
             items.append((name, meta.get("설명", meta.get("제목", name))))
         if items:
             b.figures(items)
+    if order:
+        b.references([(newno[o], REFS[o - 1]["citation"], REFS[o - 1]["url"]) for o in order])
     path = b.save(OUT / "final.docx")
-    print(f"  -> {path}  (그림 {b.fig_n}개 · 표 {b.tab_n}개)")
+    print(f"  -> {path}  (그림 {b.fig_n}개 · 표 {b.tab_n}개 · 참고문헌 {len(order)}건)")
     return path
+
+
+def brief():
+    """작업 지시서: 절마다 글자 수 상한, 함께 놓일 그림·표 번호, 인용 번호표, 사실 묶음을 출력한다.
+    OpenCode 에서 작성자(모델)가 이 출력만 읽고 sections.json 의 body 를 쓰면 된다."""
+    verify()
+    fb = build_facts()
+    for heading, budget, figures, tables in SECTIONS:
+        print("=" * 70)
+        print(f"## {heading}   (본문 {budget}자 이하)")
+        figs = ", ".join(f"그림 {FIG_NO[f]}({FIG_LABEL[f]})" for f in figures) or "없음"
+        print(f"- 이 절에 조판기가 자동으로 넣는 그림: {figs}")
+        print(f"- 자동으로 넣는 표: {tables or '없음'}  (그림·표를 직접 그리거나 본문에 표를 쓰지 않는다)")
+        print(f"- 본문에서 그림을 가리킬 때는 위 번호만 쓴다")
+        print(ref_table(heading).strip() or "- 이 절은 인용하지 않는다")
+        print("\n[사실 묶음]\n" + facts_for(heading, fb))
+        print()
+
+
+def check():
+    """sections.json 의 본문을 점검한다. 문제를 출력하고, 있으면 종료 코드 1."""
+    doc = jread(OUT / "sections.json")
+    if doc is None:
+        sys.exit("report/sections.json 이 없다.")
+    verify()
+    fb = build_facts()
+    skill = SKILL.read_text(encoding="utf-8")
+    bad, total = 0, 0
+    by_no = {re.match(r"\s*(\d+)", s["heading"]).group(1): s for s in doc["sections"]
+             if re.match(r"\s*(\d+)", s.get("heading", ""))}
+    for heading, budget, figures, tables in SECTIONS:
+        body = by_no.get(heading[0], {}).get("body", "")
+        n = len(re.sub(r"\s", "", body))
+        total += n
+        probs = find_problems(body, facts_for(heading, fb) + skill, heading)
+        if n > budget * 1.1:
+            probs.append(f"본문 {n}자로 상한 {budget}자를 넘는다. 설명을 줄이고 [번호] 인용으로 대신한다")
+        print(f"{heading}: {n}자 / {budget}자" + ("  OK" if not probs else ""))
+        for p in probs:
+            print("   ! " + p)
+        bad += len(probs)
+    print(f"본문 합계 {total:,}자 (공백 제외), 문제 {bad}건")
+    return 1 if bad else 0
 
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--brief", action="store_true", help="작성자용 작업 지시서(절별 상한·그림·인용 번호표·사실)")
+    ap.add_argument("--check", action="store_true", help="sections.json 본문 점검")
     ap.add_argument("--dry", action="store_true", help="API 없이 사실 묶음만 출력")
     ap.add_argument("--typeset-only", action="store_true", help="sections.json 만 조판")
     a = ap.parse_args()
 
+    if a.brief:
+        brief()
+        return
+    if a.check:
+        return check()
     if a.dry:
         verify()
         print(build_facts())

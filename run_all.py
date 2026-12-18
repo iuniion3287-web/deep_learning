@@ -59,6 +59,7 @@ STEPS = [
     ("17", "code/17_confidence_sample.py", "신뢰도 관문 그림용 표본"),
     ("18", "code/18_throughput.py", "계산별 실측 처리량"),
     ("26", "code/26_docking_by_source.py", "도킹 결과·최종 후보를 출처별로 요약"),
+    ("27", "code/27_references.py", "참고문헌 목록을 DOI 로 조회해 만든다 (인터넷 필요)"),
     ("11", "code/11_figures.py", "그림 생성"),
 ]
 
