@@ -13,7 +13,16 @@ description: "ALK 비소세포폐암 가상 스크리닝 보고서(report/final.
 다른 보고서 스킬(예: docx 보고서 작성 스킬)·자체 양식으로 docx 를 만들지 않는다.
 그렇게 하면 `experiment/figures/` 의 그림이 빠지고 내용이 빈약해진다. 아래 5단계를 순서대로 한다.
 
-0. **`report/sections.json` 은 처음에 없다.** 이전 실행 결과는 `report/previous_run/` 에 보관돼 있지만
+0. 환경을 준비한다. 보고서 작성에는 Python 3 와 `python-docx` 만 있으면 된다(계산을 다시 돌리지 않는다). 이미 있으면 건너뛴다.
+   **경로는 항상 저장소 루트 기준 상대 경로로 쓴다. 특정 PC 의 절대 경로(예: `C:\Users\...`)를 쓰지 않는다.**
+
+   ```
+   python -m pip install -r report/requirements.txt
+   ```
+
+   PDF 변환에는 Microsoft Word 또는 LibreOffice 가 필요하다(5단계).
+
+0-1. **`report/sections.json` 은 처음에 없다.** 이전 실행 결과는 `report/previous_run/` 에 보관돼 있지만
    **읽지도, 복사하지도 않는다.** 본문은 이번에 네가 새로 쓴다. 베끼면 재현이 아니다.
 1. 저장소 루트에서 작업 지시서를 본다. 절 9개마다 글자 수 상한, 자동으로 들어가는 그림·표 번호,
    인용 번호표, 사용해도 되는 사실(수치)이 나온다. **여기 나온 수치만 쓴다.**

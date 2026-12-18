@@ -1,0 +1,2 @@
+# 보고서 작성·조판에만 필요한 패키지 (계산 전체를 다시 돌릴 때는 루트의 requirements.txt)
+python-docx
