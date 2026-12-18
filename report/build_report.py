@@ -5,7 +5,7 @@ build_report.py — Solar Pro 4 가 skill/screening-report/SKILL.md 를 읽고 �
 이 스크립트는 문장을 만들지 않는다. 다음만 한다.
   1. experiment/ 의 실제 계산 파일에서 '사실 묶음'을 만든다 (여기 없는 수는 보고서에 못 들어간다)
   2. SKILL.md 를 지침으로 그대로 넣고 Solar Pro 4 에 절 단위로 작성을 요청한다
-  3. 돌아온 문장을 report/sections.json 에 저장하고 report/final.docx 로 조판한다
+  3. 돌아온 문장을 report/sections.json 에 저장하고 report/final.pdf 로 조판한다
 
 문장을 고치고 싶으면 이 파일이 아니라 skill/screening-report/SKILL.md 를 고쳐 다시 실행한다.
 
@@ -874,6 +874,59 @@ def table_data(kind):
 SOURCE_KO = {"REINVENT_RL": "강화학습 생성", "ChEMBL": "ChEMBL", "ZINC": "ZINC"}
 
 
+def to_pdf(docx_path):
+    """docx 를 PDF 로 바꾼다. Word(Windows) → LibreOffice → docx2pdf 순으로 시도한다.
+    성공하면 PDF 경로를, 변환기가 하나도 없으면 None 을 돌려준다."""
+    import shutil
+    import subprocess
+    docx_path = Path(docx_path).resolve()
+    pdf = docx_path.with_suffix(".pdf")
+    if pdf.exists():
+        pdf.unlink()
+    if sys.platform == "win32":                      # Microsoft Word: 쪽 번호·목차가 가장 정확하다
+        ps = ("$w=New-Object -ComObject Word.Application;$w.Visible=$false;"
+              "try{$d=$w.Documents.Open('%s');$d.Repaginate();"
+              "$d.ExportAsFixedFormat('%s',17);$d.Close(0)}finally{$w.Quit()}" % (docx_path, pdf))
+        try:
+            subprocess.run(["powershell", "-NoProfile", "-Command", ps], check=True,
+                           capture_output=True, timeout=300)
+        except Exception:
+            pass
+        if pdf.exists():
+            return pdf
+    for exe in ("soffice", "libreoffice"):           # LibreOffice
+        if shutil.which(exe):
+            try:
+                subprocess.run([exe, "--headless", "--convert-to", "pdf", "--outdir",
+                                str(docx_path.parent), str(docx_path)], check=True,
+                               capture_output=True, timeout=300)
+            except Exception:
+                pass
+            if pdf.exists():
+                return pdf
+    try:                                             # docx2pdf (Word 필요)
+        from docx2pdf import convert
+        convert(str(docx_path), str(pdf))
+    except Exception:
+        pass
+    return pdf if pdf.exists() else None
+
+
+def pdf_pages(pdf):
+    try:
+        import fitz
+        return len(fitz.open(str(pdf)))
+    except Exception:
+        try:
+            from pypdf import PdfReader
+            return len(PdfReader(str(pdf)).pages)
+        except Exception:
+            import re as _re                         # 라이브러리가 없으면 PDF 안의 쪽 객체를 센다
+            data = Path(pdf).read_bytes()
+            n = len(_re.findall(rb"/Type\s*/Page[^s]", data))
+            return n or None
+
+
 def typeset():
     sys.path.insert(0, str(OUT))
     from typeset import Builder  # noqa: PLC0415
@@ -1023,8 +1076,19 @@ def main():
     if not a.typeset_only:
         print("[보고서] Solar Pro 4 로 본문 생성")
         generate()
-    print("[보고서] DOCX 조판")
-    typeset()
+    print("[보고서] 조판")
+    docx = typeset()
+    pdf = to_pdf(docx)
+    if pdf is None:
+        sys.exit("PDF 변환기가 없다. Microsoft Word 또는 LibreOffice(soffice)를 설치한 뒤 "
+                 "python report/build_report.py --typeset-only 를 다시 실행한다. "
+                 f"(조판본 {docx} 는 남겨 두었다)")
+    n = pdf_pages(pdf)
+    if not os.environ.get("KEEP_DOCX"):              # 최종 산출물은 PDF 하나다
+        Path(docx).unlink()
+    print(f"  -> {pdf}" + (f"  ({n}쪽)" if n else ""))
+    if n and n > 20:
+        print("  ! 20쪽을 넘었다. 절별 본문을 줄여 다시 조판한다")
 
 
 if __name__ == "__main__":

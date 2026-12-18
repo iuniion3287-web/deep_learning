@@ -1,6 +1,6 @@
 # 이 저장소에서 작업하는 에이전트에게
 
-이 저장소의 목적은 **ALK 비소세포폐암 가상 스크리닝 보고서(`report/final.docx`)를 `skill/screening-report/SKILL.md` 로 만드는 것**이다.
+이 저장소의 목적은 **ALK 비소세포폐암 가상 스크리닝 보고서(`report/final.pdf`, PDF 하나만 만든다)를 `skill/screening-report/SKILL.md` 로 만드는 것**이다.
 
 ## 보고서 요청을 받으면
 
@@ -20,5 +20,5 @@
 python report/build_report.py --brief        # 작업 지시서를 읽고
 # report/sections.json 의 절별 body 만 쓴다 (형식은 SKILL.md 6단계)
 python report/build_report.py --check        # 문제가 0건이 될 때까지 고친다
-python report/build_report.py --typeset-only # report/final.docx 생성
+python report/build_report.py --typeset-only # report/final.pdf 생성 (docx 는 PDF 로 바뀌고 지워진다)
 ```

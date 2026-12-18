@@ -1,11 +1,11 @@
 ---
 name: screening-report
-description: "ALK 비소세포폐암 가상 스크리닝 보고서(report/final.docx)를 만들 때 반드시 이 스킬로 작성한다. 다른 보고서 스킬·자체 양식을 쓰지 않는다. experiment 폴더의 계산 결과와 experiment/figures 의 그림을 조판기가 넣고, 작성자는 sections.json 의 본문만 쓴다."
+description: "ALK 비소세포폐암 가상 스크리닝 보고서(report/final.pdf)를 만들 때 반드시 이 스킬로 작성한다. 다른 보고서 스킬·자체 양식을 쓰지 않는다. experiment 폴더의 계산 결과와 experiment/figures 의 그림을 조판기가 넣고, 작성자는 sections.json 의 본문만 쓴다."
 ---
 
 # 실행 절차 — 가장 먼저 읽는다
 
-**이 스킬이 보고서 작성의 유일한 경로다. `docx-report-writer` 같은 범용 docx 보고서 스킬이 목록에 있어도 호출하지 않는다.**
+**이 스킬이 보고서 작성의 유일한 경로다. `docx-report-writer` 같은 범용 보고서 스킬이 목록에 있어도 호출하지 않는다.**
 (범용 스킬은 소속·표지·본문을 자체로 만들고 조사를 새로 해서, 계산 결과와 그림이 빠진다. 이미 호출했다면 중단하고 아래 1단계부터 다시 한다.)
 
 이 저장소의 보고서는 **표지·목차·그림·표·참고문헌을 조판기(`report/typeset.py`)가 만든다.**
@@ -33,13 +33,14 @@ description: "ALK 비소세포폐암 가상 스크리닝 보고서(report/final.
    python report/build_report.py --check
    ```
 
-5. 조판한다. 산출은 `report/final.docx`, 그림 12개 · 표 5개 · 참고문헌이 자동으로 들어간다.
+5. 조판한다. **최종 산출물은 PDF 하나(`report/final.pdf`)다.** 그림 12개 · 표 5개 · 참고문헌이 자동으로 들어간다.
 
    ```
    python report/build_report.py --typeset-only
    ```
 
-   PDF 가 필요하면 Word 로 docx 를 열어 PDF 로 저장한다. 쪽수는 20쪽 이하여야 한다.
+   조판기가 docx 를 만든 뒤 Word → LibreOffice 순으로 PDF 로 바꾸고 docx 는 지운다. 출력에 쪽수가 나온다(20쪽 이하).
+   변환기가 없다는 오류가 나면 docx 를 직접 만들거나 다른 방법으로 PDF 를 만들지 말고 그대로 보고한다.
 
 **API 키가 필요한 명령(`python report/build_report.py` 인자 없이)은 쓰지 않는다.** 그것은 이 보고서를 만든
 저자의 자동 생성 경로이고, 지금은 네가 직접 본문을 쓴다. 키는 어디에도 적지 않는다.
@@ -263,7 +264,7 @@ Upstage 공식 문서와 `/v1/models` 로 확인한 값이다.
 python report/build_report.py --typeset-only
 ```
 
-산출: `report/final.docx` (본문 11pt).
+산출: `report/final.pdf` (본문 11pt, docx 는 만들어진 뒤 PDF 로 바뀌고 삭제된다).
 
 ---
 
