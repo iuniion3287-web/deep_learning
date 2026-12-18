@@ -516,11 +516,13 @@ def find_problems(text, facts="", heading=""):
     allowed = {REF_NO[k] for k in SECTION_REFS.get(heading[:2], []) if k in REF_NO}
     used = [int(n) for g in CITE_RE.findall(raw) for n in re.split(r"[,\s]+", g) if n]
     for n in sorted({u for u in used if allowed and u not in allowed}):
-        probs.append(f"[{n}] 은 이 절에서 인용할 수 있는 문헌이 아니다. 번호표의 번호만 쓴다")
+        probs.append(f"[{n}] 은 이 절에서 인용할 수 있는 문헌이 아니다. 이 절에서 쓸 수 있는 번호: "
+                     + ", ".join(f"[{a}]" for a in sorted(allowed)) + " (그 외 번호는 지운다)")
     need = MIN_CITES.get(heading[:2], 0)
     if REFS and need and len(set(used)) < need:
         probs.append(f"참고문헌 인용이 {len(set(used))}개뿐이다. 모델·데이터·방법의 설명을 번호표의 [번호] 인용으로 "
-                     f"대신해 {need}개 이상 인용하고 그만큼 설명을 줄인다")
+                     f"대신해 {need}개 이상 인용하고 그만큼 설명을 줄인다. 이 절에서 쓸 수 있는 번호: "
+                     + ", ".join(f"[{a}]" for a in sorted(allowed)))
     if facts:
         for t in ungrounded(text, facts):
             probs.append(f"수치 '{t}' 는 사실 묶음에 없다. 사실 묶음에 있는 값만 쓴다")
