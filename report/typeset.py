@@ -221,7 +221,7 @@ class Builder:
             self.figure_row(buf)
 
     # ---------- 표 ----------
-    def table(self, rows, cols, caption, limit=14, note=None):
+    def table(self, rows, cols, caption, limit=14, note=None, widths=None, small=()):
         """rows: list[dict], cols: list[(key, 표시이름)]"""
         if not rows:
             self.note(f"[표 자료 없음: {caption}]")
@@ -241,6 +241,7 @@ class Builder:
             c.text = ""
             set_font(c.paragraphs[0].add_run(h), 9.5, bold=True)
             c.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+            c.paragraphs[0].paragraph_format.keep_with_next = True   # 머리글 행이 쪽 끝에 혼자 남지 않게
             shd = OxmlElement("w:shd")
             shd.set(qn("w:fill"), "EDF1F4")
             c._tc.get_or_add_tcPr().append(shd)
@@ -248,8 +249,13 @@ class Builder:
             cells = t.add_row().cells
             for c, k in zip(cells, keys):
                 c.text = ""
-                set_font(c.paragraphs[0].add_run(str(r.get(k, ""))), 9.5)
+                set_font(c.paragraphs[0].add_run(str(r.get(k, ""))), 8 if k in small else 9.5)
                 c.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        if widths:
+            t.autofit = False
+            for row in t.rows:
+                for c, w in zip(row.cells, widths):
+                    c.width = Inches(w)
         _no_split(t, header=True)
         for row in t.rows:
             for c in row.cells:

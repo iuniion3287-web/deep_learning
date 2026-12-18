@@ -594,7 +594,7 @@ def fig_final_structures():
     f = cload("final_candidates.csv")
     if f is None or not len(f):
         return
-    top = f.head(8)
+    top = f.head(10)
     mols, legends = [], []
     for _, r in top.iterrows():
         m = Chem.MolFromSmiles(r.smiles)
@@ -602,13 +602,17 @@ def fig_final_structures():
             continue
         mols.append(m)
         legends.append(f"{r.id}\npIC50 {r.pIC50_pred:.2f} · logS {r.pred_logS:.2f}")
-    img = Draw.MolsToGridImage(mols, legends=legends, molsPerRow=4,
-                               subImgSize=(300, 230), returnPNG=False)
+    from rdkit.Chem.Draw import rdMolDraw2D
+    opts = rdMolDraw2D.MolDrawOptions()
+    opts.legendFontSize = 34          # 보고서에서 줄어들어도 읽히게 라벨을 크게 둔다
+    opts.legendFraction = 0.2
+    img = Draw.MolsToGridImage(mols, legends=legends, molsPerRow=5,
+                               subImgSize=(330, 300), drawOptions=opts, returnPNG=False)
     path = FIG / "fig8_final_structures.png"
     img.save(path)
     INDEX.append({"파일": f"experiment/figures/{path.name}",
                   "제목": "최종 후보 구조",
-                  "설명": "최종 후보 상위 8개의 2D 구조. 괄호 안은 예측 pIC50 과 예측 logS 이며 모두 예측값이다.",
+                  "설명": "최종 후보 10개의 2D 구조. 각 구조 아래의 pIC50 과 logS 는 예측값이다. 후보별 SMILES 는 표 5 에 있다.",
                   "원자료": ["experiment/final_candidates.csv"]})
     print(f"  [그림] {path.name}")
 

@@ -246,6 +246,20 @@ def build_facts() -> str:
     sf = jread(EXP / "structure_features.json")
     if sf:
         parts.append(block("최종 후보의 실제 부분구조 (experiment/structure_features.json)", sf))
+        # 후보별 부분구조를 모델이 직접 세면 틀린다(2위에 없는 피롤리딘을 있다고 쓴 적이 있다).
+        # 집계는 여기서 계산해 사실로 준다.
+        cands = sf.get("ChEMBL_최종후보", [])
+        if cands:
+            from collections import Counter
+            cnt = Counter(s for c in cands for s in set(c.get("확인된_부분구조", [])))
+            top3 = [set(c.get("확인된_부분구조", [])) for c in cands[:3]]
+            parts.append(block("부분구조 집계 (structure_features.json 에서 계산)", {
+                "최종_후보_수": len(cands),
+                "부분구조별_보유_후보_수": dict(cnt.most_common()),
+                "상위3_모두가_공통으로_가진_부분구조": sorted(set.intersection(*top3)) if top3 else [],
+                "후보별_부분구조": {c["id"]: c.get("확인된_부분구조", []) for c in cands},
+                "주의": "'후보 전체' 라고 쓰려면 보유 후보 수가 최종_후보_수와 같아야 한다. 후보별 차이는 쓰지 않고 표 5 로 미룬다.",
+            }))
     pre_m = jread(EXP / "docking_prefilter_meta.json")
     if pre_m:
         parts.append(block("도킹 대상 선별 근거 (experiment/docking_prefilter_meta.json)",
@@ -288,7 +302,7 @@ SECTIONS = [
      # 경로별 통과 수는 그림 8에 있다. 같은 수를 표로 또 싣지 않는다.
      ["fig5_expansion.png", "fig6_chemspace.png", "fig12_sources.png"], []),
     ("7. 최종 후보 구조", 800,
-     ["fig8_final_structures.png", "fig9_shape.png"], ["final_candidates"]),
+     ["fig8_final_structures.png", "fig9_shape.png"], ["final_candidates", "final_structures"]),
     ("8. 한계와 재현 방법", 500, [], []),
 ]
 
@@ -298,9 +312,9 @@ FIG_LABEL = {
     "fig1_funnel.png": "후보 축소 퍼널", "fig2_gnn.png": "활성 모델 성능",
     "fig3_solubility.png": "용해도 모델", "fig4_admet.png": "ADMET 관문",
     "fig10_confidence.png": "신뢰도 관문", "fig11_prefilter.png": "도킹 전 화학 관문",
-    "fig7_docking.png": "도킹 결과", "fig5_expansion.png": "탐색 확장 비교",
+    "fig7_docking.png": "도킹 결과", "fig5_expansion.png": "생성 분자와 ChEMBL 표본 비교",
     "fig6_chemspace.png": "화학 공간 지도", "fig12_sources.png": "세 출처 비교",
-    "fig8_final_structures.png": "최종 후보 2D 구조", "fig9_shape.png": "3D 겹침",
+    "fig8_final_structures.png": "최종 후보 10개의 2D 구조", "fig9_shape.png": "3D 겹침",
 }
 FIG_NO, SECTION_FIGS = {}, {}
 _n = 0
@@ -432,6 +446,9 @@ def find_problems(text, facts="", heading=""):
     if facts:
         for t in ungrounded(text, facts):
             probs.append(f"수치 '{t}' 는 사실 묶음에 없다. 사실 묶음에 있는 값만 쓴다")
+    if heading.startswith("0.") and any(l.strip() and not l.lstrip().startswith("- ")
+                                       for l in text.split("\n")):
+        probs.append("핵심 요약은 줄글이 아니라 모든 줄이 '- ' 로 시작하는 불릿(5개 이하)으로만 쓴다")
     own = SECTION_FIGS.get(heading[:2])
     if heading and own is not None:
         for n in sorted({int(x) for x in re.findall(r"그림 (\d+)", text)} - set(own)):
@@ -636,36 +653,41 @@ def table_data(kind):
         sol = jread(EXP / "solubility_metrics.json")
         gnn = jread(EXP / "alk_gnn_metrics.json")
         act = jread(EXP / "alk_pred_meta.json")
+        sm = jread(EXP / "second_model_metrics.json")
         adm = jread(EXP / "admet_meta.json")
         gen = jread(EXP / "reinvent_generation_meta.json")
         shp = jread(EXP / "shape_meta.json")
         g = gnn["분할별_성능"]["scaffold_balanced"]["D-MPNN_앙상블_3seed"]
         rows = [
-            {"모델": "RDKit 규칙 (Ro5·Bemis-Murcko)", "종류": "규칙", "입력": "SMILES",
+            {"모델": "RDKit 규칙 (Ro5·Bemis-Murcko)", "종류": "수백만 개를 초 단위로 거르는 가장 싼 1차 관문", "입력": "SMILES",
              "출력": "위반 수·골격", "판정": "위반 ≤ 1, 골격당 ≤ 3", "성능": "—",
              "처리량": speed("RDKit")},
-            {"모델": "MLP 회귀 (scikit-learn)", "종류": "딥러닝(얕음)", "입력": "기술자 8개",
+            {"모델": "MLP 회귀 (scikit-learn)", "종류": "기술자 8개로 충분하고 수백만 개를 분 단위로 처리", "입력": "기술자 8개",
              "출력": "예측 logS", "판정": f"logS ≥ {sol['판정_기준'].split('>= ')[-1]}",
              "성능": f"MAE {sol['평가']['MAE_log단위']:.3f} · R² {sol['평가']['R2']:.3f}",
              "처리량": "행렬 연산 (250만 개 2분)"},
-            {"모델": "D-MPNN 앙상블 (Chemprop)", "종류": "그래프 신경망", "입력": "분자 그래프",
+            {"모델": "D-MPNN 앙상블 (Chemprop)", "종류": "구조 그래프에서 활성을 직접 학습. 표현을 배우는 모델", "입력": "분자 그래프",
              "출력": "예측 pIC50", "판정": f"pIC50 ≥ {act['임계값']}",
              "성능": f"RMSE {g['RMSE']:.3f} · R² {g['R2']:.3f} (골격 분할)",
              "처리량": speed("D-MPNN")},
-            {"모델": "ADMET-AI (다중작업)", "종류": "사전학습 추론", "입력": "SMILES",
+            {"모델": "ECFP4 + 부스팅 (scikit-learn)", "종류": "고정 지문 모델. 표현이 달라 D-MPNN 과 합의에 쓰고 강화학습 점수 함수에도 씀",
+             "입력": "지문 2048비트", "출력": "예측 pIC50", "판정": f"pIC50 ≥ {act['임계값']}",
+             "성능": f"RMSE {sm['성능']['ECFP4+부스팅']['RMSE']:.3f} · R² {sm['성능']['ECFP4+부스팅']['R2']:.3f} (골격 분할)",
+             "처리량": "트리 추론 (빠름)"},
+            {"모델": "ADMET-AI (다중작업)", "종류": "독성·흡수 41종을 추가 학습 없이 한 번에 예측", "입력": "SMILES",
              "출력": "41개 엔드포인트", "판정": f"관문 {len(adm['관문_기준'])}개 전부 통과",
              "성능": "사전학습 가중치 (추가 학습 없음)", "처리량": speed("ADMET")},
-            ({"모델": "GNINA (Docker)", "종류": "3D 합성곱 신경망 도킹",
+            ({"모델": "GNINA (Docker)", "종류": "수용체 구조로 결합 자세와 세기를 직접 채점",
               "입력": "수용체 구조 + 리간드 3D", "출력": "affinity·CNNscore",
               "판정": dock_rule(),
               "성능": f"재도킹 RMSD {jread(EXP/'docking_meta.json')['재도킹_검증']['최저_RMSD_A']} Å",
               "처리량": speed("도킹")}
              if (EXP / "docking_meta.json").exists() else None),
-            {"모델": "Open3DAlign (RDKit)", "종류": "3D 정렬", "입력": "3D 좌표",
+            {"모델": "Open3DAlign (RDKit)", "종류": "도킹보다 싼 리간드 기반 3D 비교로 도킹 대상을 좁힘", "입력": "3D 좌표",
              "출력": "부피 겹침", "판정": "순위 보조", "성능": "도킹과 별개의 리간드 기반 지표",
              "처리량": speed("Open3DAlign")}
             if shp else None,
-            {"모델": "REINVENT4 생성 RNN", "종류": "생성 모델", "입력": "없음 / 전이학습 SMILES",
+            {"모델": "REINVENT4 생성 RNN", "종류": "ChEMBL 밖 구조를 만들어 탐색 범위를 넓힘", "입력": "없음 / 전이학습 SMILES",
              "출력": "새 SMILES", "판정": "동일 관문 재적용",
              "성능": f"신규율 {gen['생성_결과']['focused']['신규율_%']:.1f}% (전이학습)",
              "처리량": "생성 전용"}
@@ -676,7 +698,7 @@ def table_data(kind):
         # 그 자리에 실측 처리량을 넣는다. 처리량이 모델 배치 순서의 근거이기 때문이다.
         for r in rows:
             r["입출력"] = f"{r['입력']} → {r['출력']}"
-        return rows, [("모델", "모델"), ("종류", "종류"), ("입출력", "입력 → 출력"),
+        return rows, [("모델", "모델"), ("종류", "선정 이유"), ("입출력", "입력 → 출력"),
                       ("판정", "판정 기준"), ("성능", "성능"), ("처리량", "실측 처리량")], \
             ("사용한 모델과 각각의 판정 기준. 실측 처리량이 배치 순서의 근거다 — "
              "싼 계산을 앞에 두고 비싼 계산을 뒤에 두어야 전체가 감당된다.")
@@ -705,6 +727,20 @@ def table_data(kind):
                      ("logS", "예측 logS"), ("QED", "QED"), ("hERG", "hERG"),
                      ("DILI", "DILI"), ("shape", "3D 겹침")], \
             "최종 후보. 모든 값은 예측값이며 실험 측정값이 아니다. hERG·DILI 는 낮을수록 유리하다."
+
+    if kind == "final_structures":
+        sf = jread(EXP / "structure_features.json") or {}
+        rows = []
+        for r in sf.get("ChEMBL_최종후보", []):
+            warn = r.get("반응성_경고") or []
+            rows.append({"rank": r["순위"], "id": r["id"],
+                         "sub": ", ".join(r.get("확인된_부분구조", [])) or "—",
+                         "warn": ", ".join(warn) if warn else "없음",
+                         "smiles": r["smiles"]})
+        return rows, [("rank", "순위"), ("id", "ID"), ("sub", "확인된 부분구조"),
+                      ("warn", "반응성 경고"), ("smiles", "SMILES")], \
+            ("최종 후보의 구조. 부분구조는 RDKit SMARTS 매칭으로 실제 확인된 것만 적었다 "
+             "(목록에 없는 작용기는 확인하지 않았다는 뜻이다).")
 
     if kind == "docking":
         dm = jread(EXP / "docking_meta.json")
@@ -777,7 +813,12 @@ def typeset():
         for t in s.get("tables", []):
             rows, cols, cap = table_data(t)
             if rows:
-                b.table(rows, cols, cap)
+                if t == "final_structures":
+                    b.table(rows, cols, cap, widths=[0.5, 1.2, 1.7, 0.65, 2.25], small=("smiles",))
+                elif t == "final_candidates":
+                    b.table(rows, cols, cap, widths=[0.5, 1.15, 1.0, 0.65, 0.65, 0.5, 0.5, 0.5, 0.55])
+                else:
+                    b.table(rows, cols, cap)
         # 그림은 한 장씩 쌓지 않고 조판기에 맡긴다. 넓은 그림은 한 줄을 다 쓰고,
         # 나머지는 2장씩 나란히 놓여 쪽수가 준다.
         items = []

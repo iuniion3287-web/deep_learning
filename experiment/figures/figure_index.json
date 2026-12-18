@@ -72,7 +72,7 @@
     {
       "파일": "experiment/figures/fig8_final_structures.png",
       "제목": "최종 후보 구조",
-      "설명": "최종 후보 상위 8개의 2D 구조. 괄호 안은 예측 pIC50 과 예측 logS 이며 모두 예측값이다.",
+      "설명": "최종 후보 10개의 2D 구조. 각 구조 아래의 pIC50 과 logS 는 예측값이다. 후보별 SMILES 는 표 5 에 있다.",
       "원자료": [
         "experiment/final_candidates.csv"
       ]
