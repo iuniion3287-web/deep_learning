@@ -204,7 +204,7 @@ def fig_solubility():
     ax.plot([lo, hi], [lo, hi], ls="--", lw=1, color=C["accent"])
     e = m["평가"]
     ax.set_xlabel("실측 logS (ESOL)"); ax.set_ylabel("예측 logS")
-    ax.set_title(f"(a) 골격 분리 평가셋  n={e['평가']}\nMAE {e['MAE_log단위']} · R² {e['R2']}",
+    ax.set_title(f"(a) 골격 분리 평가셋  n={e['평가']}\nMAE {e['MAE_log단위']:.3f} · R² {e['R2']}",
                  fontsize=9, loc="left")
 
     ax = axes[1]
@@ -220,7 +220,7 @@ def fig_solubility():
     fig.suptitle("용해도 예측 모델(MLP)과 후보 분포", x=0.01, ha="left", fontsize=10)
     save(fig, "fig3_solubility.png", "용해도 예측과 후보 분포",
          "(a) ESOL 평가셋의 실측-예측 산점도. (b) 후보의 예측 logS 분포와 판정 임계선. "
-         f"MAE {e['MAE_log단위']} log 단위이므로 임계선 근처의 판정은 불확실하다.",
+         f"MAE {e['MAE_log단위']:.3f} log 단위이므로 임계선 근처의 판정은 불확실하다.",
          ["experiment/solubility_test_predictions.csv", "experiment/solubility.csv"])
 
 

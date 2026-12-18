@@ -24,7 +24,7 @@
     {
       "파일": "experiment/figures/fig3_solubility.png",
       "제목": "용해도 예측과 후보 분포",
-      "설명": "(a) ESOL 평가셋의 실측-예측 산점도. (b) 후보의 예측 logS 분포와 판정 임계선. MAE 0.5833 log 단위이므로 임계선 근처의 판정은 불확실하다.",
+      "설명": "(a) ESOL 평가셋의 실측-예측 산점도. (b) 후보의 예측 logS 분포와 판정 임계선. MAE 0.583 log 단위이므로 임계선 근처의 판정은 불확실하다.",
       "원자료": [
         "experiment/solubility_test_predictions.csv",
         "experiment/solubility.csv"

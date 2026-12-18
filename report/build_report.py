@@ -302,7 +302,7 @@ def build_facts() -> str:
                 "부분구조별_보유_후보_수": dict(cnt.most_common()),
                 "상위3_모두가_공통으로_가진_부분구조": sorted(set.intersection(*top3)) if top3 else [],
                 "후보별_부분구조": {c["id"]: c.get("확인된_부분구조", []) for c in cands},
-                "주의": "'후보 전체' 라고 쓰려면 보유 후보 수가 최종_후보_수와 같아야 한다. 후보별 차이는 쓰지 않고 표 5 로 미룬다.",
+                "주의": "'후보 전체' 라고 쓰려면 보유 후보 수가 최종_후보_수와 같아야 한다. 후보별 차이는 쓰지 않고 표 4 로 미룬다.",
             }))
     pre_m = jread(EXP / "docking_prefilter_meta.json")
     if pre_m:
@@ -338,11 +338,11 @@ SECTIONS = [
     ("1. 질병과 타겟 선정", 800, [], ["target_evidence"]),
     ("2. 모델 구성과 선정 이유", 550, [], ["model_spec"]),
     ("3. 후보 축소 결과", 600, ["fig1_funnel.png"], []),
-    ("4. 모델 성능과 판정 근거", 1100,
+    ("4. 모델 성능과 판정 근거", 900,
      ["fig2_gnn.png", "fig3_solubility.png", "fig4_admet.png",
       "fig10_confidence.png"], []),
-    ("5. 결합 강도 — GNINA 도킹", 1000, ["fig11_prefilter.png","fig7_docking.png"], ["docking"]),
-    ("6. 탐색 공간 확장 (REINVENT)", 1300,
+    ("5. 결합 강도 — GNINA 도킹", 800, ["fig11_prefilter.png","fig7_docking.png"], []),   # 상위 12개는 그림 7(a)에 있어 표로 또 싣지 않는다
+    ("6. 탐색 공간 확장 (REINVENT)", 1000,
      # 경로별 통과 수는 그림 8에 있다. 같은 수를 표로 또 싣지 않는다.
      ["fig5_expansion.png", "fig6_chemspace.png", "fig12_sources.png"], []),
     ("7. 최종 후보 구조", 800,
@@ -522,6 +522,22 @@ def find_problems(text, facts="", heading=""):
         for n in sorted({int(x) for x in re.findall(r"그림 (\d+)", text)} - set(own)):
             probs.append(f"'그림 {n}' 은 이 절의 그림이 아니다. 이 절의 그림 번호"
                          f"({', '.join(map(str, own)) or '없음'})만 쓴다")
+    if heading.startswith("2.") and "CPU" not in text:
+        probs.append("계산자원 제약이 없다. GPU 없는 CPU 전용 환경이라 처리량을 재고 싼 모델을 앞에 두었다고 "
+                     "한 문장으로 쓴다 (사실 묶음의 측정_환경 값)")
+    if heading.startswith("7."):
+        sf = jread(EXP / "structure_features.json") or {}
+        cands = sf.get("ChEMBL_최종후보", []) if isinstance(sf, dict) else []
+        sets = [set(c.get("확인된_부분구조", [])) for c in cands if isinstance(c, dict)]
+        if sets:
+            allnames = set.union(*sets)
+            common = set.intersection(*sets)
+            for sent in re.split(r"(?<=[.다])\s+", text):
+                if "공통" in sent and "상위" not in sent:
+                    bad = sorted(n for n in allnames if n in sent and n not in common)
+                    if bad:
+                        probs.append(f"'{', '.join(bad)}' 는 최종 후보 {len(sets)}개 모두의 공통 부분구조가 아니다. "
+                                     f"모두의 공통은 {', '.join(sorted(common)) or '없음'} 뿐이다 (부분구조 집계 사실을 그대로 쓴다)")
     for key, vals in REQUIRED.items():
         if heading.startswith(key):
             for v in vals:

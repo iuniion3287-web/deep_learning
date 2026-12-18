@@ -58,8 +58,14 @@ def set_font(run, size=BODY_PT, bold=False, italic=False, color=INK, name=HANGUL
 
 
 def _no_split(table, header=False):
-    """행이 쪽을 가르지 않게 하고(cantSplit), 표가 쪽을 넘기면 머리글 행을 반복한다."""
+    """행이 쪽을 가르지 않게 하고(cantSplit), 표가 쪽을 넘기면 머리글 행을 반복한다.
+    행이 8개 이하인 짧은 표는 통째로 한 쪽에 둔다(첫 행만 앞 쪽에 남는 일을 막는다)."""
+    keep_all = header and len(table.rows) <= 8
     for i, row in enumerate(table.rows):
+        if keep_all and i < len(table.rows) - 1:
+            for c in row.cells:
+                for p in c.paragraphs:
+                    p.paragraph_format.keep_with_next = True
         trPr = row._tr.get_or_add_trPr()
         trPr.append(OxmlElement("w:cantSplit"))
         if header and i == 0:
