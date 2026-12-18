@@ -18,7 +18,7 @@
 
 ```
 python report/build_report.py --brief        # 작업 지시서를 읽고
-# report/sections.json 의 절별 body 만 쓴다 (형식은 SKILL.md 6단계)
+# report/sections/0.md ~ 8.md 에 절마다 본문만 쓴다 (SKILL.md 3단계)
 python report/build_report.py --check        # 문제가 0건이 될 때까지 고친다
 python report/build_report.py --typeset-only # report/final.pdf 생성 (docx 는 PDF 로 바뀌고 지워진다)
 ```

@@ -22,7 +22,7 @@ description: "ALK 비소세포폐암 가상 스크리닝 보고서(report/final.
 
    PDF 변환에는 Microsoft Word 또는 LibreOffice 가 필요하다(5단계).
 
-0-1. **`report/sections.json` 은 처음에 없다.** 이전 실행 결과는 `report/previous_run/` 에 보관돼 있지만
+0-1. **본문 파일은 처음에 없다.** 이전 실행 결과(`report/sections.json`, PDF)는 `report/previous_run/` 에 보관돼 있지만
    **읽지도, 복사하지도 않는다.** 본문은 이번에 네가 새로 쓴다. 베끼면 재현이 아니다.
 1. 저장소 루트에서 작업 지시서를 본다. 절 9개마다 글자 수 상한, 자동으로 들어가는 그림·표 번호,
    인용 번호표, 사용해도 되는 사실(수치)이 나온다. **여기 나온 수치만 쓴다.**
@@ -34,8 +34,8 @@ description: "ALK 비소세포폐암 가상 스크리닝 보고서(report/final.
 2. 이 파일의 2~5단계 규칙(문장·수치·그림·한계)을 따라 **절별 본문만** 쓴다.
    0절은 '- ' 불릿, 나머지는 문단. 그림은 본문에서 "그림 N" 으로 가리키기만 한다
    (그림 파일은 넣지 않는다. 번호는 작업 지시서에 있다).
-3. `report/sections.json` 을 6단계 형식으로 저장한다. 절 9개(0~8)의 `body` 를 모두 채운다.
-   `figures`·`tables` 는 비워도 조판기가 자동으로 채운다.
+3. **절마다 파일 하나씩** `report/sections/0.md` ~ `report/sections/8.md` 에 본문만 쓴다 (총 9개, 파일 하나에 한 절).
+   제목 줄·그림·표는 쓰지 않는다. 9개를 한 번에 쓰지 말고 한 절씩 저장한다(한 번에 길게 쓰면 도구 호출이 깨진다).
 4. 점검한다. 문제가 나오면 그 절만 고쳐 쓰고 다시 점검한다 (최대 3회).
 
    ```
@@ -250,24 +250,17 @@ Upstage 공식 문서와 `/v1/models` 로 확인한 값이다.
 
 ## 6단계 — 산출물
 
-`report/sections.json` 에 아래 형식으로 쓴다. 그런 다음 조판 명령을 실행한다.
+본문은 `report/sections/` 폴더에 **절마다 파일 하나**로 쓴다. 그런 다음 조판 명령을 실행한다.
 
-```json
-{
-  "title": "ALK 비소세포폐암 가상 스크리닝 — 딥러닝 모델 기반 후보 도출",
-  "subtitle": "작성 모델: <실제 모델명> · 생성일: <YYYY-MM-DD>",
-  "sections": [
-    {"heading": "0. 핵심 요약", "body": "- 문장\n- 문장",
-     "figures": [], "tables": []},
-    {"heading": "1. 질병과 타겟 선정", "body": "문단\n\n문단",
-     "figures": [], "tables": ["target_evidence"]}
-  ]
-}
+```
+report/sections/0.md   핵심 요약 ('- ' 불릿)
+report/sections/1.md   질병과 타겟 선정
+ ...                   (2~7)
+report/sections/8.md   한계와 재현 방법
 ```
 
-- `figures` 에는 `figure_index.json` 의 `파일` 값을 그대로 넣는다.
-- `tables` 에는 아래 표 키만 쓴다.
-  `target_evidence` · `model_spec` · `stage_counts` · `docking` · `final_candidates` · `generated_summary`
+- 파일에는 **본문 문장만** 쓴다. 제목 줄, 그림 파일, 표는 쓰지 않는다(그림·표·참고문헌은 조판기가 넣는다).
+- 한 번에 한 파일씩 저장한다. 9개를 하나의 긴 호출로 쓰지 않는다.
 - 표의 내용은 조판기가 실제 CSV/JSON 에서 직접 읽는다. 표 안의 수를 손으로 적지 않는다.
 
 조판 명령:

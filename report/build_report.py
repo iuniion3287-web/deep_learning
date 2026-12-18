@@ -966,13 +966,32 @@ def pdf_pages(pdf):
             return n or None
 
 
+def load_doc():
+    """본문을 읽는다. report/sections/0.md ~ 8.md (절마다 파일 하나)가 있으면 그것을 쓰고,
+    없으면 report/sections.json 을 쓴다. 파일을 절별로 나누면 한 번에 쓰는 양이 작아 도구 호출이 덜 깨진다."""
+    d = OUT / "sections"
+    files = sorted(d.glob("[0-8].md")) if d.is_dir() else []
+    if files:
+        heads = {h[0]: h for h, *_ in SECTIONS}
+        secs = []
+        for f in files:
+            body = f.read_text(encoding="utf-8").strip()
+            body = re.sub(r"^#+\s.*\n+", "", body)          # 제목 줄을 쓴 경우 지운다
+            secs.append({"heading": heads[f.stem], "body": body})
+        return {"title": "ALK 비소세포폐암 가상 스크리닝 — 딥러닝 모델 기반 후보 도출",
+                "subtitle": f"본문 작성 모델: {MODEL} · 생성일 {date.today().isoformat()} · "
+                            f"계산·조판: 저장소 code/ 및 report/typeset.py",
+                "sections": secs}
+    return jread(OUT / "sections.json")
+
+
 def typeset():
     sys.path.insert(0, str(OUT))
     from typeset import Builder  # noqa: PLC0415
 
-    doc = jread(OUT / "sections.json")
+    doc = load_doc()
     if doc is None:
-        sys.exit("report/sections.json 이 없다. 먼저 생성한다 (python report/build_report.py --brief 로 작업 지시서를 본다).")
+        sys.exit("본문이 없다. report/sections/0.md ~ 8.md 를 쓴다 (python report/build_report.py --brief 로 작업 지시서를 본다).")
     # 구조는 코드가 정한다: 절 9개, 절별 그림·표는 SECTIONS 를 따른다. 작성자(모델)가 쓴 것은 본문뿐이다.
     # 작성자가 그림·표를 빼거나 다른 걸 넣거나 절을 바꿔 써도 여기서 바로잡는다.
     by_no = {}
@@ -1071,9 +1090,9 @@ def brief():
 
 def check():
     """sections.json 의 본문을 점검한다. 문제를 출력하고, 있으면 종료 코드 1."""
-    doc = jread(OUT / "sections.json")
+    doc = load_doc()
     if doc is None:
-        sys.exit("report/sections.json 이 없다.")
+        sys.exit("본문이 없다. report/sections/0.md ~ 8.md 를 쓴다.")
     verify()
     fb = build_facts()
     skill = SKILL.read_text(encoding="utf-8")
