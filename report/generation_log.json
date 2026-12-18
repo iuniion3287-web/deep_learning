@@ -7,7 +7,7 @@
   "절별_글자수": [
     {
       "heading": "0. 핵심 요약",
-      "chars": 323,
+      "chars": 392,
       "budget": 400,
       "over_budget": false,
       "줄이기_시도": 0,
@@ -16,7 +16,7 @@
     },
     {
       "heading": "1. 질병과 타겟 선정",
-      "chars": 577,
+      "chars": 722,
       "budget": 800,
       "over_budget": false,
       "줄이기_시도": 0,
@@ -25,7 +25,7 @@
     },
     {
       "heading": "2. 모델 구성과 선정 이유",
-      "chars": 472,
+      "chars": 493,
       "budget": 550,
       "over_budget": false,
       "줄이기_시도": 0,
@@ -34,7 +34,7 @@
     },
     {
       "heading": "3. 후보 축소 결과",
-      "chars": 315,
+      "chars": 245,
       "budget": 600,
       "over_budget": false,
       "줄이기_시도": 0,
@@ -43,25 +43,25 @@
     },
     {
       "heading": "4. 모델 성능과 판정 근거",
-      "chars": 1186,
+      "chars": 1645,
       "budget": 1100,
+      "over_budget": true,
+      "줄이기_시도": 8,
+      "자동점검_수정": 1,
+      "자동점검_남은_문제": []
+    },
+    {
+      "heading": "5. 결합 강도 — GNINA 도킹",
+      "chars": 1194,
+      "budget": 1000,
       "over_budget": true,
       "줄이기_시도": 8,
       "자동점검_수정": 0,
       "자동점검_남은_문제": []
     },
     {
-      "heading": "5. 결합 강도 — GNINA 도킹",
-      "chars": 971,
-      "budget": 1000,
-      "over_budget": false,
-      "줄이기_시도": 6,
-      "자동점검_수정": 0,
-      "자동점검_남은_문제": []
-    },
-    {
       "heading": "6. 탐색 공간 확장 (REINVENT)",
-      "chars": 1565,
+      "chars": 1668,
       "budget": 1300,
       "over_budget": true,
       "줄이기_시도": 8,
@@ -70,7 +70,7 @@
     },
     {
       "heading": "7. 최종 후보 구조",
-      "chars": 441,
+      "chars": 449,
       "budget": 800,
       "over_budget": false,
       "줄이기_시도": 0,
@@ -79,7 +79,7 @@
     },
     {
       "heading": "8. 한계와 재현 방법",
-      "chars": 537,
+      "chars": 554,
       "budget": 500,
       "over_budget": true,
       "줄이기_시도": 8,
@@ -87,7 +87,7 @@
       "자동점검_남은_문제": []
     }
   ],
-  "본문_총_글자수": 6387,
+  "본문_총_글자수": 7362,
   "지침_파일": "skill/screening-report/SKILL.md",
   "검산_통과": true,
   "최종_후보_상위3": [

@@ -133,7 +133,7 @@ def fig_funnel():
     for yy, v, n in zip(y, vals, notes):
         ax.text(v * 1.15, yy, f"{v:,}  ·  {n}", va="center", fontsize=8, color="#333")
     ax.set_xlim(1, max(vals) * 40)
-    ax.set_title("그림 1. 후보 축소 흐름 — 각 단계에서 무엇이 몇 개를 걸렀는가", loc="left")
+    ax.set_title("후보 축소 흐름 — 각 단계에서 무엇이 몇 개를 걸렀는가", loc="left")
     save(fig, "fig1_funnel.png", "후보 축소 흐름(퍼널)",
          "ChEMBL 37 배포 파일 전체를 출발점으로 단계별로 남은 후보 수. 표본이 아니라 "
          "전체를 파싱해 규칙에 걸리는 분자를 실제로 제거했다. 가로축은 로그 눈금이다.",
@@ -182,7 +182,7 @@ def fig_gnn():
     ax.legend(fontsize=8, frameon=False)
     ax.set_title("(b) 분할 방식·모델별 비교", fontsize=9, loc="left")
 
-    fig.suptitle("그림 2. ALK 활성 예측 모델(D-MPNN)의 성능", x=0.01, ha="left", fontsize=10)
+    fig.suptitle("ALK 활성 예측 모델(D-MPNN)의 성능", x=0.01, ha="left", fontsize=10)
     save(fig, "fig2_gnn.png", "ALK 활성 예측 모델 성능",
          "(a) 골격 분할 테스트셋의 실측-예측 산점도. (b) 분할 방식과 모델별 R² 비교. "
          "무작위 분할이 높게 나오는 것은 같은 계열이 학습·테스트에 섞이기 때문이며, "
@@ -217,7 +217,7 @@ def fig_solubility():
     ax.set_ylabel("후보 수")
     ax.set_title(f"(b) 후보 {r['입력_후보']:,}개 → 통과 {r['통과']:,}개", fontsize=9, loc="left")
 
-    fig.suptitle("그림 3. 용해도 예측 모델(MLP)과 후보 분포", x=0.01, ha="left", fontsize=10)
+    fig.suptitle("용해도 예측 모델(MLP)과 후보 분포", x=0.01, ha="left", fontsize=10)
     save(fig, "fig3_solubility.png", "용해도 예측과 후보 분포",
          "(a) ESOL 평가셋의 실측-예측 산점도. (b) 후보의 예측 logS 분포와 판정 임계선. "
          f"MAE {e['MAE_log단위']} log 단위이므로 임계선 근처의 판정은 불확실하다.",
@@ -269,7 +269,7 @@ def fig_admet():
         ax.axis("off")
         ax.set_title("(b) 전 항목 통과 후보 없음", fontsize=9, loc="left")
 
-    fig.suptitle("그림 4. ADMET-AI 안전 관문", x=0.01, ha="left", fontsize=10)
+    fig.suptitle("ADMET-AI 안전 관문", x=0.01, ha="left", fontsize=10)
     save(fig, "fig4_admet.png", "ADMET 관문 통과율과 후보별 값",
          "(a) 엔드포인트별 통과율. 색은 값이 큰 쪽이 해로운지 이로운지를 나타낸다. "
          "(b) 전 항목을 통과한 후보의 주요 예측값. 초록이 유리한 방향이다.",
@@ -312,7 +312,7 @@ def fig_expansion():
     ax.legend(fontsize=7.5, frameon=False)
     ax.set_title("(b) 예측 활성 분포", fontsize=9, loc="left")
 
-    fig.suptitle("그림 5. 탐색 공간 확장 — 생성 분자와 ChEMBL 표본 비교", x=0.01, ha="left", fontsize=10)
+    fig.suptitle("탐색 공간 확장 — 생성 분자와 ChEMBL 표본 비교", x=0.01, ha="left", fontsize=10)
     save(fig, "fig5_expansion.png", "생성 분자와 ChEMBL 표본의 관문 통과 비교",
          "(a) 같은 세 관문을 통과한 비율. (b) 예측 pIC50 분포. "
          "전이학습 모델이 활성 쪽으로 분포를 옮겼다는 뜻이며, 활성 자체의 증거는 아니다.",
@@ -369,7 +369,7 @@ def fig_chemspace():
     ax.set_xlabel(f"PC1 ({ev[0]*100:.1f}%)")
     ax.set_ylabel(f"PC2 ({ev[1]*100:.1f}%)")
     ax.legend(fontsize=7.5, frameon=False, loc="best")
-    ax.set_title("그림 6. 화학 공간 지도 (ECFP4 → PCA)", loc="left", fontsize=10)
+    ax.set_title("화학 공간 지도 (ECFP4 → PCA)", loc="left", fontsize=10)
     save(fig, "fig6_chemspace.png", "화학 공간 지도",
          "ECFP4 지문을 PCA 로 2차원에 투영했다. 전이학습 생성 분자가 ALK 활성 분자 쪽으로 "
          "모이는지, 사전학습 생성 분자가 ChEMBL 과 다른 영역을 덮는지 확인한다.",
@@ -389,7 +389,7 @@ def fig_shape():
     cb.ax.tick_params(labelsize=7)
     ax.set_xlabel("crizotinib 과의 3D 부피 겹침 (Tanimoto)")
     ax.set_ylabel("예측 pIC50")
-    ax.set_title("그림 9. 공결정 리간드와의 3D 중첩도 vs 예측 활성 (보조 지표)", loc="left", fontsize=10)
+    ax.set_title("공결정 리간드와의 3D 중첩도 vs 예측 활성 (보조 지표)", loc="left", fontsize=10)
     save(fig, "fig9_shape.png", "3D 중첩도와 예측 활성",
          "PDB 2XP2 의 공결정 리간드(crizotinib)에 Open3DAlign 으로 정렬한 뒤의 부피 겹침. "
          "2D 유사도가 낮은데 3D 겹침이 높은 후보는 골격이 다르면서 형태가 닮은 분자다.",
@@ -454,7 +454,7 @@ def fig_docking():
     ax.set_title("(b) 출처별 결합 점수 분포", fontsize=9, loc="left")
 
     sub = f"재도킹 검증 RMSD {rmsd:.2f} Å" if rmsd is not None else "재도킹 검증 실패"
-    fig.suptitle(f"그림 7. GNINA 도킹 결과 (현재 대상 {len(d)}개) — {sub}",
+    fig.suptitle(f"GNINA 도킹 결과 (현재 대상 {len(d)}개) — {sub}",
                  x=0.01, ha="left", fontsize=10)
     save(fig, "fig7_docking.png", "GNINA 도킹 결과",
          "(a) 결합이 강한 상위 12개. 막대 색은 출처다. 붉은 점선은 공결정 리간드 crizotinib 을 "
@@ -498,7 +498,7 @@ def fig_sources():
     ax.set_ylim(0, max(rates) * 1.3)
     ax.set_title("(b) 통과율", fontsize=9, loc="left")
 
-    fig.suptitle("그림 12. 세 출처를 같은 관문으로 비교", x=0.01, y=1.0,
+    fig.suptitle("세 출처를 같은 관문으로 비교", x=0.01, y=1.0,
                  ha="left", fontsize=10)
     save(fig, "fig12_sources.png", "세 출처 비교",
          "ChEMBL 은 논문에 보고된 분자, ZINC 는 구매 가능한 카탈로그, REINVENT 강화학습은 "
@@ -549,7 +549,7 @@ def fig_confidence():
                     fontsize=7.5, va="center", color=C["accent"],
                     arrowprops=dict(arrowstyle="-", lw=0.6, color=C["accent"]))
 
-    fig.suptitle("그림 10. 신뢰도 관문 — 세 seed 의 불일치가 외삽을 가려낸다",
+    fig.suptitle("신뢰도 관문 — 세 seed 의 불일치가 외삽을 가려낸다",
                  x=0.01, y=1.0, ha="left", fontsize=10)
     save(fig, "fig10_confidence.png", "신뢰도 관문",
          f"표본 {len(d):,}개. 학습 데이터의 pIC50 최대값은 {tmax} 이다. 그보다 큰 값을 내는 분자는 "
@@ -579,7 +579,7 @@ def fig_prefilter():
     ax.set_xscale("log")
     ax.set_xlim(100, max(vals) * 4)
     ax.set_xlabel("남은 후보 수 (로그 눈금)")
-    ax.set_title("그림 11. 도킹 전 화학 관문 — 개수가 아니라 기준으로 줄였다",
+    ax.set_title("도킹 전 화학 관문 — 개수가 아니라 기준으로 줄였다",
                  loc="left", fontsize=10)
     cut = m["기준"][-1]["저해제_분포"]
     save(fig, "fig11_prefilter.png", "도킹 전 화학 관문",

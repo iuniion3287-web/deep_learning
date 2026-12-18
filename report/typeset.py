@@ -57,6 +57,19 @@ def set_font(run, size=BODY_PT, bold=False, italic=False, color=INK, name=HANGUL
         rf.set(qn(attr), name)
 
 
+def _no_split(table, header=False):
+    """행이 쪽을 가르지 않게 하고(cantSplit), 표가 쪽을 넘기면 머리글 행을 반복한다."""
+    for i, row in enumerate(table.rows):
+        trPr = row._tr.get_or_add_trPr()
+        trPr.append(OxmlElement("w:cantSplit"))
+        if header and i == 0:
+            trPr.append(OxmlElement("w:tblHeader"))
+        if not header:                      # 그림 표: 그림과 캡션을 같은 쪽에 둔다
+            for c in row.cells:
+                for p in c.paragraphs[:-1]:
+                    p.paragraph_format.keep_with_next = True
+
+
 def _strip_borders(table):
     """표 테두리를 지운다. 그림을 나란히 놓으려고 쓴 표가 표로 보이면 안 된다."""
     from docx.oxml.ns import qn
@@ -153,6 +166,7 @@ class Builder:
         self.doc.add_picture(str(path), width=Inches(width))
         self.doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
         self.doc.paragraphs[-1].paragraph_format.space_after = Pt(2)
+        self.doc.paragraphs[-1].paragraph_format.keep_with_next = True   # 그림과 캡션이 쪽을 가르지 않게
         p = self.doc.add_paragraph()
         set_font(p.add_run(f"그림 {self.fig_n}. {caption}"), CAPTION_PT, color=INK2)
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -185,6 +199,7 @@ class Builder:
             cp.alignment = WD_ALIGN_PARAGRAPH.CENTER
             cp.paragraph_format.space_after = Pt(2)
         _strip_borders(t)
+        _no_split(t)
         tail = self.doc.add_paragraph()
         tail.paragraph_format.space_after = Pt(6)
 
@@ -235,6 +250,7 @@ class Builder:
                 c.text = ""
                 set_font(c.paragraphs[0].add_run(str(r.get(k, ""))), 9.5)
                 c.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        _no_split(t, header=True)
         for row in t.rows:
             for c in row.cells:
                 c.paragraphs[0].paragraph_format.space_after = Pt(1)

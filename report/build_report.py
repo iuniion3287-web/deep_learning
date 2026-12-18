@@ -285,12 +285,31 @@ SECTIONS = [
       "fig10_confidence.png"], []),
     ("5. 결합 강도 — GNINA 도킹", 1000, ["fig11_prefilter.png","fig7_docking.png"], ["docking"]),
     ("6. 탐색 공간 확장 (REINVENT)", 1300,
-     # 경로별 통과 수는 그림 5에 있다. 같은 수를 표로 또 싣지 않는다.
+     # 경로별 통과 수는 그림 8에 있다. 같은 수를 표로 또 싣지 않는다.
      ["fig5_expansion.png", "fig6_chemspace.png", "fig12_sources.png"], []),
     ("7. 최종 후보 구조", 800,
      ["fig8_final_structures.png", "fig9_shape.png"], ["final_candidates"]),
     ("8. 한계와 재현 방법", 500, [], []),
 ]
+
+# 보고서에 찍히는 그림 번호는 조판기가 놓는 순서대로 1부터 붙는다(typeset.py). 모델이 본문에서
+# 그림을 가리킬 때 같은 번호를 쓰도록 여기서 미리 계산해 알려 주고, 어긋나면 점검에서 잡는다.
+FIG_LABEL = {
+    "fig1_funnel.png": "후보 축소 퍼널", "fig2_gnn.png": "활성 모델 성능",
+    "fig3_solubility.png": "용해도 모델", "fig4_admet.png": "ADMET 관문",
+    "fig10_confidence.png": "신뢰도 관문", "fig11_prefilter.png": "도킹 전 화학 관문",
+    "fig7_docking.png": "도킹 결과", "fig5_expansion.png": "탐색 확장 비교",
+    "fig6_chemspace.png": "화학 공간 지도", "fig12_sources.png": "세 출처 비교",
+    "fig8_final_structures.png": "최종 후보 2D 구조", "fig9_shape.png": "3D 겹침",
+}
+FIG_NO, SECTION_FIGS = {}, {}
+_n = 0
+for _h, _b, _figs, _t in SECTIONS:
+    SECTION_FIGS[_h[:2]] = []
+    for _f in _figs:
+        _n += 1
+        FIG_NO[_f] = _n
+        SECTION_FIGS[_h[:2]].append(_n)
 
 
 def call_solar(key, system, user, retries=4):
@@ -329,7 +348,7 @@ ANNOUNCE = re.compile(
 # 지침이 금지했는데도 모델이 되살리는 문장: 학습 하이퍼파라미터·모델 파일명, 지침을 본문에 옮긴 메타 문장.
 # 프롬프트로 여러 번 막아도 남아서 생성 뒤에 문장 단위로 지운다. 결과 수치가 아니라 설정 나열이다.
 DROP_SENTENCE = re.compile(
-    r"본문에 (?:쓰지|적지) 않는다|에폭|배치 크기|\.model|sigma\s*\d|dap 학습|스텝당|"
+    r"본문에 (?:쓰지|적지) 않는다|한 번만 (?:한다|적는다|쓴다)|재현 런|둘을 섞어 쓰지|에폭|배치 크기|\.model|sigma\s*\d|dap 학습|스텝당|"
     r"본문에는 (?:반복|다시|되풀이)|본문에서 (?:반복|되풀이)|숨기지 않는다|"
     r"^이 절은|^이 절에서는|목록에 없는 작용기는 확인하지 않았다")
 _SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
@@ -338,7 +357,7 @@ _SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
 def drop_noise_sentences(para):
     sents = _SENT_SPLIT.split(para)
     kept = [s for s in sents if not DROP_SENTENCE.search(s)]
-    return " ".join(kept) if kept else para    # 문단이 통째로 사라지면 지우지 않는다
+    return " ".join(kept) if kept else None    # 문단 전체가 군더더기면 문단째 지운다
 
 
 def clean(text):
@@ -347,9 +366,13 @@ def clean(text):
     if text.startswith("#"):
         text = "\n".join(l for l in text.splitlines()
                          if not l.strip().startswith("#")).strip()
+    text = text.replace("`", "")
     paras = []
     for para in text.split("\n"):
+        para = re.sub(r"^\s*\d+\.\s+", "- ", para)      # '0. ~' 식 번호 목록은 불릿으로
         para = drop_noise_sentences(para)
+        if para is None:
+            continue
         stripped = ANNOUNCE.sub("", para.lstrip())
         # 문단이 통째로 예고 문장이었다면 지우지 않는다 (내용이 사라진다).
         paras.append(stripped if stripped.strip() else para)
@@ -360,6 +383,8 @@ def clean(text):
 # 되살리거나, 상관·유사도 해석을 거꾸로 쓰는 일이 실제로 있었다. 점검에 걸리면 그 문제만 고쳐 다시 쓰게 한다.
 BAD_GROUPING = re.compile(r"\d,\d{1,2}(?!\d)|\d,\d{4,}")
 BANNED = [
+    (re.compile(r"1\.38"), "−1.38 은 최종 후보 10개의 값이 아니다(생성 경로 5개 후보의 값). 최종 후보 10개의 최고 예측 logS 는 −3.07 이다"),
+    (re.compile(r"생성 분자 5개"), "최종 후보 10개와 별개인 생성 경로 5개 이야기는 쓰지 않는다"),
     (re.compile(r"7,091"), "'7,091' 은 합의 관문 이전 값이라 쓰지 않는다. ADMET 통과 수는 출처별 수와 합 23,194 만 쓴다"),
     (re.compile(r"33시간|39분"), "옛 소요 시간이다. 17~24초와 23,194개 기준 110~155시간, ADMET-AI 약 37분만 쓴다"),
     (re.compile(r"0\.851\s*[은는]?\s*꽤\s*낮"), "테스트셋 상관 0.851 은 높은 값이다. 낮다고 쓰지 않는다"),
@@ -407,6 +432,11 @@ def find_problems(text, facts="", heading=""):
     if facts:
         for t in ungrounded(text, facts):
             probs.append(f"수치 '{t}' 는 사실 묶음에 없다. 사실 묶음에 있는 값만 쓴다")
+    own = SECTION_FIGS.get(heading[:2])
+    if heading and own is not None:
+        for n in sorted({int(x) for x in re.findall(r"그림 (\d+)", text)} - set(own)):
+            probs.append(f"'그림 {n}' 은 이 절의 그림이 아니다. 이 절의 그림 번호"
+                         f"({', '.join(map(str, own)) or '없음'})만 쓴다")
     for key, vals in REQUIRED.items():
         if heading.startswith(key):
             for v in vals:
@@ -449,7 +479,9 @@ def generate():
         user = (
             f"'{heading}' 절의 본문만 쓴다.\n"
             f"- 글자 수 {budget}자 이하. 넘기지 않는다.\n"
-            f"- 이 절에는 그림 {figures or '없음'}, 표 {tables or '없음'} 가 함께 배치된다. "
+            f"- 이 절에는 {', '.join(f'그림 {FIG_NO[f]}({FIG_LABEL[f]})' for f in figures) or '그림 없음'}, "
+            f"표 {tables or '없음'} 가 함께 배치된다. "
+            "본문에서 그림을 가리킬 때는 위에 적힌 번호만 쓰고, 다른 절의 그림 번호는 쓰지 않는다. "
             "그림·표가 이미 보여 주는 수를 본문에 반복하지 않는다.\n"
             "- 제목 줄을 다시 쓰지 않는다. 본문만 출력한다."
         )
@@ -551,6 +583,18 @@ def generate():
 
 
 # ---------------------------------------------------------------- 표 공급
+def dock_rule():
+    """표 2 의 GNINA 판정 칸. key_numbers 의 긴 설명 대신 문턱 값만 짧게 쓴다."""
+    s = (jread(EXP / "key_numbers.json") or {}).get("도킹_관문", "")
+    dm = jread(EXP / "docking_meta.json") or {}
+    m = re.search(r"affinity ≤ (-?[\d.]+) kcal/mol", s)
+    ref = (dm.get("재도킹_검증") or {}).get("crizotinib_affinity")
+    if not m or ref is None:
+        return "—"
+    cut = float(m.group(1))
+    return f"affinity ≤ {cut:.2f} (crizotinib {ref:.2f} 보다 {cut - ref:.1f} 이내)"
+
+
 def table_data(kind):
     """표 내용은 모델이 아니라 이 함수가 실제 파일에서 읽는다."""
     if kind == "target_evidence":
@@ -613,7 +657,7 @@ def table_data(kind):
              "성능": "사전학습 가중치 (추가 학습 없음)", "처리량": speed("ADMET")},
             ({"모델": "GNINA (Docker)", "종류": "3D 합성곱 신경망 도킹",
               "입력": "수용체 구조 + 리간드 3D", "출력": "affinity·CNNscore",
-              "판정": (jread(EXP / "key_numbers.json") or {}).get("도킹_관문", "—"),
+              "판정": dock_rule(),
               "성능": f"재도킹 RMSD {jread(EXP/'docking_meta.json')['재도킹_검증']['최저_RMSD_A']} Å",
               "처리량": speed("도킹")}
              if (EXP / "docking_meta.json").exists() else None),
