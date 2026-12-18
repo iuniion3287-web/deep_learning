@@ -2,7 +2,7 @@ run_type = "sampling"
 device = "cpu"
 
 [parameters]
-model_file = 'C:\\Users\\JSD\\Desktop\\deep-learning\\experiment\\reinvent\\TL_alk_focused.model'
+model_file = '<저장소>\\experiment\\reinvent\\TL_alk_focused.model'
 output_file = "focused_sampled.csv"
 num_smiles = 20000
 unique_molecules = true

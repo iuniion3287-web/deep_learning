@@ -24,6 +24,8 @@
 
 import json
 import subprocess
+import os
+import shutil
 import sys
 
 try:
@@ -46,8 +48,13 @@ EXP = ROOT / "experiment"
 RUN = EXP / "reinvent"
 RUN.mkdir(parents=True, exist_ok=True)
 
-PRIOR = Path(r"C:\Users\JSD\Desktop\딥러닝\reinvent_sampling\reinvent_pubchem.prior")
-REINVENT_EXE = Path(r"C:\Users\JSD\Desktop\딥러닝\.venv\Scripts\reinvent.exe")
+# 경로는 모두 저장소 위치나 현재 Python 환경에서 찾는다 (특정 PC 경로를 쓰지 않는다).
+#   prior  : 환경변수 REINVENT_PRIOR, 없으면 <저장소>/reinvent_sampling/reinvent_pubchem.prior
+#            (REINVENT4 PubChem prior, Zenodo 10.5281/zenodo.15641296 에서 받는다)
+#   실행기 : PATH 의 reinvent, 없으면 현재 Python 과 같은 환경의 reinvent
+PRIOR = Path(os.environ.get("REINVENT_PRIOR", ROOT / "reinvent_sampling" / "reinvent_pubchem.prior"))
+REINVENT_EXE = Path(shutil.which("reinvent") or
+                    Path(sys.executable).parent / ("reinvent.exe" if os.name == "nt" else "reinvent"))
 CHEMBL_GZ = ROOT / "data" / "raw" / "chembl_37_chemreps.txt.gz"
 
 ACTIVE_CUTOFF = 8.0     # pIC50 >= 8.0 (IC50 <= 10 nM) 을 강활성으로 본다

@@ -24,6 +24,8 @@
 import argparse
 import json
 import subprocess
+import os
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -36,9 +38,10 @@ except Exception:
 ROOT = Path(__file__).resolve().parents[1]
 EXP = ROOT / "experiment"
 RUN = EXP / "reinvent"
-VENV = Path(r"C:/Users/JSD/Desktop/딥러닝/.venv/Scripts")
-REINVENT_EXE = VENV / "reinvent.exe"
-PYTHON_EXE = VENV / "python.exe"
+# 특정 PC 경로를 쓰지 않는다: 현재 Python 환경과 PATH 에서 찾는다.
+PYTHON_EXE = Path(sys.executable)
+REINVENT_EXE = Path(shutil.which("reinvent") or
+                    PYTHON_EXE.parent / ("reinvent.exe" if os.name == "nt" else "reinvent"))
 SCORER = ROOT / "code" / "rl_scorer.py"
 
 

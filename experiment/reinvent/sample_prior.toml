@@ -2,7 +2,7 @@ run_type = "sampling"
 device = "cpu"
 
 [parameters]
-model_file = 'C:\\Users\\JSD\\Desktop\\딥러닝\\reinvent_sampling\\reinvent_pubchem.prior'
+model_file = '<저장소>\\reinvent_sampling\\reinvent_pubchem.prior'
 output_file = "prior_sampled.csv"
 num_smiles = 20000
 unique_molecules = true

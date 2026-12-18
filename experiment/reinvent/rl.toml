@@ -5,8 +5,8 @@ tb_logdir = "rl_tb"
 [parameters]
 summary_csv_prefix = "rl_results"
 use_checkpoint = false
-prior_file = "C:/Users/JSD/Desktop/deep-learning/experiment/reinvent/TL_alk_focused.model"
-agent_file = "C:/Users/JSD/Desktop/deep-learning/experiment/reinvent/TL_alk_focused.model"
+prior_file = "<저장소>/experiment/reinvent/TL_alk_focused.model"
+agent_file = "<저장소>/experiment/reinvent/TL_alk_focused.model"
 batch_size = 8
 randomize_smiles = true
 
@@ -30,8 +30,8 @@ type = "geometric_mean"
 [[stage.scoring.component.ExternalProcess.endpoint]]
 name = "ALK 활성 예측 (ECFP4+부스팅)"
 weight = 3
-params.executable = "C:/Users/JSD/Desktop/딥러닝/.venv/Scripts/python.exe"
-params.args = "C:/Users/JSD/Desktop/deep-learning/code/rl_scorer.py"
+params.executable = "<저장소>/.venv/Scripts/python.exe"
+params.args = "<저장소>/code/rl_scorer.py"
 params.property = "predictions"
 transform.type = "sigmoid"
 transform.high = 9.0
