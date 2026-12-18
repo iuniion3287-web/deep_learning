@@ -62,11 +62,11 @@
     {
       "파일": "experiment/figures/fig7_docking.png",
       "제목": "GNINA 도킹 결과",
-      "설명": "(a) 결합이 강한 상위 후보. 붉은 점선은 공결정 리간드 crizotinib 을 같은 조건으로 다시 도킹한 점수이며, 이 설정이 결정 구조를 RMSD 0.46 Å 로 재현했다. (b) ChEMBL 경로와 생성 분자 경로의 점수 분포. 두 경로는 같은 관문을 거쳤다.",
+      "설명": "(a) 결합이 강한 상위 12개. 막대 색은 출처다. 붉은 점선은 공결정 리간드 crizotinib 을 같은 조건으로 다시 도킹한 점수이며, 이 설정이 결정 구조를 RMSD 0.46 Å 로 재현했다. (b) ChEMBL·ZINC·REINVENT 강화학습 세 출처의 점수 분포. 세 출처는 같은 관문을 거쳤다.",
       "원자료": [
         "experiment/docking/docking_results.csv",
-        "experiment/docking_meta.json",
-        "experiment/docking/docking_results_generated.csv"
+        "experiment/docking_shortlist.csv",
+        "experiment/docking_meta.json"
       ]
     },
     {

@@ -397,25 +397,29 @@ def fig_shape():
 
 
 def fig_docking():
+    """현재 도킹 대상 251개를 출처(ChEMBL·ZINC·REINVENT 강화학습)별로 나눠 보여준다.
+    예전 관문에서 도킹한 분자는 섞지 않는다."""
     m = jload("docking_meta.json")
     d = cload("docking/docking_results.csv")
-    if m is None or d is None or not len(d):
+    sl = cload("docking_shortlist.csv")
+    if m is None or d is None or sl is None or not len(d) or "source" not in sl.columns:
         return
     ref = m["재도킹_검증"].get("crizotinib_affinity")
     rmsd = m["재도킹_검증"].get("최저_RMSD_A")
-    gen = cload("docking/docking_results_generated.csv")
+    d = d.assign(id=d["id"].astype(str))
+    sl = sl.assign(id=sl["id"].astype(str))[["id", "source"]]
+    d = d.merge(sl, on="id", how="inner")            # 현재 대상 251개만
+    name = {"REINVENT_RL": "REINVENT 강화학습", "ChEMBL": "ChEMBL", "ZINC": "ZINC"}
+    col = {"REINVENT_RL": C["gen"], "ChEMBL": C["chembl"], "ZINC": C["actives"]}
+    order = ["ChEMBL", "ZINC", "REINVENT_RL"]
 
     fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.4),
                              gridspec_kw={"width_ratios": [1.05, 1]})
 
-    # (a) 상위 후보만 보여준다. 61개를 모두 적으면 이름이 겹쳐 읽을 수 없다.
+    # (a) 상위 후보만 보여준다. 251개를 모두 적으면 이름이 겹쳐 읽을 수 없다.
     ax = axes[0]
-    top_c = d.sort_values("affinity_kcal_per_mol").head(10)
-    rows = [(r.id, r.affinity_kcal_per_mol, C["chembl"]) for _, r in top_c.iterrows()]
-    if gen is not None and len(gen):
-        top_g = gen.sort_values("affinity_kcal_per_mol").head(5)
-        rows += [(r.id, r.affinity_kcal_per_mol, C["gen"]) for _, r in top_g.iterrows()]
-    rows.sort(key=lambda t: t[1])
+    top = d.sort_values("affinity_kcal_per_mol").head(12)
+    rows = [(r.id, r.affinity_kcal_per_mol, col[r.source]) for _, r in top.iterrows()]
     y = np.arange(len(rows))[::-1]
     ax.barh(y, [r[1] for r in rows], color=[r[2] for r in rows], height=0.72)
     for yy, (_, v, _) in zip(y, rows):
@@ -428,35 +432,36 @@ def fig_docking():
     ax.set_yticklabels([r[0] for r in rows], fontsize=7)
     ax.set_xlim(min(r[1] for r in rows) - 1.3, 0)
     ax.set_xlabel("GNINA affinity (kcal/mol) — 낮을수록 선호")
-    ax.set_title("(a) 결합이 강한 순 상위 후보", fontsize=9, loc="left")
-    handles = [Patch(facecolor=C["chembl"], label="ChEMBL 후보"),
-               Patch(facecolor=C["gen"], label="REINVENT 생성")]
-    ax.legend(handles=handles, fontsize=7, loc="lower left", frameon=False)
+    ax.set_title("(a) 결합이 강한 순 상위 12개", fontsize=9, loc="left")
+    handles = [Patch(facecolor=col[k], label=name[k]) for k in order]
+    ax.legend(handles=handles, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.2),
+              ncol=3, frameon=False, handlelength=1.2, columnspacing=1.0)
 
-    # (b) 두 경로의 분포를 겹쳐 본다. 생성 분자가 밀리지 않는지가 핵심이다.
+    # (b) 세 출처의 분포를 겹쳐 본다. 어느 출처가 기준선을 넘는지가 핵심이다.
     ax = axes[1]
-    bins = np.linspace(-9.5, -2.5, 22)
-    ax.hist(d.affinity_kcal_per_mol, bins=bins, color=C["chembl"], alpha=0.75,
-            label=f"ChEMBL (n={len(d)})")
-    if gen is not None and len(gen):
-        ax.hist(gen.affinity_kcal_per_mol, bins=bins, color=C["gen"], alpha=0.75,
-                label=f"REINVENT 생성 (n={len(gen)})")
+    bins = np.linspace(-10, -2.5, 22)
+    for k in order:
+        v = d[d.source == k].affinity_kcal_per_mol
+        if len(v):
+            ax.hist(v, bins=bins, color=col[k], alpha=0.7, label=f"{name[k]} (n={len(v)})")
     if ref is not None:
         ax.axvline(ref, color=C["warn"], lw=1.4, ls="--")
-        ax.text(ref + 0.1, ax.get_ylim()[1] * 0.92, f"crizotinib", color=C["warn"], fontsize=7)
+        ax.text(ref - 0.1, ax.get_ylim()[1] * 0.55, f"crizotinib {ref:.2f}", color=C["warn"],
+                fontsize=7, rotation=90, ha="right", va="center")
     ax.set_xlabel("affinity (kcal/mol)")
-    ax.set_ylabel("후보 수", rotation=0, ha="right", va="center", labelpad=2)
+    ax.set_ylabel("후보 수")
     ax.legend(fontsize=7, frameon=False, loc="upper right")
-    ax.set_title("(b) 두 탐색 경로의 결합 점수 분포", fontsize=9, loc="left")
+    ax.set_title("(b) 출처별 결합 점수 분포", fontsize=9, loc="left")
 
     sub = f"재도킹 검증 RMSD {rmsd:.2f} Å" if rmsd is not None else "재도킹 검증 실패"
-    fig.suptitle(f"그림 7. GNINA 도킹 결과 — {sub}", x=0.01, ha="left", fontsize=10)
+    fig.suptitle(f"그림 7. GNINA 도킹 결과 (현재 대상 {len(d)}개) — {sub}",
+                 x=0.01, ha="left", fontsize=10)
     save(fig, "fig7_docking.png", "GNINA 도킹 결과",
-         "(a) 결합이 강한 상위 후보. 붉은 점선은 공결정 리간드 crizotinib 을 같은 조건으로 "
-         "다시 도킹한 점수이며, 이 설정이 결정 구조를 RMSD 0.46 Å 로 재현했다. "
-         "(b) ChEMBL 경로와 생성 분자 경로의 점수 분포. 두 경로는 같은 관문을 거쳤다.",
-         ["experiment/docking/docking_results.csv", "experiment/docking_meta.json",
-          "experiment/docking/docking_results_generated.csv"])
+         "(a) 결합이 강한 상위 12개. 막대 색은 출처다. 붉은 점선은 공결정 리간드 crizotinib 을 "
+         "같은 조건으로 다시 도킹한 점수이며, 이 설정이 결정 구조를 RMSD 0.46 Å 로 재현했다. "
+         "(b) ChEMBL·ZINC·REINVENT 강화학습 세 출처의 점수 분포. 세 출처는 같은 관문을 거쳤다.",
+         ["experiment/docking/docking_results.csv", "experiment/docking_shortlist.csv",
+          "experiment/docking_meta.json"])
 
 
 def fig_sources():

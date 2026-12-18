@@ -20,7 +20,7 @@ GNINA 가 내는 두 가지 점수는 뜻이 다르다 (W13 18장).
     여기서 실패하면 후보 점수도 믿을 수 없으므로 중단한다.
 
 사전 조건 : Docker Desktop 이 실행 중이고 gnina/gnina 이미지가 받아져 있어야 한다.
-    docker pull gnina/gnina
+    docker pull gnina/gnina:v1.0.1
 """
 
 import json

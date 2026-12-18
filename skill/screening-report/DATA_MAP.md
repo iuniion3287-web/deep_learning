@@ -18,9 +18,17 @@ SKILL.md 가 보고서를 쓸 때 참조하는 파일 목록이다. **여기 없
 | `06_admet.py` | ADMET-AI 로 안전 관문 통과 판정 | `experiment/admet_gate.csv`, `admet_meta.json` |
 | `07_reinvent_expand.py` | REINVENT4 사전학습 샘플링 + ALK 전이학습 | `experiment/reinvent/*_novel.csv`, `reinvent_generation_meta.json` |
 | `08_generated_screen.py` | 생성 분자에 동일 관문 적용 | `experiment/generated_screen.csv`, `generated_screen_meta.json` |
-| `09_shape_similarity.py` | crizotinib 과 3D 중첩 (도킹 대체) | `experiment/shape_similarity.csv`, `shape_meta.json` |
+| `09_shape_similarity.py` | crizotinib 과 3D 형태 겹침 (도킹 전 거르개·보조 지표) | `experiment/shape_similarity.csv`, `shape_meta.json` |
 | `10_final_selection.py` | 최종 후보 선정 + 검산표 | `experiment/final_candidates.csv`, `key_numbers.json` |
 | `11_figures.py` | 그림 생성 | `experiment/figures/*.png`, `figure_index.json` |
+| `12_prepare_docking.py`, `13_docking_gnina.py` | 수용체·리간드 준비, GNINA 도킹(Docker) | `experiment/docking/`, `docking_meta.json` |
+| `14_ranking_metrics.py`, `15_generated_admet_dock.py` | 활성 모델 순위 성능, 생성 분자의 ADMET·도킹 | `alk_gnn_ranking_metrics.json`, `generated_admet_dock_meta.json` |
+| `02b`·`04b`·`05b`·`06` | 전체 290만 개 파싱·용해도·활성 예측·ADMET | `full_screen_meta.json`, `solubility_full_meta.json`, `alk_pred_meta.json` |
+| `16_structure_features.py`, `17`·`18` | 부분구조 검증, 신뢰도 표본, 실측 처리량 | `structure_features.json`, `confidence_sample.csv`, `throughput.json` |
+| `19`·`20` | 두 번째 활성 모델(ECFP4+부스팅)과 합의 관문 | `second_model_metrics.json`, `consensus_meta.json` |
+| `21`·`22` | ChEMBL 밖 ZINC20 라이브러리 수집·스크리닝 | `zinc_screen_meta.json`, `zinc_activity_meta.json` |
+| `23`·`24`·`25` | REINVENT 강화학습, 생성 분자 스크리닝, 세 출처 통합 | `reinvent_rl_meta.json`, `rl_screen_meta.json`, `merged_sources_meta.json` |
+| `26_docking_by_source.py` | 도킹 결과·최종 후보를 출처별로 요약 | `experiment/docking_by_source.json` |
 
 전 과정 재실행: `python run_all.py`
 
@@ -55,7 +63,7 @@ SKILL.md 가 보고서를 쓸 때 참조하는 파일 목록이다. **여기 없
 `admet_meta.json` · `shape_meta.json` · `reinvent_generation_meta.json` ·
 `generated_screen_meta.json`
 
-각 JSON 에는 `한계` 항목이 있다. 보고서 7절은 이 문장들을 근거로 쓴다.
+각 JSON 에는 `한계` 항목이 있다. 보고서 8절의 한계는 이 문장들을 근거로 쓴다.
 
 ### 그림 (`experiment/figures/`)
 `figure_index.json` 에 그림별 `파일 / 제목 / 설명 / 원자료` 가 들어 있다.
@@ -121,16 +129,22 @@ SKILL.md 가 보고서를 쓸 때 참조하는 파일 목록이다. **여기 없
 이었다. 그래서 학습 범위 상한과 표준편차 상한을 함께 요구한다. 관문 통과는 "활성이 있다"가
 아니라 "모델이 아는 영역 안에서 높게 보았다"는 뜻이다.
 
+## 출처별 도킹 결과 (`experiment/docking_by_source.json`)
+
+`docking_meta.json > 최저_affinity` 는 출처를 구분하지 않은 전체 최저값이다. ChEMBL·ZINC·REINVENT_RL 각각의 최고 affinity,
+crizotinib 기준선보다 강한 분자의 수, 최종 후보 10개의 출처 구성은 이 파일에 있다. **'출처별 최고' 는 이 파일에서만 읽는다.**
+`docking_meta.json > 결과 > 그동안_도킹한_분자_총수` 는 이전 관문의 분자를 포함한 누적 수이므로 보고서에 쓰지 않는다.
+
 ## 도킹 대상을 고른 근거
 
 `experiment/docking_prefilter_meta.json` 에 기준 네 가지와 각각의 이유, 단계별 생존 수가 있다.
 
-- `왜_좁히는가` : GNINA 실측 17초/분자. ADMET 통과분 전부를 도킹하면 약 33시간.
+- `왜_좁히는가` : GNINA 실측 17~24초/분자. ADMET 통과분 23,194개를 전부 도킹하면 약 110~155시간.
 - `왜_개수로_자르지_않는가` : 순서를 매기는 활성 모델의 골격 분할 R2 가 0.264 라
   상위 몇 개만 남길 만큼 정밀하지 않다.
 - `기준` : hERG/DILI 강화, QED, 골격당 1개, crizotinib 과의 3D 형태 겹침.
-  마지막 문턱은 **실제 ALK 저해제(pIC50 >= 8.0) 400개를 같은 방법으로 겹쳐 본 분포**에서
-  가져왔다. `분위수를_올린_이유` 에 중앙값 대신 75분위를 쓴 이유(계산 시간)가 적혀 있다.
+  마지막 문턱은 **실제 ALK 저해제(pIC50 >= 8.0) 399개를 같은 방법으로 겹쳐 본 분포**에서
+  가져왔다. `분위수를_올린_이유` 에 중앙값 대신 95분위를 쓴 이유(계산 시간)가 적혀 있다.
   이 사실을 숨기고 "데이터에서 정한 값" 이라고만 쓰면 안 된다.
 
 ### 각 모델의 실측 처리량 (자원 제약 서술에 쓸 것)
@@ -140,9 +154,9 @@ SKILL.md 가 보고서를 쓸 때 참조하는 파일 목록이다. **여기 없
 | RDKit 파싱 + 기술자 | 790 mol/s (1코어) | 290만 개 24분 (3프로세스) |
 | 용해도 MLP | 행렬 연산 | 250만 개 2분 |
 | D-MPNN 3-seed 앙상블 | 232 mol/s | 85만 개 61분 |
-| ADMET-AI | 40 mol/s | 9.3만 개 39분 |
+| ADMET-AI | 42 mol/s | 9.3만 개 약 37분 |
 | 3D 형태 겹침 | 6.5 mol/s | 1,595개 75분 |
-| **GNINA 도킹** | **0.06 mol/s (17초/개)** | **7,091개 33시간** |
+| **GNINA 도킹** | **0.04~0.06 mol/s (17~24초/개)** | **ADMET 통과 23,194개 110~155시간** |
 
 싼 것을 앞에, 비싼 것을 뒤에 둔 근거가 이 표다. 보고서에서 "자원 제약" 을 말할 때는
 막연히 쓰지 말고 이 숫자를 인용한다.

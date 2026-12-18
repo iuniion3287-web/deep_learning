@@ -1,75 +1,93 @@
 {
   "작성_모델_요청": "solar-pro-4",
   "작성_모델_응답": "solar-pro4-260806",
-  "생성일": "2026-12-16",
+  "생성일": "2026-12-18",
   "temperature": 0.2,
   "frequency_penalty": 0.0,
   "절별_글자수": [
     {
       "heading": "0. 핵심 요약",
-      "chars": 341,
-      "budget": 500,
+      "chars": 323,
+      "budget": 400,
       "over_budget": false,
-      "줄이기_시도": 0
+      "줄이기_시도": 0,
+      "자동점검_수정": 0,
+      "자동점검_남은_문제": []
     },
     {
       "heading": "1. 질병과 타겟 선정",
-      "chars": 758,
-      "budget": 900,
+      "chars": 577,
+      "budget": 800,
       "over_budget": false,
-      "줄이기_시도": 0
+      "줄이기_시도": 0,
+      "자동점검_수정": 0,
+      "자동점검_남은_문제": []
     },
     {
       "heading": "2. 모델 구성과 선정 이유",
-      "chars": 561,
-      "budget": 750,
+      "chars": 472,
+      "budget": 550,
       "over_budget": false,
-      "줄이기_시도": 0
+      "줄이기_시도": 0,
+      "자동점검_수정": 0,
+      "자동점검_남은_문제": []
     },
     {
       "heading": "3. 후보 축소 결과",
-      "chars": 629,
-      "budget": 700,
+      "chars": 315,
+      "budget": 600,
       "over_budget": false,
-      "줄이기_시도": 0
+      "줄이기_시도": 0,
+      "자동점검_수정": 0,
+      "자동점검_남은_문제": []
     },
     {
       "heading": "4. 모델 성능과 판정 근거",
-      "chars": 1249,
-      "budget": 1200,
+      "chars": 1186,
+      "budget": 1100,
       "over_budget": true,
-      "줄이기_시도": 5
+      "줄이기_시도": 8,
+      "자동점검_수정": 0,
+      "자동점검_남은_문제": []
     },
     {
       "heading": "5. 결합 강도 — GNINA 도킹",
-      "chars": 1988,
-      "budget": 1300,
-      "over_budget": true,
-      "줄이기_시도": 5
+      "chars": 971,
+      "budget": 1000,
+      "over_budget": false,
+      "줄이기_시도": 6,
+      "자동점검_수정": 0,
+      "자동점검_남은_문제": []
     },
     {
       "heading": "6. 탐색 공간 확장 (REINVENT)",
-      "chars": 1990,
-      "budget": 1700,
+      "chars": 1565,
+      "budget": 1300,
       "over_budget": true,
-      "줄이기_시도": 5
+      "줄이기_시도": 8,
+      "자동점검_수정": 0,
+      "자동점검_남은_문제": []
     },
     {
       "heading": "7. 최종 후보 구조",
-      "chars": 803,
-      "budget": 1100,
+      "chars": 441,
+      "budget": 800,
       "over_budget": false,
-      "줄이기_시도": 0
+      "줄이기_시도": 0,
+      "자동점검_수정": 0,
+      "자동점검_남은_문제": []
     },
     {
       "heading": "8. 한계와 재현 방법",
-      "chars": 429,
-      "budget": 600,
-      "over_budget": false,
-      "줄이기_시도": 0
+      "chars": 537,
+      "budget": 500,
+      "over_budget": true,
+      "줄이기_시도": 8,
+      "자동점검_수정": 0,
+      "자동점검_남은_문제": []
     }
   ],
-  "본문_총_글자수": 8748,
+  "본문_총_글자수": 6387,
   "지침_파일": "skill/screening-report/SKILL.md",
   "검산_통과": true,
   "최종_후보_상위3": [

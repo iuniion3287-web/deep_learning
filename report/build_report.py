@@ -109,7 +109,8 @@ def verify() -> dict:
     if not key["재현_검산_강의배포본"].get("일치"):
         problems.append("강의 배포본 재현 검산 불일치 (screen_meta.json 재현_런 확인)")
     for name in ["target_evidence.json", "screen_meta.json", "solubility_metrics.json",
-                 "alk_gnn_metrics.json", "alk_pred_meta.json", "admet_meta.json"]:
+                 "alk_gnn_metrics.json", "alk_pred_meta.json", "admet_meta.json",
+                 "docking_by_source.json"]:
         if not (EXP / name).exists():
             problems.append(f"필수 파일 없음: experiment/{name}")
     if not (FIG / "figure_index.json").exists():
@@ -145,11 +146,11 @@ SECTION_FACTS = {
            "ChEMBL 밖 라이브러리", "세 출처", "규칙 기반 필터"],
     "4.": ["활성 모델 성능", "활성 모델 순위", "두 번째 활성 모델", "합의 관문",
            "ADMET 관문", "용해도 모델", "세 출처"],
-    "5.": ["GNINA 도킹", "도킹 대상 선별", "처리량", "활성 모델 순위"],
+    "5.": ["GNINA 도킹", "도킹 대상 선별", "처리량", "활성 모델 순위", "출처별 도킹"],
     "6.": ["REINVENT", "강화학습", "생성 분자", "ChEMBL 밖 라이브러리", "세 출처"],
     "7.": ["최종 후보", "생성 분자 최종", "부분구조", "검산용"],
     "8.": ["검산용", "활성 예측 적용", "GNINA 도킹", "ChEMBL 밖 라이브러리",
-           "도킹 대상 선별", "합의 관문"],
+           "도킹 대상 선별", "합의 관문", "출처별 도킹"],
 }
 
 
@@ -252,6 +253,9 @@ def build_facts() -> str:
     dock_m = jread(EXP / "docking_meta.json")
     if dock_m:
         parts.append(block("GNINA 도킹 (experiment/docking_meta.json)", dock_m))
+    dbs = jread(EXP / "docking_by_source.json")
+    if dbs:
+        parts.append(block("출처별 도킹 결과와 최종 후보 구성 (experiment/docking_by_source.json)", dbs))
     gad = jread(EXP / "generated_admet_dock_meta.json")
     if gad:
         parts.append(block("생성 분자에 같은 관문 적용 "
@@ -272,20 +276,20 @@ def build_facts() -> str:
 
 # ---------------------------------------------------------------- Solar 호출
 SECTIONS = [
-    ("0. 핵심 요약", 500, [], []),
-    ("1. 질병과 타겟 선정", 900, [], ["target_evidence"]),
-    ("2. 모델 구성과 선정 이유", 750, [], ["model_spec"]),
-    ("3. 후보 축소 결과", 700, ["fig1_funnel.png"], []),
-    ("4. 모델 성능과 판정 근거", 1200,
+    ("0. 핵심 요약", 400, [], []),
+    ("1. 질병과 타겟 선정", 800, [], ["target_evidence"]),
+    ("2. 모델 구성과 선정 이유", 550, [], ["model_spec"]),
+    ("3. 후보 축소 결과", 600, ["fig1_funnel.png"], []),
+    ("4. 모델 성능과 판정 근거", 1100,
      ["fig2_gnn.png", "fig3_solubility.png", "fig4_admet.png",
       "fig10_confidence.png"], []),
-    ("5. 결합 강도 — GNINA 도킹", 1300, ["fig11_prefilter.png","fig7_docking.png"], ["docking"]),
-    ("6. 탐색 공간 확장 (REINVENT)", 1700,
+    ("5. 결합 강도 — GNINA 도킹", 1000, ["fig11_prefilter.png","fig7_docking.png"], ["docking"]),
+    ("6. 탐색 공간 확장 (REINVENT)", 1300,
      # 경로별 통과 수는 그림 5에 있다. 같은 수를 표로 또 싣지 않는다.
      ["fig5_expansion.png", "fig6_chemspace.png", "fig12_sources.png"], []),
-    ("7. 최종 후보 구조", 1100,
+    ("7. 최종 후보 구조", 800,
      ["fig8_final_structures.png", "fig9_shape.png"], ["final_candidates"]),
-    ("8. 한계와 재현 방법", 600, [], []),
+    ("8. 한계와 재현 방법", 500, [], []),
 ]
 
 
@@ -322,6 +326,21 @@ ANNOUNCE = re.compile(
     r"(?:적는다|정리한다|살펴본다|제시한다|나열한다|비교한다|확인한다|다룬다)\.\s*")
 
 
+# 지침이 금지했는데도 모델이 되살리는 문장: 학습 하이퍼파라미터·모델 파일명, 지침을 본문에 옮긴 메타 문장.
+# 프롬프트로 여러 번 막아도 남아서 생성 뒤에 문장 단위로 지운다. 결과 수치가 아니라 설정 나열이다.
+DROP_SENTENCE = re.compile(
+    r"본문에 (?:쓰지|적지) 않는다|에폭|배치 크기|\.model|sigma\s*\d|dap 학습|스텝당|"
+    r"본문에는 (?:반복|다시|되풀이)|본문에서 (?:반복|되풀이)|숨기지 않는다|"
+    r"^이 절은|^이 절에서는|목록에 없는 작용기는 확인하지 않았다")
+_SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
+
+
+def drop_noise_sentences(para):
+    sents = _SENT_SPLIT.split(para)
+    kept = [s for s in sents if not DROP_SENTENCE.search(s)]
+    return " ".join(kept) if kept else para    # 문단이 통째로 사라지면 지우지 않는다
+
+
 def clean(text):
     """모델이 붙인 제목 줄, 예고 문장, 앞뒤 공백을 떼어낸다."""
     text = text.strip()
@@ -330,10 +349,76 @@ def clean(text):
                          if not l.strip().startswith("#")).strip()
     paras = []
     for para in text.split("\n"):
+        para = drop_noise_sentences(para)
         stripped = ANNOUNCE.sub("", para.lstrip())
         # 문단이 통째로 예고 문장이었다면 지우지 않는다 (내용이 사라진다).
         paras.append(stripped if stripped.strip() else para)
     return "\n".join(paras).strip()
+
+
+# 생성 뒤 자동 점검. 모델이 숫자 자릿수를 흘리거나(241,3747), 지침이 금지한 값(합의 전 ADMET 통과 수 7,091)을
+# 되살리거나, 상관·유사도 해석을 거꾸로 쓰는 일이 실제로 있었다. 점검에 걸리면 그 문제만 고쳐 다시 쓰게 한다.
+BAD_GROUPING = re.compile(r"\d,\d{1,2}(?!\d)|\d,\d{4,}")
+BANNED = [
+    (re.compile(r"7,091"), "'7,091' 은 합의 관문 이전 값이라 쓰지 않는다. ADMET 통과 수는 출처별 수와 합 23,194 만 쓴다"),
+    (re.compile(r"33시간|39분"), "옛 소요 시간이다. 17~24초와 23,194개 기준 110~155시간, ADMET-AI 약 37분만 쓴다"),
+    (re.compile(r"0\.851\s*[은는]?\s*꽤\s*낮"), "테스트셋 상관 0.851 은 높은 값이다. 낮다고 쓰지 않는다"),
+    (re.compile(r"Tanimoto[^.\n]{0,15}낮"), "후보 간 평균 Tanimoto 0.383 은 낮은 값이 아니다. 낮다고 쓰지 않는다"),
+]
+
+
+NUM = re.compile(r"[-−]?\d[\d,]*\.?\d*")
+# 절마다 반드시 들어가야 하는 값. 모델이 출처별 최저 affinity 를 기준선(-9.12)으로 뭉갠 적이 있다.
+REQUIRED = {"5.": ["7.94", "8.71", "9.66"], "7.": ["0.383", "0.679"]}
+
+
+def _fact_numbers(facts):
+    out = set()
+    for t in NUM.findall(facts):
+        t = t.replace("−", "-").replace(",", "").rstrip(".")
+        try:
+            out.add(float(t))
+        except ValueError:
+            pass
+    return out
+
+
+def ungrounded(text, facts):
+    """본문의 소수 수치 가운데 사실 묶음에 (반올림 범위 안에서도) 없는 것."""
+    nums = _fact_numbers(facts)
+    bad = []
+    for t in NUM.findall(text):
+        t = t.replace("−", "-").replace(",", "").rstrip(".")
+        if "." not in t:
+            continue
+        try:
+            v = float(t)
+        except ValueError:
+            continue
+        dec = len(t.split(".")[1])
+        tol = 0.5 * 10 ** (-dec) + 1e-9
+        if not any(abs(abs(v) - abs(n)) <= tol for n in nums):
+            bad.append(t)
+    return sorted(set(bad))
+
+
+def find_problems(text, facts="", heading=""):
+    probs = []
+    if facts:
+        for t in ungrounded(text, facts):
+            probs.append(f"수치 '{t}' 는 사실 묶음에 없다. 사실 묶음에 있는 값만 쓴다")
+    for key, vals in REQUIRED.items():
+        if heading.startswith(key):
+            for v in vals:
+                if v not in text.replace("−", "-"):
+                    probs.append(f"'{v}' 가 본문에 없다. 사실 묶음의 출처별 값을 그대로 적는다 "
+                                 f"(출처마다 값이 다르다. 기준선 값으로 대신하지 않는다)")
+    for m in sorted(set(BAD_GROUPING.findall(text))):
+        probs.append(f"숫자 '{m}' 의 자릿수가 깨졌다. 사실 묶음의 값을 그대로 옮겨 쓴다")
+    for pat, msg in BANNED:
+        if pat.search(text):
+            probs.append(msg)
+    return probs
 
 
 def generate():
@@ -387,20 +472,60 @@ def generate():
             "- 다시 쓴 본문만 출력한다. 머리말·설명·따옴표를 붙이지 않는다."
         )
         tries = 0
-        while len(text) > budget and tries < 5:
+        shrink_more = 5
+        while len(text) > budget and tries < shrink_more:
             tries += 1
             over = len(text) - budget
             shrink = (f"아래 글은 {len(text)}자다. {budget}자 이내로 다시 써라 "
                       f"(지금보다 최소 {over}자 짧아야 한다). 사실과 숫자는 모두 "
                       f"남기고 설명을 압축한다.\n\n{text}")
-            text, model_name = call_solar(api, editor, shrink)
-            text = clean(text)
-            print(f"          줄이기 {tries}회 → {len(text)}자")
+            cand, model_name = call_solar(api, editor, shrink)
+            cand = clean(cand)
+            print(f"          줄이기 {tries}회 → {len(cand)}자")
+            if len(cand) < len(text):      # 더 길어진 결과(본문 통째 반복 등)는 버린다
+                text = cand
+
+        # 자동 점검: 숫자 자릿수 깨짐·금지 값·해석 오류. 걸린 문제만 고치게 한다(최대 2회).
+        fixes = 0
+        while fixes < 3:
+            probs = find_problems(text, facts_for(heading, fact_blocks) + skill, heading)
+            if not probs:
+                break
+            fixes += 1
+            fix_user = (f"아래 글에서 다음 문제만 고쳐 다시 쓴다. 나머지 내용과 분량({budget}자 이내)은 유지한다. "
+                        "고친 본문만 출력한다.\n문제:\n" + "\n".join(f"- {p}" for p in probs) +
+                        f"\n\n{text}")
+            cand, model_name = call_solar(api, system, fix_user)
+            cand = clean(cand)
+            print(f"          점검 {fixes}회 수정 ({len(probs)}건) → {len(cand)}자")
+            if len(cand) <= max(budget * 1.5, len(text) * 1.2):   # 폭주한 결과는 버린다
+                text = cand
+        left = find_problems(text, facts_for(heading, fact_blocks) + skill, heading)
+        if left:
+            print("          ! 남은 문제: " + " / ".join(left))
+
+        if len(text) > budget:                       # 점검 수정으로 다시 늘었으면 한 번 더 줄이고 재점검
+            for _ in range(3):
+                if len(text) <= budget:
+                    break
+                tries += 1
+                cand, model_name = call_solar(api, editor, (
+                    f"아래 글은 {len(text)}자다. {budget}자 이내로 다시 써라 "
+                    f"(지금보다 최소 {len(text)-budget}자 짧아야 한다). 사실과 숫자는 모두 남기고 "
+                    f"설명을 압축한다.\n\n{text}"))
+                cand = clean(cand)
+                print(f"          재줄이기 → {len(cand)}자")
+                if len(cand) < len(text):
+                    text = cand
+            left = find_problems(text, facts_for(heading, fact_blocks) + skill, heading)
+            if left:
+                print("          ! 남은 문제: " + " / ".join(left))
 
         sections.append({"heading": heading, "body": text,
                          "figures": figures, "tables": tables})
         log.append({"heading": heading, "chars": len(text), "budget": budget,
-                    "over_budget": len(text) > budget, "줄이기_시도": tries})
+                    "over_budget": len(text) > budget, "줄이기_시도": tries,
+                    "자동점검_수정": fixes, "자동점검_남은_문제": left})
         print(f"          {len(text)}자" + ("  ← 상한 초과" if len(text) > budget else ""))
 
     doc = {
@@ -524,6 +649,7 @@ def table_data(kind):
         for r in rows:
             out.append({
                 "rank": r["rank"], "id": r["id"],
+                "src": SOURCE_KO.get(r.get("source", ""), r.get("source", "")),
                 "pIC50": f"{float(r['pIC50_pred']):.2f}",
                 "logS": f"{float(r['pred_logS']):.2f}",
                 "QED": f"{float(r['QED']):.2f}" if r.get("QED") else "",
@@ -531,7 +657,7 @@ def table_data(kind):
                 "DILI": f"{float(r['DILI']):.2f}" if r.get("DILI") else "",
                 "shape": f"{float(r['shape_tanimoto_3d']):.2f}" if r.get("shape_tanimoto_3d") else "",
             })
-        return out, [("rank", "순위"), ("id", "ChEMBL ID"), ("pIC50", "예측 pIC50"),
+        return out, [("rank", "순위"), ("id", "ID"), ("src", "출처"), ("pIC50", "예측 pIC50"),
                      ("logS", "예측 logS"), ("QED", "QED"), ("hERG", "hERG"),
                      ("DILI", "DILI"), ("shape", "3D 겹침")], \
             "최종 후보. 모든 값은 예측값이며 실험 측정값이 아니다. hERG·DILI 는 낮을수록 유리하다."
@@ -541,18 +667,23 @@ def table_data(kind):
         rows = cread(EXP / "docking" / "docking_results.csv")
         if not dm or not rows:
             return [], [], ""
+        # 이전 관문에서 도킹했지만 현재 도킹 대상이 아닌 분자는 표에 넣지 않는다.
+        src_of = {r["id"]: r.get("source", "") for r in cread(EXP / "docking_shortlist.csv")}
+        rows = [r for r in rows if r["id"] in src_of]
+        rows.sort(key=lambda r: float(r["affinity_kcal_per_mol"]))
         ref = dm["재도킹_검증"].get("crizotinib_affinity")
         out = []
         for r in rows[:12]:
             out.append({
                 "id": r["id"],
-                "aff": r["affinity_kcal_per_mol"],
-                "cnns": r["CNNscore"],
-                "cnna": r["CNNaffinity"],
+                "src": SOURCE_KO.get(src_of[r["id"]], src_of[r["id"]]),
+                "aff": f"{float(r['affinity_kcal_per_mol']):.2f}",
+                "cnns": f"{float(r['CNNscore']):.2f}",
+                "cnna": f"{float(r['CNNaffinity']):.2f}",
             })
-        cap = (f"GNINA 도킹 결과 (affinity 낮을수록 선호). 공결정 리간드 crizotinib 재도킹 값은 "
+        cap = (f"GNINA 도킹 결과 상위 12개 (affinity 낮을수록 선호). 공결정 리간드 crizotinib 재도킹 값은 "
                f"{ref} kcal/mol, 재도킹 RMSD {dm['재도킹_검증'].get('최저_RMSD_A')} Å 이다.")
-        return out, [("id", "ChEMBL ID"), ("aff", "affinity (kcal/mol)"),
+        return out, [("id", "ID"), ("src", "출처"), ("aff", "affinity (kcal/mol)"),
                      ("cnns", "CNNscore"), ("cnna", "CNNaffinity")], cap
 
     if kind == "generated_summary":
@@ -580,6 +711,9 @@ def table_data(kind):
 
 
 # ---------------------------------------------------------------- 조판
+SOURCE_KO = {"REINVENT_RL": "강화학습 생성", "ChEMBL": "ChEMBL", "ZINC": "ZINC"}
+
+
 def typeset():
     sys.path.insert(0, str(OUT))
     from typeset import Builder  # noqa: PLC0415
