@@ -6,13 +6,14 @@ build_report.py — Solar Pro 4 가 skill/screening-report/SKILL.md 를 읽고 �
   1. experiment/ 의 실제 계산 파일에서 '사실 묶음'을 만든다 (여기 없는 수는 보고서에 못 들어간다)
   2. SKILL.md 를 지침으로 그대로 넣고 Solar Pro 4 에 절 단위로 작성을 요청한다
   3. 돌아온 문장을 report/sections.json 에 저장하고 report/final.pdf 로 조판한다
+     (완성된 PDF 는 바탕화면에 '딥러닝_보고서.pdf' 로도 복사된다)
 
 문장을 고치고 싶으면 이 파일이 아니라 skill/screening-report/SKILL.md 를 고쳐 다시 실행한다.
 
 사용법
     python report/build_report.py                # 생성 + 조판 (UPSTAGE_API_KEY 필요)
     python report/build_report.py --dry          # API 없이 사실 묶음만 출력
-    python report/build_report.py --typeset-only # 이미 있는 sections.json 만 조판
+    python report/build_report.py --typeset-only # 이미 쓴 본문(report/sections/0.md ~ 8.md)만 조판
 
 API 키는 환경변수 UPSTAGE_API_KEY 또는 저장소 루트의 .env 에서 읽는다. .env 는 커밋하지 않는다.
 """
@@ -953,6 +954,38 @@ def to_pdf(docx_path):
     return pdf if pdf.exists() else None
 
 
+DESKTOP_PDF_NAME = "딥러닝_보고서.pdf"
+
+
+def desktop_dir():
+    """바탕화면 폴더를 찾는다. 특정 PC 의 경로를 적지 않고 현재 사용자 계정에서 찾는다.
+    OneDrive 로 옮겨진 바탕화면과 영문 Windows 를 모두 본다. 없으면 None."""
+    home = Path.home()
+    cands = [Path(os.environ[k]) for k in ("OneDrive", "OneDriveConsumer", "OneDriveCommercial")
+             if os.environ.get(k)]
+    cands = [c / "Desktop" for c in cands] + [home / "Desktop", home / "바탕 화면"]
+    for c in cands:
+        if c.is_dir():
+            return c
+    return None
+
+
+def copy_to_desktop(pdf):
+    """완성된 PDF 를 바탕화면에 '딥러닝_보고서.pdf' 로도 둔다. 저장소 안의
+    report/final.pdf 는 그대로 남는다. 바탕화면이 없으면 조용히 건너뛴다."""
+    import shutil
+    d = desktop_dir()
+    if d is None:
+        return None
+    dest = d / DESKTOP_PDF_NAME
+    try:
+        shutil.copyfile(pdf, dest)
+    except OSError as e:
+        print(f"  ! 바탕화면 복사 실패: {e}")
+        return None
+    return dest
+
+
 def pdf_pages(pdf):
     try:
         import fitz
@@ -1091,7 +1124,7 @@ def brief():
 
 
 def check():
-    """sections.json 의 본문을 점검한다. 문제를 출력하고, 있으면 종료 코드 1."""
+    """써 놓은 본문(report/sections/0.md ~ 8.md)을 점검한다. 문제를 출력하고, 있으면 종료 코드 1."""
     doc = load_doc()
     if doc is None:
         sys.exit("본문이 없다. report/sections/0.md ~ 8.md 를 쓴다.")
@@ -1119,9 +1152,10 @@ def check():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--brief", action="store_true", help="작성자용 작업 지시서(절별 상한·그림·인용 번호표·사실)")
-    ap.add_argument("--check", action="store_true", help="sections.json 본문 점검")
+    ap.add_argument("--check", action="store_true", help="써 놓은 본문 점검")
     ap.add_argument("--dry", action="store_true", help="API 없이 사실 묶음만 출력")
-    ap.add_argument("--typeset-only", action="store_true", help="sections.json 만 조판")
+    ap.add_argument("--typeset-only", action="store_true",
+                    help="써 놓은 본문만 조판 (report/final.pdf + 바탕화면 딥러닝_보고서.pdf)")
     a = ap.parse_args()
 
     if a.brief:
@@ -1147,6 +1181,9 @@ def main():
     if not os.environ.get("KEEP_DOCX"):              # 최종 산출물은 PDF 하나다
         Path(docx).unlink()
     print(f"  -> {pdf}" + (f"  ({n}쪽)" if n else ""))
+    dest = copy_to_desktop(pdf)
+    if dest:
+        print(f"  -> {dest}  (바탕화면 사본)")
     if n and n > 20:
         print("  ! 20쪽을 넘었다. 절별 본문을 줄여 다시 조판한다")
 
